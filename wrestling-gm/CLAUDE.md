@@ -29,6 +29,7 @@
 - `brand/logo-sketches.html` — סקיצות לוגו (LWF + 5 מותגים). דף מפורסם: https://claude.ai/artifact/F6GXTPSmugqbwi9ktKD7UU
 - `brand/belt-sketches.html` — סקיצות חגורות וקטוריות: **נפסלו** (החלטה 39). החגורות מופקות לפי `docs/belts.md`.
 - `docs/ui.md` — אפיון הממשק: כל חלונות המקור והמקבילה שלנו. דף מפורסם: https://claude.ai/artifact/VSQQYTSKVxo4XuMCryc23r
+- `docs/online.md` — כללי האונליין (החלטות 65–71). דף מפורסם: https://claude.ai/artifact/4gmXjYjX2huiUSTHsxND3y
 - `app/` — אב-טיפוס שאפשר לשחק. דף מפורסם: https://claude.ai/artifact/MMr6HTV9QSRh7r3GQZjkRN
 - מסמך המחקר המלא (Claude Docs): https://claude.ai/artifact/Fzmg4pp5hGMkoFbgVDT9hA
 
