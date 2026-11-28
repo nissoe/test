@@ -73,8 +73,8 @@
   {
    "tier": "Wrestling Center",
    "tierHe": "מרכז היאבקות",
-   "cost": 180000,
-   "costVerified": false,
+   "cost": 250000,
+   "costVerified": true,
    "capacity": 10000,
    "ticket": 2.5,
    "quality": 11,
@@ -108,8 +108,8 @@
   {
    "tier": "Arena",
    "tierHe": "ארנה",
-   "cost": 280000,
-   "costVerified": false,
+   "cost": 350000,
+   "costVerified": true,
    "capacity": 20000,
    "ticket": 3.0,
    "quality": 14,
@@ -143,8 +143,8 @@
   {
    "tier": "Stadium",
    "tierHe": "אצטדיון",
-   "cost": 400000,
-   "costVerified": false,
+   "cost": 450000,
+   "costVerified": true,
    "capacity": 30000,
    "ticket": 3.5,
    "quality": 17,
