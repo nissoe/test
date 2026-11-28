@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="base" cx=".58" cy=".38" r=".85">
+      <stop offset="0" stop-color="#00C2C7" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#031416"/>
+      <stop offset="1" stop-color="#030406"/>
+    </radialGradient>
+    <radialGradient id="floor" cx=".5" cy="1.05" r=".6">
+      <stop offset="0" stop-color="#00C2C7" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#00C2C7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".75">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".85"/>
+    </radialGradient>
+    <filter id="blurBig" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="blurBeam" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="40"/></filter>
+    <pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="1" fill="#fff" opacity=".035"/></pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#base)"/>
+  <g filter="url(#blurBig)" opacity=".42">
+    <svg x="-221" y="-151" width="2592" height="1296" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet">
+        <defs><clipPath id="breakout_cpIn"><rect x="-100" y="-100" width="1035" height="500"/></clipPath>
+        <clipPath id="breakout_cpOut"><rect x="935" y="-100" width="2000" height="500"/></clipPath></defs>
+        <rect width="600" height="300" fill="#06191c"/>
+        <g fill="none" stroke="#19e3d0" stroke-opacity=".3" stroke-width="2"><path d="M430 140 L380 20"/><path d="M430 140 L560 30"/><path d="M430 140 L590 170"/><path d="M430 140 L520 290"/><path d="M430 140 L330 290"/></g>
+        <g fill="#19e3d0"><path d="M548 52 l18 -10 4 20z"/><path d="M560 230 l22 6 -14 14z"/><path d="M372 36 l-14 -12 20 -2z"/></g>
+        <g transform="translate(300 148) scale(0.3490) translate(-745.0 -120.0) skewX(-8)">
+          <path d="M 0 0 H 150 L 170 20 V 100 L 156 120 L 170 140 V 220 L 150 240 H 0 Z M 58 46 V 96 H 112 V 46 Z M 58 144 V 194 H 112 V 144 Z M 188 0 H 344 L 358 14 V 118 L 338 138 L 360 240 H 300 L 282 150 H 246 V 240 H 188 Z M 246 52 V 100 H 300 V 52 Z M 378 0 H 548 L 534 52 H 436 V 94 H 524 L 512 146 H 436 V 188 H 548 L 534 240 H 378 Z M 614 0 H 688 L 736 240 H 676 L 667 190 H 635 L 626 240 H 566 Z M 643 142 H 659 L 651 84 Z M 754 0 H 812 V 92 L 862 0 H 926 L 860 120 L 926 240 H 862 L 812 148 V 240 H 754 Z M 958 0 H 1100 L 1114 14 V 226 L 1100 240 H 958 L 944 226 V 14 Z M 1002 52 V 188 H 1056 V 52 Z M 1132 0 H 1190 V 188 H 1244 V 0 H 1302 V 226 L 1288 240 H 1146 L 1132 226 Z M 1320 0 H 1490 L 1476 52 H 1434 V 240 H 1376 V 52 H 1320 Z" fill="none" stroke="#19e3d0" stroke-width="18" stroke-linejoin="miter"/>
+          <g clip-path="url(#breakout_cpIn)"><path d="M 0 0 H 150 L 170 20 V 100 L 156 120 L 170 140 V 220 L 150 240 H 0 Z M 58 46 V 96 H 112 V 46 Z M 58 144 V 194 H 112 V 144 Z M 188 0 H 344 L 358 14 V 118 L 338 138 L 360 240 H 300 L 282 150 H 246 V 240 H 188 Z M 246 52 V 100 H 300 V 52 Z M 378 0 H 548 L 534 52 H 436 V 94 H 524 L 512 146 H 436 V 188 H 548 L 534 240 H 378 Z M 614 0 H 688 L 736 240 H 676 L 667 190 H 635 L 626 240 H 566 Z M 643 142 H 659 L 651 84 Z M 754 0 H 812 V 92 L 862 0 H 926 L 860 120 L 926 240 H 862 L 812 148 V 240 H 754 Z M 958 0 H 1100 L 1114 14 V 226 L 1100 240 H 958 L 944 226 V 14 Z M 1002 52 V 188 H 1056 V 52 Z M 1132 0 H 1190 V 188 H 1244 V 0 H 1302 V 226 L 1288 240 H 1146 L 1132 226 Z M 1320 0 H 1490 L 1476 52 H 1434 V 240 H 1376 V 52 H 1320 Z" fill="#ffffff" fill-rule="evenodd" stroke="#06191c" stroke-width="5"/></g>
+          <g clip-path="url(#breakout_cpOut)"><path d="M 0 0 H 150 L 170 20 V 100 L 156 120 L 170 140 V 220 L 150 240 H 0 Z M 58 46 V 96 H 112 V 46 Z M 58 144 V 194 H 112 V 144 Z M 188 0 H 344 L 358 14 V 118 L 338 138 L 360 240 H 300 L 282 150 H 246 V 240 H 188 Z M 246 52 V 100 H 300 V 52 Z M 378 0 H 548 L 534 52 H 436 V 94 H 524 L 512 146 H 436 V 188 H 548 L 534 240 H 378 Z M 614 0 H 688 L 736 240 H 676 L 667 190 H 635 L 626 240 H 566 Z M 643 142 H 659 L 651 84 Z M 754 0 H 812 V 92 L 862 0 H 926 L 860 120 L 926 240 H 862 L 812 148 V 240 H 754 Z M 958 0 H 1100 L 1114 14 V 226 L 1100 240 H 958 L 944 226 V 14 Z M 1002 52 V 188 H 1056 V 52 Z M 1132 0 H 1190 V 188 H 1244 V 0 H 1302 V 226 L 1288 240 H 1146 L 1132 226 Z M 1320 0 H 1490 L 1476 52 H 1434 V 240 H 1376 V 52 H 1320 Z" fill="#19e3d0" fill-rule="evenodd" stroke="#06191c" stroke-width="5"/></g>
+        </g>
+        <text x="300" y="262" text-anchor="middle" font-family="'Bebas Neue', Impact, sans-serif" font-size="24" letter-spacing="10" fill="#8ff3ea">LWF</text>
+      </svg>
+  </g>
+  <g filter="url(#blurBeam)"><path d="M180 -60 L300 -60 L700 1140 L480 1140 Z" fill="#8ff3ea" opacity="0.1"/><path d="M620 -60 L740 -60 L1180 1140 L960 1140 Z" fill="#8ff3ea" opacity="0.07"/><path d="M1080 -60 L1200 -60 L1680 1140 L1460 1140 Z" fill="#8ff3ea" opacity="0.09"/><path d="M1500 -60 L1620 -60 L2140 1140 L1920 1140 Z" fill="#8ff3ea" opacity="0.06"/></g>
+  <rect width="1920" height="1080" fill="url(#floor)"/>
+  <rect width="1920" height="1080" fill="url(#scan)"/>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

@@ -12,6 +12,15 @@ for f in glob.glob(os.path.join(dist, 'assets/**/*.ttf'), recursive=True):
     shutil.copy(f, os.path.join(out, 'fonts', name))
     assert rel in js, rel
     js = js.replace(rel, 'fonts/' + name)
+# תמונות (רקעים): לתיקייה img/ עם שם בלי ה-hash
+os.makedirs(os.path.join(out, 'img'), exist_ok=True)
+for f in glob.glob(os.path.join(dist, 'assets/**/*.jpg'), recursive=True) + glob.glob(os.path.join(dist, 'assets/**/*.png'), recursive=True):
+    rel = '/' + os.path.relpath(f, dist).replace(os.sep, '/')
+    if rel not in js:
+        continue
+    name = re.sub(r'\.[0-9a-f]{32}(?=\.(jpg|png)$)', '', os.path.basename(f))
+    shutil.copy(f, os.path.join(out, 'img', name))
+    js = js.replace(rel, 'img/' + name)
 open(os.path.join(out, 'app.js'), 'w', encoding='utf-8').write(js)
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write('''<title>LWF GM</title>
 <style>
@@ -26,4 +35,4 @@ open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write('''<title>LWF
 <div id="root"></div>
 <script src="app.js" defer></script>
 ''')
-print(sorted(os.listdir(os.path.join(out, 'fonts'))))
+print(sorted(os.listdir(os.path.join(out, 'fonts'))), sorted(os.listdir(os.path.join(out, 'img'))))

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="base" cx=".58" cy=".38" r=".85">
+      <stop offset="0" stop-color="#FFC72C" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#171204"/>
+      <stop offset="1" stop-color="#030406"/>
+    </radialGradient>
+    <radialGradient id="floor" cx=".5" cy="1.05" r=".6">
+      <stop offset="0" stop-color="#FFC72C" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#FFC72C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".75">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".85"/>
+    </radialGradient>
+    <filter id="blurBig" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="blurBeam" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="40"/></filter>
+    <pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="1" fill="#fff" opacity=".035"/></pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#base)"/>
+  <g filter="url(#blurBig)" opacity=".42">
+    <svg x="-221" y="-151" width="2592" height="1296" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet">
+        <defs><pattern id="uproar_hz" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="40" fill="#ffd400"/><rect x="20" width="20" height="40" fill="#1a1a1a"/></pattern></defs>
+        <rect width="600" height="300" fill="#45474b"/>
+        <rect x="0" y="26" width="600" height="18" fill="url(#uproar_hz)"/>
+        <rect x="0" y="256" width="600" height="18" fill="url(#uproar_hz)"/>
+        <g transform="rotate(-4 300 150) translate(300 142) scale(0.4309) translate(-557.0 -120.0) skewX(-10)">
+          <path d="M 0 0 H 58 V 188 H 112 V 0 H 170 V 226 L 156 240 H 14 L 0 226 Z M 188 0 H 344 L 358 14 V 134 L 344 148 H 246 V 240 H 188 Z M 246 52 V 96 H 300 V 52 Z M 376 0 H 532 L 546 14 V 118 L 526 138 L 548 240 H 488 L 470 150 H 434 V 240 H 376 Z M 434 52 V 100 H 488 V 52 Z M 580 0 H 722 L 736 14 V 226 L 722 240 H 580 L 566 226 V 14 Z M 624 52 V 188 H 678 V 52 Z M 802 0 H 876 L 924 240 H 864 L 855 190 H 823 L 814 240 H 754 Z M 831 142 H 847 L 839 84 Z M 942 0 H 1098 L 1112 14 V 118 L 1092 138 L 1114 240 H 1054 L 1036 150 H 1000 V 240 H 942 Z M 1000 52 V 100 H 1054 V 52 Z" fill="none" stroke="#111" stroke-width="26" stroke-linejoin="miter"/>
+          <path d="M 0 0 H 58 V 188 H 112 V 0 H 170 V 226 L 156 240 H 14 L 0 226 Z M 188 0 H 344 L 358 14 V 134 L 344 148 H 246 V 240 H 188 Z M 246 52 V 96 H 300 V 52 Z M 376 0 H 532 L 546 14 V 118 L 526 138 L 548 240 H 488 L 470 150 H 434 V 240 H 376 Z M 434 52 V 100 H 488 V 52 Z M 580 0 H 722 L 736 14 V 226 L 722 240 H 580 L 566 226 V 14 Z M 624 52 V 188 H 678 V 52 Z M 802 0 H 876 L 924 240 H 864 L 855 190 H 823 L 814 240 H 754 Z M 831 142 H 847 L 839 84 Z M 942 0 H 1098 L 1112 14 V 118 L 1092 138 L 1114 240 H 1054 L 1036 150 H 1000 V 240 H 942 Z M 1000 52 V 100 H 1054 V 52 Z" fill="#ffd400" fill-rule="evenodd" stroke="#111" stroke-width="4"/>
+        </g>
+        <text x="300" y="238" text-anchor="middle" font-family="'Bebas Neue', Impact, sans-serif" font-size="24" letter-spacing="10" fill="#f2f2f2">LWF</text>
+      </svg>
+  </g>
+  <g filter="url(#blurBeam)"><path d="M180 -60 L300 -60 L700 1140 L480 1140 Z" fill="#ffe58a" opacity="0.1"/><path d="M620 -60 L740 -60 L1180 1140 L960 1140 Z" fill="#ffe58a" opacity="0.07"/><path d="M1080 -60 L1200 -60 L1680 1140 L1460 1140 Z" fill="#ffe58a" opacity="0.09"/><path d="M1500 -60 L1620 -60 L2140 1140 L1920 1140 Z" fill="#ffe58a" opacity="0.06"/></g>
+  <rect width="1920" height="1080" fill="url(#floor)"/>
+  <rect width="1920" height="1080" fill="url(#scan)"/>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>
