@@ -178,8 +178,8 @@
   {
    "tier": "Colosseum",
    "tierHe": "קולוסיאום",
-   "cost": 600000,
-   "costVerified": false,
+   "cost": 500000,
+   "costVerified": true,
    "capacity": 50000,
    "ticket": 4.0,
    "quality": 20,
