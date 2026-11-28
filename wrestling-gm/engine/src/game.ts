@@ -4,7 +4,8 @@ import { CONFIG } from './config.ts';
 import { runDraft } from './draft.ts';
 import { rateMatch, rateShow } from './rating.ts';
 import { Rng } from './rng.ts';
-import type { Brand, Content, GameState, MatchResult, Settings, ShowPlan, ShowResult, Title, Wrestler } from './types.ts';
+import { LOGISTICS_CATEGORIES } from './types.ts';
+import type { Brand, Content, GameState, LogisticsCategory, MatchResult, Settings, ShowPlan, ShowResult, Title, Wrestler } from './types.ts';
 
 export function newGame(settings: Settings, content: Content, opts: { draft?: boolean } = {}): { state: GameState; rng: Rng } {
   const rng = new Rng(settings.seed);
@@ -16,6 +17,8 @@ export function newGame(settings: Settings, content: Content, opts: { draft?: bo
     ...b,
     cash: settings.budget,
     fans: CONFIG.economy.startFans,
+    assets: 0,
+    logistics: { arena: 0, crew: 0, effects: 0, advertising: 0 },
     roster: [],
     titles: [],
     rivalries: [],
@@ -66,8 +69,24 @@ function bumpRivalry(brand: Brand, a: string, b: string, rng: Rng, ends: boolean
 export function runShow(brand: Brand, plan: ShowPlan, state: GameState, content: Content, rng: Rng): ShowResult {
   const isPle = pleWeeks(state).includes(state.week);
   const pleIdx = pleWeeks(state).indexOf(state.week);
-  const venue = content.venues.find((v) => v.tier === plan.venueTier) ?? content.venues[0];
-  let costs = venue.cost;
+  const startingCash = brand.cash;
+  // נכס אחד בכל שבוע (מאומת), ואז קניות לוגיסטיקה
+  brand.assets += 1;
+  let investments = 0;
+  for (const cat of plan.purchases ?? []) {
+    const next = nextLogistics(brand, content, cat);
+    if (next && brand.assets >= next.assets && brand.cash - investments >= next.cost) {
+      brand.assets -= next.assets;
+      investments += next.cost;
+      brand.logistics[cat]++;
+    }
+  }
+  const pb = PLE_BOOST;
+  const pleBoost = isPle && !!plan.pleBoost && brand.assets >= pb.assets && brand.cash - investments >= pb.cost;
+  if (pleBoost) { brand.assets -= pb.assets; investments += pb.cost; }
+  const venue = content.venues[brand.logistics.arena] ?? content.venues[0];
+  let costs = 0;
+  let promoFans = 0;
   const results: MatchResult[] = [];
   const injuries: string[] = [];
   const booked = new Set<string>();
@@ -129,29 +148,51 @@ export function runShow(brand: Brand, plan: ShowPlan, state: GameState, content:
       const w = state.wrestlers[id];
       booked.add(id);
       w.stamina = Math.min(w.maxStamina, w.stamina + CONFIG.stamina.promoRecovery);
+      if (p.kind !== 'Training') promoFans += Math.round(((w.mic - 2.5) * CONFIG.economy.promoFansPerMic) / 500) * 500;
       if (p.kind === 'Self-Promo') w.popularity = Math.max(1, Math.min(CONFIG.popularity.max, w.popularity + (w.mic - 2.5) * 1.2));
       if (p.kind === 'Training') w.ringLevel = Math.min(30, w.ringLevel + CONFIG.economy.trainingXp * 0.25);
     }
   }
 
-  // ציון התוכנית, קהל וכסף
+  // ---- דוח סוף השבוע, באותם סעיפים כמו במקור ----
+  const E = CONFIG.economy;
   const opener = results.find((r) => r.match.slot === 'opener')?.stars ?? 0;
   const main = results.find((r) => r.match.slot === 'main')?.stars ?? 0;
   const mids = results.filter((r) => r.match.slot === 'midcard').map((r) => r.stars);
-  const quality = venue.quality + (isPle ? 5 : 0);
-  const rating = rateShow(opener, mids, main, quality);
-  const cardPop = results.flatMap((r) => r.match.sides.flat()).map((id) => state.wrestlers[id].popularity);
-  const avgPop = cardPop.reduce((a, b) => a + b, 0) / Math.max(1, cardPop.length);
-  const capacity = venue.capacity + (isPle ? 5000 : 0);
-  const ticket = venue.ticket + (isPle ? 2 : 0);
-  const demand = brand.fans * CONFIG.economy.demandFromFans + avgPop * CONFIG.economy.demandPerPopularity;
-  const attendance = Math.round(Math.min(capacity, demand));
-  const revenue = Math.round(attendance * ticket * CONFIG.economy.ticketMultiplier + brand.fans * CONFIG.economy.merchPerFan * (rating / CONFIG.economy.avgStars));
-  const fansGained = Math.round((rating - CONFIG.economy.avgStars) * CONFIG.economy.fansPerStarAboveAvg * (isPle ? 2 : 1));
-  if (isPle) costs += 50000;
-  brand.cash += revenue - costs;
-  brand.fans = Math.max(1000, brand.fans + fansGained);
+  const rating = rateShow(opener, mids, main, 0);
+  // צפייה
+  const showQualityPct = LOGISTICS_CATEGORIES.reduce((s, c) => s + logisticsTier(content, c, brand.logistics[c]).quality, 0) + (pleBoost ? pb.quality : 0);
+  const showQuality = Math.min(E.showQualityMax, Math.round((E.showQualityMax * showQualityPct) / 100));
+  const matchCardQuality = matchCardScore(opener, mids, main);
+  const cardLevels = results.flatMap((r) => r.match.sides.flat()).map((id) => state.wrestlers[id].ringLevel);
+  const superstarBonus = Math.round((cardLevels.reduce((a, b) => a + b, 0) / Math.max(1, cardLevels.length)) * E.superstarPerLevel);
+  const showBonus = isPle ? E.pleShowBonus : 0;
+  const ratingsScore = showQuality + matchCardQuality + superstarBonus + showBonus;
+  const goHome = pleWeeks(state).includes(state.week + 1);
+  const mult = isPle ? E.pleFansMult : goHome ? E.goHomeFansMult : 1;
+  const baseFans = Math.max(0, Math.round((E.fansPerPoint * (ratingsScore - E.fansBaseline) * mult) / 500) * 500);
+  const logisticFans = LOGISTICS_CATEGORIES.reduce((s, c) => s + logisticsTier(content, c, brand.logistics[c]).fanBonus, 0) + (pleBoost ? 500 : 0);
+  const newFans = baseFans + promoFans + logisticFans;
+  const lastWeekFans = brand.fans;
+  const totalFans = Math.max(1000, Math.round((lastWeekFans + newFans) * E.retention));
+  // הכנסות
+  const showCost = Math.round(costs * (1 - logisticsTier(content, 'crew', brand.logistics.crew).costComp / 100));
+  const arenaCrowd = venue.capacity + (pleBoost ? pb.capacity : 0);
+  const ticketPrice = venue.ticket + (pleBoost ? pb.ticket : 0);
+  const ticketSales = Math.round(arenaCrowd * ticketPrice);
+  const adRate = adRateFor(totalFans);
+  const adRevenue = Math.round(totalFans * adRate);
+  const grossRevenue = E.networkPayout + ticketSales + adRevenue;
+  const profit = grossRevenue - showCost;
+  brand.cash += profit - investments;
+  brand.fans = totalFans;
   brand.showRatings.push(rating);
+  const report = {
+    showQualityPct, showQuality, matchCardQuality, superstarBonus, showBonus, ratingsScore,
+    promoFans, logisticFans, pleFans: 0, newFans, lastWeekFans, retention: E.retention, totalFans,
+    startingCash, showCost, networkPayout: E.networkPayout, arenaCrowd, ticketPrice, ticketSales, adRate, adRevenue, grossRevenue, profit, investments,
+  };
+  const attendance = arenaCrowd, revenue = grossRevenue, fansGained = totalFans - lastWeekFans;
 
   // מנוחה ומורל למי שלא הופיע
   for (const id of brand.roster) {
@@ -169,8 +210,41 @@ export function runShow(brand: Brand, plan: ShowPlan, state: GameState, content:
 
   return {
     brand: brand.id, week: state.week, isPle, pleName: isPle ? CONFIG.pleNames[pleIdx] ?? null : null,
-    matches: results, rating, attendance, revenue, costs, fansGained, injuries,
+    matches: results, rating, attendance, revenue, costs: showCost, fansGained, injuries, report,
   };
+}
+
+const PLE_BOOST = { cost: 50000, assets: 1, capacity: 5000, ticket: 2, quality: 5 }; // מאומת (S1 41:55)
+
+/** השכבה בתחום מסוים (0 = שכבה 1) */
+export function logisticsTier(content: Content, cat: LogisticsCategory, idx: number): { assets: number; cost: number; quality: number; costComp: number; fanBonus: number; name: string; nameHe?: string } {
+  if (cat === 'arena') {
+    const v = content.venues[idx] ?? content.venues[0];
+    return { assets: v.assets, cost: v.cost, quality: v.quality, costComp: 0, fanBonus: 0, name: v.tier, nameHe: v.tierHe };
+  }
+  const t = content.logistics[cat]?.[idx];
+  return t ?? { assets: 0, cost: 0, quality: 5, costComp: 0, fanBonus: 0, name: cat };
+}
+
+/** השכבה הבאה לקנייה בתחום, או null אם כבר בשיא */
+export function nextLogistics(brand: Brand, content: Content, cat: LogisticsCategory) {
+  const max = cat === 'arena' ? content.venues.length : content.logistics[cat]?.length ?? 1;
+  return brand.logistics[cat] + 1 < max ? logisticsTier(content, cat, brand.logistics[cat] + 1) : null;
+}
+
+/** תעריף הפרסום בטלוויזיה: 0.035 במיליון מעריצים, יורד מעט ככל שיש יותר */
+export function adRateFor(fans: number): number {
+  const E = CONFIG.economy;
+  return Math.round(E.adRateBase * Math.min(1, Math.pow(1_000_000 / Math.max(1, fans), E.adRateDecay)) * 10000) / 10000;
+}
+
+/** איכות כרטיס הקרבות (מתוך 120): פותח וראשי שוקלים הכי הרבה, ועונש על שבירת עקומת הדרמה. מודל שמותאם לדוחות */
+export function matchCardScore(opener: number, mids: number[], main: number): number {
+  const mid = mids.length ? mids.reduce((a, b) => a + b, 0) / mids.length : (opener + main) / 2;
+  let score = (0.25 * opener + 0.35 * main + 0.4 * mid) / 5;
+  if (mids.some((m) => m > opener)) score *= 0.95; // פתיחה חלשה
+  if (mids.some((m) => m > main) || opener > main) score *= 0.9; // סיום חלש
+  return Math.round(CONFIG.economy.matchCardMax * score);
 }
 
 /** שבוע אחד לכל המותגים. plans: תוכניות של שחקנים אנושיים; למחשב המנוע מתכנן לבד */
@@ -179,6 +253,17 @@ export function advanceWeek(state: GameState, content: Content, rng: Rng, plans:
     const plan = plans[b.id] ?? aiPlanShow(b, state, content, rng);
     return runShow(b, plan, state, content, rng);
   });
+  // ניצחון באירוע שיא: 5,000 מעריצים (מאומת). כאן למותג עם ציון הרייטינג הגבוה ביותר, כי אין עדיין קרבות בין מותגים
+  if (results[0]?.isPle) {
+    const best = [...results].sort((a, b) => b.report.ratingsScore - a.report.ratingsScore)[0];
+    const brand = state.brands.find((b) => b.id === best.brand)!;
+    const gain = Math.round(CONFIG.economy.pleWinFans * CONFIG.economy.retention);
+    brand.fans += gain;
+    best.report.pleFans = CONFIG.economy.pleWinFans;
+    best.report.newFans += CONFIG.economy.pleWinFans;
+    best.report.totalFans = brand.fans;
+    best.fansGained += gain;
+  }
   state.history.push(...results);
   if (state.settings.seasonWeeks === 50 && state.week === CONFIG.midSeason.week) midSeasonBoost(state);
   state.week++;

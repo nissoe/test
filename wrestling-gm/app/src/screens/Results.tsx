@@ -179,6 +179,10 @@ function Summary() {
         </LinearGradient>
       </FadeIn>
 
+      <FadeIn delay={200}>
+        <WeekReportPanel />
+      </FadeIn>
+
       {mine.injuries.length ? (
         <Panel accent={C.bad}>
           <Head size={13} color={C.bad}>{t('injuries')}</Head>
@@ -208,6 +212,63 @@ function Summary() {
         </Panel>
       </FadeIn>
     </>
+  );
+}
+
+/** דוח סוף שבוע, באותם סעיפים כמו במקור: צפייה מימין והכנסות משמאל */
+function WeekReportPanel() {
+  const { t, game } = useStore();
+  const g = game!;
+  const mine = g.lastResults.find((r) => r.brand === g.playerId)!;
+  const me = g.state.brands.find((b) => b.id === g.playerId)!;
+  const x = mine.report;
+  if (!x) return null;
+  const n = (v: number) => v.toLocaleString();
+  const signed = (v: number) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toLocaleString()}`;
+  const Line = ({ k, v, strong, color }: { k: string; v: string; strong?: boolean; color?: string }) => (
+    <Row style={{ justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: C.line, paddingVertical: 3, backgroundColor: strong ? '#ffffff0d' : undefined }} wrap={false}>
+      <T size={12} color={strong ? '#fff' : C.muted}>{k}</T>
+      <Num size={strong ? 15 : 13} color={color ?? '#fff'}>{v}</Num>
+    </Row>
+  );
+  return (
+    <Panel style={{ gap: 6 }}>
+      <Head size={14} color={C.muted}>{t('weekReport')}</Head>
+      <Row gap={12} style={{ alignItems: 'flex-start' }}>
+        <View style={{ flex: 1, minWidth: 220 }}>
+          <Head size={12} color={C.gold}>{t('viewership')}</Head>
+          <Line k={t('showQuality')} v={`+${x.showQuality}/30`} />
+          <Line k={t('matchCardQuality')} v={`+${x.matchCardQuality}/120`} />
+          <Line k={t('superstarBonus')} v={`+${x.superstarBonus}`} />
+          <Line k={t('showBonus')} v={`+${x.showBonus}`} />
+          <Line k={t('ratingsScore')} v={`${x.ratingsScore}`} strong />
+          <Line k={t('promoFans')} v={signed(x.promoFans)} />
+          <Line k={t('logisticFans')} v={signed(x.logisticFans)} />
+          <Line k={t('pleFans')} v={signed(x.pleFans)} />
+          <Line k={t('newFans')} v={n(x.newFans)} />
+          <Line k={t('lastWeekFans')} v={n(x.lastWeekFans)} />
+          <Line k={t('retention')} v={`× ${x.retention.toFixed(4)}`} />
+          <Line k={t('totalFans')} v={n(x.totalFans)} strong />
+          <Line k={t('fansChange')} v={signed(mine.fansGained)} strong color={mine.fansGained >= 0 ? C.good : C.bad} />
+        </View>
+        <View style={{ flex: 1, minWidth: 220 }}>
+          <Head size={12} color={C.gold}>{t('revenue')}</Head>
+          <Line k={t('startingCash')} v={money(x.startingCash)} />
+          <Line k={t('showCost')} v={money(x.showCost)} />
+          <Line k={t('networkPayout')} v={money(x.networkPayout)} strong />
+          <Line k={t('arenaCrowd')} v={n(x.arenaCrowd)} />
+          <Line k={t('ticketPrice')} v={`$${x.ticketPrice.toFixed(2)}`} />
+          <Line k={t('ticketSales')} v={money(x.ticketSales)} strong />
+          <Line k={t('totalFans')} v={n(x.totalFans)} />
+          <Line k={t('adRate')} v={`× ${x.adRate.toFixed(4)}`} />
+          <Line k={t('adRevenue')} v={money(x.adRevenue)} strong />
+          <Line k={t('grossRevenue')} v={money(x.grossRevenue)} />
+          <Line k={t('profit')} v={`${x.profit >= 0 ? '+' : '−'}${money(Math.abs(x.profit))}`} strong color={x.profit >= 0 ? C.good : C.bad} />
+          {x.investments ? <Line k={t('investments')} v={`−${money(x.investments)}`} color={C.bad} /> : null}
+          <Line k={t('totalBudget')} v={money(me.cash)} strong />
+        </View>
+      </Row>
+    </Panel>
   );
 }
 

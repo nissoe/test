@@ -46,7 +46,34 @@ export function runDraft(state: GameState, rng: Rng, order: DraftOrder = 'snake'
       pool.splice(pool.indexOf(w), 1);
     }
   }
+  // סבבי רשות (מאומת: אחרי הסבבים החובה ממשיכים עד שהכסף נגמר). המחשב ממשיך כל עוד נשאר לו
+  // יותר מ-DRAFT_KEEP אחרי הבחירה, עד DRAFT_MAX מתאבקים. כך הקופה אחרי הדראפט קרובה למקור (155–436 אלף בשבוע 1)
+  if (choose !== aiPick) return;
+  aiOptionalRounds(state, rng, order);
 }
+
+/** סבבי הרשות של המחשב אחרי הסבבים החובה (גם בדראפט של האפליקציה) */
+export function aiOptionalRounds(state: GameState, rng: Rng, order: DraftOrder = 'snake'): void {
+  const pool = draftPool(state);
+  for (let round = state.settings.rosterTarget; round < DRAFT_MAX; round++) {
+    let picked = false;
+    for (const brand of pickOrder(state.brands, round, order, rng)) {
+      if (brand.roster.length >= DRAFT_MAX || brand.controller !== 'ai') continue;
+      const affordable = pool.filter((w) => brand.cash - w.salary >= DRAFT_KEEP);
+      if (!affordable.length) continue;
+      const w = affordable.reduce((best, x) => (draftValue(x) > draftValue(best) ? x : best));
+      brand.roster.push(w.id);
+      brand.cash -= w.salary;
+      w.brand = brand.id;
+      pool.splice(pool.indexOf(w), 1);
+      picked = true;
+    }
+    if (!picked) break;
+  }
+}
+
+export const DRAFT_MAX = 30;
+export const DRAFT_KEEP = 300_000;
 
 /** סדר הבחירות המלא: רשימת מזהי מותגים, בחירה אחרי בחירה (לדראפט צעד-אחר-צעד בממשק) */
 export function draftSequence(state: GameState, rng: Rng, order: DraftOrder = 'snake'): string[] {

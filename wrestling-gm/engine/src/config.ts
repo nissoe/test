@@ -62,15 +62,24 @@ export const CONFIG = {
     levelUpChance: 0.5,
     maxLevel: 4,
   },
-  // ---- כלכלה (מודל עבודה) ----
+  // ---- כלכלה: לפי דוח סוף השבוע של 2K26 (החלטה 78, docs/ui-original.md) ----
   economy: {
-    startFans: 50000,
-    ticketMultiplier: 5, // הכנסה = קהל × מחיר כרטיס × מכפיל
-    merchPerFan: 0.5, // מרצ'נדייז ושידור: מעריצים × סכום × (ציון / 2.5)
-    qualityValue: 3000, // כמה שווה למחשב נקודת איכות של אולם
-    demandFromFans: 0.05,
-    demandPerPopularity: 150,
-    fansPerStarAboveAvg: 400,
+    startFans: 1_000_000, // מאומת: כל מותג מתחיל עם מיליון מעריצים
+    networkPayout: 18_000, // מאומת: תשלום רשת קבוע בכל שבוע
+    adRateBase: 0.035, // מאומת: תעריף פרסום במיליון מעריצים
+    adRateDecay: 0.2, // מותאם לנתונים: התעריף יורד מעט ככל שיש יותר מעריצים (0.0334 ב-1.29 מיליון)
+    retention: 0.98, // מאומת: שיעור שימור המעריצים
+    fansPerPoint: 1000, // מותאם לנתונים: מעריצים חדשים = 1000 × (ציון רייטינג − 45)
+    fansBaseline: 45,
+    goHomeFansMult: 1.45, // מותאם לנתונים (נקודה אחת): תוכנית לפני אירוע שיא
+    pleFansMult: 1.9, // מותאם לנתונים (נקודה אחת): אירוע שיא
+    pleWinFans: 5000, // מאומת: ניצחון באירוע שיא
+    pleShowBonus: 2, // נצפה: בונוס תוכנית באירוע שיא
+    showQualityMax: 30, // מאומת: נקודות איכות = 30 × סכום אחוזי הלוגיסטיקה
+    matchCardMax: 120, // מאומת: סולם איכות הכרטיס
+    superstarPerLevel: 1.25, // מודל: בונוס רמת מתאבקים = 1.25 × רמת הזירה הממוצעת בכרטיס
+    promoFansPerMic: 1000, // מודל: בונוס מעריצים מפרומו לפי המיקרופון
+    reserve: 150_000, // המחשב לא יורד מתחת לזה בקניות
     avgStars: 2.5,
     stipCostPerTier: 5000,
     promoCost: { 'Self-Promo': 2500, 'Call-Out': 3000, 'Training': 5000 } as Record<string, number>, // מאומת (2K26)

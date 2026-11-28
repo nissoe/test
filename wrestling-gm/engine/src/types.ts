@@ -54,7 +54,26 @@ export interface VenueTier {
   capacity: number;
   ticket: number;
   quality: number;
+  /** נכסים שצריך כדי לקנות את השכבה */
+  assets: number;
 }
+
+/** שכבה בתחום לוגיסטיקה (צוות, אפקטים, פרסום). נקנית פעם אחת ונשארת פעילה */
+export interface LogisticsTier {
+  tier: number;
+  name: string;
+  nameHe?: string;
+  assets: number;
+  cost: number;
+  quality: number;
+  /** החזר מעלות התוכנית, באחוזים */
+  costComp: number;
+  /** מעריצים נוספים בכל שבוע */
+  fanBonus: number;
+}
+
+export type LogisticsCategory = 'arena' | 'crew' | 'effects' | 'advertising';
+export const LOGISTICS_CATEGORIES: LogisticsCategory[] = ['arena', 'crew', 'effects', 'advertising'];
 
 export interface DifficultyLevel {
   name: string;
@@ -67,6 +86,7 @@ export interface Content {
   roster: WrestlerData[];
   stipulations: Stipulation[];
   venues: VenueTier[];
+  logistics: Record<Exclude<LogisticsCategory, 'arena'>, LogisticsTier[]>;
   difficulty: DifficultyLevel[];
 }
 
@@ -91,6 +111,10 @@ export interface Brand {
   controller: 'ai' | 'local' | 'remote';
   cash: number;
   fans: number;
+  /** נכסים לקניית לוגיסטיקה: אחד בכל שבוע */
+  assets: number;
+  /** השכבה הפעילה בכל תחום, מ-0 (שכבה 1) עד 5 (שכבה 6) */
+  logistics: Record<LogisticsCategory, number>;
   roster: string[];
   titles: Title[];
   rivalries: Rivalry[];
@@ -113,9 +137,41 @@ export interface BookedPromo {
 }
 
 export interface ShowPlan {
-  venueTier: string;
   matches: BookedMatch[];
   promos: BookedPromo[];
+  /** שדרוגי לוגיסטיקה לקנות השבוע (כל אחד מעלה את התחום בשכבה אחת) */
+  purchases?: LogisticsCategory[];
+  /** באירוע שיא: לקנות את תוספת האולם (נכס אחד ו-50,000) */
+  pleBoost?: boolean;
+}
+
+/** דוח סוף שבוע, באותם סעיפים כמו במקור */
+export interface WeekReport {
+  showQualityPct: number;
+  showQuality: number;
+  matchCardQuality: number;
+  superstarBonus: number;
+  showBonus: number;
+  ratingsScore: number;
+  promoFans: number;
+  logisticFans: number;
+  pleFans: number;
+  newFans: number;
+  lastWeekFans: number;
+  retention: number;
+  totalFans: number;
+  startingCash: number;
+  showCost: number;
+  networkPayout: number;
+  arenaCrowd: number;
+  ticketPrice: number;
+  ticketSales: number;
+  adRate: number;
+  adRevenue: number;
+  grossRevenue: number;
+  profit: number;
+  /** כסף שהושקע בלוגיסטיקה השבוע (לא חלק מעלות התוכנית) */
+  investments: number;
 }
 
 export interface MatchResult {
@@ -139,6 +195,7 @@ export interface ShowResult {
   costs: number;
   fansGained: number;
   injuries: string[];
+  report: WeekReport;
 }
 
 export interface Settings {

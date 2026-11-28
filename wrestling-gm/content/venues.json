@@ -33,7 +33,8 @@
      "city": "Manchester",
      "cityHe": "מנצ'סטר"
     }
-   ]
+   ],
+   "assets": 0
   },
   {
    "tier": "Concert Hall",
@@ -68,7 +69,8 @@
      "city": "Osaka",
      "cityHe": "אוסקה"
     }
-   ]
+   ],
+   "assets": 3
   },
   {
    "tier": "Wrestling Center",
@@ -103,7 +105,8 @@
      "city": "Sydney",
      "cityHe": "סידני"
     }
-   ]
+   ],
+   "assets": 4
   },
   {
    "tier": "Arena",
@@ -138,7 +141,8 @@
      "city": "Mexico City",
      "cityHe": "מקסיקו סיטי"
     }
-   ]
+   ],
+   "assets": 5
   },
   {
    "tier": "Stadium",
@@ -173,7 +177,8 @@
      "city": "Auckland",
      "cityHe": "אוקלנד"
     }
-   ]
+   ],
+   "assets": 6
   },
   {
    "tier": "Colosseum",
@@ -208,13 +213,230 @@
      "city": "Honolulu",
      "cityHe": "הונולולו"
     }
-   ]
+   ],
+   "assets": 7
   }
  ],
  "pleBonus": {
   "cost": 50000,
+  "assets": 1,
   "capacity": 5000,
   "ticket": 2.0,
   "quality": 5
+ },
+ "logistics": {
+  "crew": {
+   "nameHe": "צוות",
+   "tiers": [
+    {
+     "tier": 1,
+     "name": "Road Crew",
+     "nameHe": "צוות דרכים",
+     "assets": 0,
+     "cost": 0,
+     "quality": 5,
+     "costComp": 0,
+     "fanBonus": 0,
+     "verified": true
+    },
+    {
+     "tier": 2,
+     "name": "Backstage Crew",
+     "nameHe": "צוות מאחורי הקלעים",
+     "assets": 2,
+     "cost": 50000,
+     "quality": 8,
+     "costComp": 1,
+     "fanBonus": 0,
+     "verified": true
+    },
+    {
+     "tier": 3,
+     "name": "Production Crew",
+     "nameHe": "צוות הפקה",
+     "assets": 3,
+     "cost": 125000,
+     "quality": 11,
+     "costComp": 2,
+     "fanBonus": 0,
+     "verified": false
+    },
+    {
+     "tier": 4,
+     "name": "Event Crew",
+     "nameHe": "צוות אירועים",
+     "assets": 4,
+     "cost": 175000,
+     "quality": 14,
+     "costComp": 3,
+     "fanBonus": 0,
+     "verified": false
+    },
+    {
+     "tier": 5,
+     "name": "Broadcast Crew",
+     "nameHe": "צוות שידור",
+     "assets": 5,
+     "cost": 225000,
+     "quality": 17,
+     "costComp": 4,
+     "fanBonus": 0,
+     "verified": false
+    },
+    {
+     "tier": 6,
+     "name": "Elite Crew",
+     "nameHe": "צוות עילית",
+     "assets": 6,
+     "cost": 250000,
+     "quality": 20,
+     "costComp": 5,
+     "fanBonus": 0,
+     "verified": false
+    }
+   ]
+  },
+  "effects": {
+   "nameHe": "אפקטים",
+   "tiers": [
+    {
+     "tier": 1,
+     "name": "Basic Effects",
+     "nameHe": "אפקטים בסיסיים",
+     "assets": 0,
+     "cost": 0,
+     "quality": 5,
+     "costComp": 0,
+     "fanBonus": 0,
+     "verified": true
+    },
+    {
+     "tier": 2,
+     "name": "Light Show",
+     "nameHe": "מופע אורות",
+     "assets": 2,
+     "cost": 50000,
+     "quality": 8,
+     "costComp": 0,
+     "fanBonus": 0,
+     "verified": false
+    },
+    {
+     "tier": 3,
+     "name": "Pyrotechnics",
+     "nameHe": "זיקוקים",
+     "assets": 3,
+     "cost": 125000,
+     "quality": 11,
+     "costComp": 0,
+     "fanBonus": 0,
+     "verified": false
+    },
+    {
+     "tier": 4,
+     "name": "LED Stage",
+     "nameHe": "במת לדים",
+     "assets": 4,
+     "cost": 175000,
+     "quality": 14,
+     "costComp": 0,
+     "fanBonus": 0,
+     "verified": false
+    },
+    {
+     "tier": 5,
+     "name": "Laser Show",
+     "nameHe": "מופע לייזרים",
+     "assets": 5,
+     "cost": 225000,
+     "quality": 17,
+     "costComp": 0,
+     "fanBonus": 0,
+     "verified": false
+    },
+    {
+     "tier": 6,
+     "name": "Spectacular",
+     "nameHe": "מופע ענק",
+     "assets": 6,
+     "cost": 250000,
+     "quality": 20,
+     "costComp": 0,
+     "fanBonus": 0,
+     "verified": false
+    }
+   ]
+  },
+  "advertising": {
+   "nameHe": "פרסום",
+   "tiers": [
+    {
+     "tier": 1,
+     "name": "Local Signage",
+     "nameHe": "שלטים מקומיים",
+     "assets": 0,
+     "cost": 0,
+     "quality": 5,
+     "costComp": 0,
+     "fanBonus": 0,
+     "verified": true
+    },
+    {
+     "tier": 2,
+     "name": "Radio Spots",
+     "nameHe": "תשדירי רדיו",
+     "assets": 2,
+     "cost": 50000,
+     "quality": 8,
+     "costComp": 0,
+     "fanBonus": 500,
+     "verified": false
+    },
+    {
+     "tier": 3,
+     "name": "Billboards",
+     "nameHe": "שלטי חוצות",
+     "assets": 3,
+     "cost": 125000,
+     "quality": 11,
+     "costComp": 0,
+     "fanBonus": 1000,
+     "verified": false
+    },
+    {
+     "tier": 4,
+     "name": "TV Commercials",
+     "nameHe": "פרסומות בטלוויזיה",
+     "assets": 4,
+     "cost": 175000,
+     "quality": 14,
+     "costComp": 0,
+     "fanBonus": 1500,
+     "verified": false
+    },
+    {
+     "tier": 5,
+     "name": "Online Campaign",
+     "nameHe": "קמפיין ברשת",
+     "assets": 5,
+     "cost": 225000,
+     "quality": 17,
+     "costComp": 0,
+     "fanBonus": 2000,
+     "verified": false
+    },
+    {
+     "tier": 6,
+     "name": "National Campaign",
+     "nameHe": "קמפיין ארצי",
+     "assets": 6,
+     "cost": 250000,
+     "quality": 20,
+     "costComp": 0,
+     "fanBonus": 2500,
+     "verified": false
+    }
+   ]
+  }
  }
 }

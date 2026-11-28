@@ -3,7 +3,7 @@
 import { CONFIG } from './config.ts';
 import { isGoodMatchup } from './rating.ts';
 import type { Rng } from './rng.ts';
-import type { Brand, BookedMatch, BookedPromo, Content, GameState, ShowPlan, Slot, Wrestler } from './types.ts';
+import type { Brand, BookedMatch, BookedPromo, Content, GameState, LogisticsCategory, ShowPlan, Slot, Wrestler } from './types.ts';
 
 export function slotsFor(state: GameState, content: Content, week: number): { matches: number; promos: number } {
   const d = content.difficulty.find((x) => x.name === state.settings.difficulty) ?? content.difficulty[1];
@@ -93,18 +93,33 @@ export function aiPlanShow(brand: Brand, state: GameState, content: Content, rng
     promos.push({ kind, wrestlers: [w.id] });
   }
 
-  // אולם: הגדול ביותר שהמותג יכול להרשות לעצמו ושיתמלא בערך
-  const avgPop = available.slice(0, 6).reduce((s, w) => s + w.popularity, 0) / Math.max(1, Math.min(6, available.length));
-  const demand = brand.fans * CONFIG.economy.demandFromFans + avgPop * CONFIG.economy.demandPerPopularity;
-  // אולם: הרווח הצפוי מכרטיסים, ועוד ערך לאיכות, בלי לסכן את הקופה
-  let venue = content.venues[0];
-  let best = -Infinity;
-  for (const v of content.venues) {
-    if (v.cost > brand.cash * 0.25) continue;
-    const cap = v.capacity + (isPle ? 5000 : 0);
-    const ticket = v.ticket + (isPle ? 2 : 0);
-    const score = Math.min(cap, demand) * ticket * CONFIG.economy.ticketMultiplier - v.cost + v.quality * CONFIG.economy.qualityValue * (isPle ? 3 : 1);
-    if (score > best) { best = score; venue = v; }
+  return { matches, promos, ...aiLogistics(brand, content, isPle) };
+}
+
+/**
+ * לוגיסטיקה של המחשב: קונה שכבה אחת כשיש נכסים וכסף מעל רזרבה.
+ * קודם האולם (מכניס כסף מכרטיסים), אחר כך התחום הזול ביותר. באירוע שיא קונה את תוספת האולם.
+ * הנכס של השבוע מתווסף לפני הקנייה, לכן בודקים מול assets + 1.
+ */
+export function aiLogistics(brand: Brand, content: Content, isPle: boolean): Pick<ShowPlan, 'purchases' | 'pleBoost'> {
+  const assets = brand.assets + 1;
+  const reserve = CONFIG.economy.reserve;
+  const nextOf = (cat: LogisticsCategory) => {
+    const list = cat === 'arena' ? content.venues : content.logistics[cat] ?? [];
+    return list[brand.logistics[cat] + 1] as { assets: number; cost: number } | undefined;
+  };
+  const order: LogisticsCategory[] = ['arena', ...(['crew', 'advertising', 'effects'] as LogisticsCategory[])
+    .sort((a, b) => (nextOf(a)?.cost ?? Infinity) - (nextOf(b)?.cost ?? Infinity))];
+  // לא לבזבז על תחום אחר את הנכסים שחוסכים לאולם, אם הוא כמעט בהישג יד
+  const arena = nextOf('arena');
+  const savingForArena = !!arena && assets < arena.assets && arena.assets - assets <= 2;
+  const purchases: LogisticsCategory[] = [];
+  for (const cat of order) {
+    const n = nextOf(cat);
+    if (!n) continue;
+    if (cat !== 'arena' && savingForArena) continue;
+    if (assets >= n.assets && brand.cash - n.cost >= reserve) { purchases.push(cat); break; }
   }
-  return { venueTier: venue.tier, matches, promos };
+  const pleBoost = isPle && !purchases.length && brand.cash - 50000 >= reserve;
+  return { purchases, pleBoost };
 }

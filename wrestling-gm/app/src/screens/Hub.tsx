@@ -3,9 +3,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, ScrollView, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { aiPlanShow, isStipUnlocked, pleWeeks, slotsFor } from '../../../engine/src/ai.ts';
-import { advanceWeek } from '../../../engine/src/game.ts';
+import { advanceWeek, logisticsTier, nextLogistics } from '../../../engine/src/game.ts';
 import { CONFIG } from '../../../engine/src/config.ts';
-import type { BookedPromo, ShowPlan, Slot, Wrestler } from '../../../engine/src/types.ts';
+import { LOGISTICS_CATEGORIES } from '../../../engine/src/types.ts';
+import type { BookedPromo, LogisticsCategory, ShowPlan, Slot, Wrestler } from '../../../engine/src/types.ts';
 import { brandInfo, content, singlesStips } from '../data.ts';
 import { money } from '../i18n.ts';
 import { useStore } from '../store.tsx';
@@ -105,10 +106,11 @@ function Booking() {
   const narrow = useNarrow();
   const baseSlots = content.difficulty.find((d) => d.name === st.settings.difficulty)?.matches ?? 0;
 
-  const emptyCard = (): { venue: string; matches: MatchDraft[]; promos: PromoDraft[] } => {
+  const emptyCard = (): { purchases: LogisticsCategory[]; pleBoost: boolean; matches: MatchDraft[]; promos: PromoDraft[] } => {
     const order: Slot[] = ['opener', ...Array<Slot>(Math.max(0, slots.matches - 2)).fill('midcard'), 'main'];
     return {
-      venue: content.venues[0].tier,
+      purchases: [],
+      pleBoost: false,
       matches: order.map((slot) => ({ slot, a: null, b: null, stip: 'Standard', title: false })),
       promos: Array.from({ length: slots.promos }, () => ({ w: null, kind: 'Self-Promo' as const })),
     };
@@ -131,7 +133,8 @@ function Booking() {
   const autoBook = () => {
     const plan = aiPlanShow(me, st, content, g.rng);
     const next = emptyCard();
-    next.venue = plan.venueTier;
+    next.purchases = plan.purchases ?? [];
+    next.pleBoost = !!plan.pleBoost;
     const queue = { opener: plan.matches.filter((m) => m.slot === 'opener'), midcard: plan.matches.filter((m) => m.slot === 'midcard'), main: plan.matches.filter((m) => m.slot === 'main') };
     next.matches = next.matches.map((m) => {
       const pm = queue[m.slot].shift();
@@ -142,19 +145,28 @@ function Booking() {
     setCard(next);
   };
 
-  const venue = content.venues.find((v) => v.tier === card.venue)!;
   const filled = card.matches.filter((m) => m.a && m.b);
+  // הנכס של השבוע מתווסף לפני הקנייה (כמו במקור: נכס אחד בכל שבוע)
+  const assetsNow = me.assets + 1;
+  const spent = useMemo(() => {
+    let cash = 0, assets = 0;
+    for (const cat of card.purchases) { const n = nextLogistics(me, content, cat); if (n) { cash += n.cost; assets += n.assets; } }
+    if (card.pleBoost) { cash += 50000; assets += 1; }
+    return { money: cash, assets };
+  }, [card.purchases, card.pleBoost, st.week]);
+  const togglePurchase = (cat: LogisticsCategory) => setCard((c) => ({ ...c, purchases: c.purchases.includes(cat) ? c.purchases.filter((x) => x !== cat) : [...c.purchases, cat] }));
   const cost = useMemo(() => {
-    let c = venue.cost + (isPle ? 50000 : 0);
+    let c = 0;
     for (const m of filled) c += ((content.stipulations.find((s) => s.name === m.stip)?.costTier ?? 1) - 1) * CONFIG.economy.stipCostPerTier;
     for (const p of card.promos) if (p.w) c += CONFIG.economy.promoCost[p.kind] ?? 0;
     return c;
-  }, [card, venue, isPle]);
+  }, [card, isPle]);
   const ready = card.matches.some((m) => m.slot === 'main' && m.a && m.b) && card.matches.some((m) => m.slot === 'opener' && m.a && m.b);
 
   const run = () => {
     const plan: ShowPlan = {
-      venueTier: card.venue,
+      purchases: card.purchases,
+      pleBoost: card.pleBoost,
       matches: filled.map((m) => ({ slot: m.slot, sides: [[m.a!], [m.b!]], stipulation: m.stip, titleId: m.title ? titleFor(m)?.id ?? null : null })),
       promos: card.promos.filter((p) => p.w).map((p) => ({ kind: p.kind, wrestlers: [p.w!] })),
     };
@@ -184,22 +196,41 @@ function Booking() {
       {slots.matches > baseSlots && !isPle ? <Plate label={t('goHome')} /> : null}
 
       <Panel pad={narrow ? 8 : 10} style={{ gap: 6 }}>
-        <Head size={12} color={C.muted}>{t('venue')}</Head>
+        <Row style={{ justifyContent: 'space-between' }}>
+          <Head size={12} color={C.muted}>{t('logistics')}</Head>
+          <T size={12} color={C.gold}>{t('assets')}: {assetsNow - spent.assets}</T>
+        </Row>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-          {content.venues.map((v) => {
-            const active = card.venue === v.tier;
-            const affordable = v.cost <= me.cash;
+          {LOGISTICS_CATEGORIES.map((cat) => {
+            const cur = logisticsTier(content, cat, me.logistics[cat]);
+            const next = nextLogistics(me, content, cat);
+            const chosen = card.purchases.includes(cat);
+            const canBuy = !!next && (chosen || (assetsNow - spent.assets >= next.assets && me.cash - spent.money >= next.cost));
+            const label = cat === 'arena' ? t('venue') : t(cat);
             return (
-              <Pressable key={v.tier} disabled={!affordable} onPress={() => { sfx.click(); setCard((c) => ({ ...c, venue: v.tier })); }}>
-                <LinearGradient colors={active ? [shade(info.color, -0.2), shade(info.color, -0.75)] : ['#171C29', '#0D1018']}
-                  style={{ width: narrow ? 124 : 150, padding: narrow ? 7 : 10, borderRadius: 3, borderWidth: active ? 2 : 1, borderColor: active ? info.color : C.line, opacity: affordable ? 1 : 0.35, gap: 2 }}>
-                  <Head size={narrow ? 12 : 14} numberOfLines={1} style={{ textTransform: 'none' }}>{lang === 'he' ? v.tierHe ?? v.tier : v.tier}</Head>
-                  <Num size={narrow ? 15 : 18} color={C.gold}>{v.cost ? money(v.cost) : t('free')}</Num>
-                  <T size={narrow ? 10 : 11} color="#ffffffaa">{(v.capacity + (isPle ? 5000 : 0)).toLocaleString()} · ${v.ticket + (isPle ? 2 : 0)} · +{v.quality + (isPle ? 5 : 0)}%</T>
+              <Pressable key={cat} disabled={!canBuy} onPress={() => { sfx.click(); togglePurchase(cat); }}>
+                <LinearGradient colors={chosen ? [shade(info.color, -0.2), shade(info.color, -0.75)] : ['#171C29', '#0D1018']}
+                  style={{ width: narrow ? 132 : 160, padding: narrow ? 7 : 10, borderRadius: 3, borderWidth: chosen ? 2 : 1, borderColor: chosen ? info.color : C.line, gap: 2 }}>
+                  <T size={narrow ? 10 : 11} color={C.muted}>{label} · {me.logistics[cat] + 1}</T>
+                  <Head size={narrow ? 12 : 14} numberOfLines={1} style={{ textTransform: 'none' }}>{lang === 'he' ? cur.nameHe ?? cur.name : cur.name}</Head>
+                  <T size={narrow ? 10 : 11} color="#ffffffaa">+{cur.quality}%</T>
+                  {next ? (
+                    <T size={narrow ? 10 : 11} color={canBuy ? C.gold : '#ffffff55'} numberOfLines={1}>{chosen ? '✓ ' : ''}{t('upgrade')}: {money(next.cost)} · {next.assets} {t('assets')}</T>
+                  ) : <T size={narrow ? 10 : 11} color={C.muted}>{t('maxed')}</T>}
                 </LinearGradient>
               </Pressable>
             );
           })}
+          {isPle ? (
+            <Pressable disabled={!card.pleBoost && (assetsNow - spent.assets < 1 || me.cash - spent.money < 50000)} onPress={() => { sfx.click(); setCard((c) => ({ ...c, pleBoost: !c.pleBoost })); }}>
+              <LinearGradient colors={card.pleBoost ? [shade(C.gold, -0.3), shade(C.gold, -0.8)] : ['#171C29', '#0D1018']}
+                style={{ width: narrow ? 132 : 160, padding: narrow ? 7 : 10, borderRadius: 3, borderWidth: card.pleBoost ? 2 : 1, borderColor: card.pleBoost ? C.gold : C.line, gap: 2 }}>
+                <Head size={narrow ? 12 : 14} numberOfLines={2} style={{ textTransform: 'none' }}>{t('pleBoost')}</Head>
+                <T size={narrow ? 10 : 11} color="#ffffffaa">+5,000 · +$2 · +5%</T>
+                <T size={narrow ? 10 : 11} color={C.gold}>{card.pleBoost ? '✓ ' : ''}{money(50000)} · 1 {t('assets')}</T>
+              </LinearGradient>
+            </Pressable>
+          ) : null}
         </ScrollView>
       </Panel>
 

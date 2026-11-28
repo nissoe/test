@@ -40,7 +40,7 @@ test('draft fills every roster and respects budget', () => {
   const { state } = newGame(defaultSettings(3), content);
   const seen = new Set<string>();
   for (const b of state.brands) {
-    assert.equal(b.roster.length, 20);
+    assert.ok(b.roster.length >= 20 && b.roster.length <= 30, `roster ${b.roster.length}`);
     assert.ok(b.cash >= 0, `${b.id} cash ${b.cash}`);
     for (const id of b.roster) {
       assert.ok(!seen.has(id));

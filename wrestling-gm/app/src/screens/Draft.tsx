@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { aiPick, applyPick, draftPool, draftValue } from '../../../engine/src/draft.ts';
+import { aiOptionalRounds, aiPick, applyPick, draftPool, draftValue } from '../../../engine/src/draft.ts';
 import { setupTitles } from '../../../engine/src/game.ts';
 import type { ClassName, Wrestler } from '../../../engine/src/types.ts';
 import { brandInfo } from '../data.ts';
@@ -58,6 +58,7 @@ export function Draft() {
   };
 
   const finish = () => {
+    aiOptionalRounds(st, g.rng); // היריבים ממשיכים לבחור עד שהכסף נגמר, כמו במקור
     setupTitles(st);
     sfx.fanfare();
     sfx.crowd(0.8, 3);
