@@ -1,0 +1,896 @@
+<title>חלונות המקור מקרוב</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Secular+One&display=swap">
+<style>
+/* Layout: one reading column (≈70ch) under a "production bible" cover band; sticky contents on wide screens. RTL first. */
+:root {
+  --paper: #f5f6f9;
+  --sheet: #ffffff;
+  --ink: #161922;
+  --ink-soft: #4a5063;
+  --rule: #dfe2ea;
+  --accent: #9e1830;      /* championship red: section marks, links */
+  --gold: #a87412;        /* belt gold: decisions */
+  --gold-tint: #fbf3e2;
+  --verify: #b3471d;      /* "to verify" */
+  --verify-tint: #fdeee6;
+  --note-tint: #eef1f7;
+  --cover-bg: #141822;
+  --cover-ink: #f2f3f7;
+  --cover-soft: #aab1c4;
+
+  --font-display: "Secular One", "Assistant", system-ui, sans-serif;
+  --font-body: "Assistant", "Segoe UI", "Arial Hebrew", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-4: clamp(2rem, 5vw, 2.875rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1219; --sheet: #161a23; --ink: #e9ebf1; --ink-soft: #a3a9ba; --rule: #2a303d;
+    --accent: #f06475; --gold: #e3b552; --gold-tint: #2a2416; --verify: #f08a5d; --verify-tint: #2c1d16;
+    --note-tint: #1d2230; --cover-bg: #0a0d13; --cover-ink: #f2f3f7; --cover-soft: #9aa2b6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1219; --sheet: #161a23; --ink: #e9ebf1; --ink-soft: #a3a9ba; --rule: #2a303d;
+  --accent: #f06475; --gold: #e3b552; --gold-tint: #2a2416; --verify: #f08a5d; --verify-tint: #2c1d16;
+  --note-tint: #1d2230; --cover-bg: #0a0d13; --cover-ink: #f2f3f7; --cover-soft: #9aa2b6;
+  color-scheme: dark;
+}
+
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.7; }
+.doc { direction: rtl; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Cover */
+.cover { background: var(--cover-bg); color: var(--cover-ink); }
+.cover-inner { max-width: 1120px; margin: 0 auto; padding-block: 48px 40px; display: grid; gap: 14px; }
+.eyebrow { font-family: var(--font-data); font-size: var(--step--1); letter-spacing: 0.06em; color: var(--cover-soft); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.eyebrow .live { color: #ff6b7d; }
+.cover h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-4); line-height: 1.15; margin: 0; text-wrap: balance; }
+.cover .lead { font-size: var(--step-1); color: var(--cover-soft); max-width: 62ch; margin: 0; }
+.belt { height: 4px; background: linear-gradient(90deg, var(--gold) 0 70%, var(--accent) 70% 100%); }
+
+/* Body grid */
+.layout { max-width: 1120px; margin: 0 auto; padding-block: 32px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+@media (min-width: 1000px) { .layout { grid-template-columns: 240px minmax(0, 1fr); } }
+.toc { font-size: var(--step--1); }
+@media (min-width: 1000px) { .toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; max-height: calc(100vh - 48px); overflow: auto; } }
+.toc-title { font-family: var(--font-data); letter-spacing: 0.06em; color: var(--ink-soft); margin: 0 0 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a { display: flex; gap: 8px; color: var(--ink); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+.toc a:hover, .toc a:focus-visible { background: var(--note-tint); }
+.toc .n { font-family: var(--font-data); color: var(--accent); min-width: 2ch; }
+
+.content { min-width: 0; max-width: 72ch; }
+.content > :first-child { margin-top: 0; }
+.content h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); line-height: 1.25; margin: 56px 0 12px; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; gap: 14px; align-items: baseline; text-wrap: balance; scroll-margin-top: 24px; }
+.content h2 .n { font-family: var(--font-data); font-size: var(--step-1); color: var(--accent); }
+.content h3 { font-size: var(--step-1); font-weight: 700; margin: 32px 0 8px; scroll-margin-top: 24px; }
+.content h4 { font-size: var(--step-0); font-weight: 700; margin: 24px 0 4px; color: var(--ink-soft); }
+.content p, .content ul, .content ol { margin: 0 0 14px; }
+.content ul, .content ol { padding-inline-start: 1.4em; }
+.content li + li { margin-top: 4px; }
+.content a { color: var(--accent); text-underline-offset: 3px; }
+.content strong { font-weight: 700; }
+.content code { font-family: var(--font-data); font-size: 0.88em; background: var(--note-tint); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.content pre { background: var(--note-tint); padding: 14px 16px; border-radius: 8px; overflow-x: auto; direction: ltr; text-align: left; }
+.content pre code { background: none; padding: 0; }
+.content hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); }
+.content table { border-collapse: collapse; width: 100%; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.content th, .content td { text-align: start; padding: 9px 12px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.content th { font-weight: 700; background: var(--note-tint); white-space: nowrap; }
+.content tr:last-child td { border-bottom: 0; }
+
+/* Callouts: > [!החלטה] / > [!לאמת] / > [!הערה] / > [!לגרסה שלנו] */
+.callout { margin: 0 0 20px; padding: 14px 16px; border-radius: 10px; background: var(--note-tint); border-inline-start: 4px solid var(--ink-soft); }
+.callout > :last-child { margin-bottom: 0; }
+.callout-label { font-family: var(--font-data); font-size: var(--step--1); letter-spacing: 0.04em; margin: 0 0 4px; color: var(--ink-soft); }
+.callout.decision { background: var(--gold-tint); border-color: var(--gold); }
+.callout.decision .callout-label { color: var(--gold); }
+.callout.verify { background: var(--verify-tint); border-color: var(--verify); }
+.callout.verify .callout-label { color: var(--verify); }
+.callout.ours { border-color: var(--accent); }
+.callout.ours .callout-label { color: var(--accent); }
+.content blockquote { margin: 0 0 20px; padding: 4px 16px; border-inline-start: 3px solid var(--rule); color: var(--ink-soft); }
+
+/* Inline badge: [[לאמת]] */
+.badge { display: inline-block; font-family: var(--font-data); font-size: 0.72em; line-height: 1.6; padding: 0 7px; border-radius: 999px; border: 1px solid var(--verify); color: var(--verify); vertical-align: 0.1em; white-space: nowrap; }
+
+.foot { border-top: 1px solid var(--rule); }
+.foot-inner { max-width: 1120px; margin: 0 auto; padding-block: 20px 32px; font-size: var(--step--1); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.foot code { font-family: var(--font-data); direction: ltr; unicode-bidi: isolate; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+</style>
+<div class="doc" dir="rtl" lang="he">
+  <header class="cover">
+    <div class="cover-inner gutter">
+      <div class="eyebrow"><span class="live">● מחקר</span><span>גרסה 0.1</span><span>2026-11-28</span><span>סטטוס: תיעוד מסרטוני משחק של MyGM ב-2K26. 19 החלונות של מפת החלונות ב-ui.md, עם חותמות זמן</span></div>
+      <h1>חלונות המקור מקרוב</h1>
+      <p class="lead">איך נראה כל חלון ב-MyGM של 2K26, לפי סרטוני משחק: מה בכל אזור במסך ובאיזה רוחב בערך, אילו עמודות ונתונים, מסננים ומיון, רמזי כפתורים ומה קורה בכל פעולה. הצילומים נשמרו במחשב בלבד ולא עולים למאגר.</p>
+    </div>
+    <div class="belt"></div>
+  </header>
+  <div class="layout gutter">
+    <nav class="toc" aria-label="תוכן העניינים">
+      <p class="toc-title">תוכן העניינים</p>
+      <ol><li><a href="#s1"><span class="n">01</span><span>בקצרה</span></a></li><li><a href="#s2"><span class="n">02</span><span>המקורות</span></a></li><li><a href="#s3"><span class="n">03</span><span>מה משותף לכל החלונות</span></a></li><li><a href="#s4"><span class="n">04</span><span>1. הגדרות עונה</span></a></li><li><a href="#s5"><span class="n">05</span><span>2. בחירת מנהל ומותג</span></a></li><li><a href="#s6"><span class="n">06</span><span>3. דראפט</span></a></li><li><a href="#s7"><span class="n">07</span><span>4. מסך הבית</span></a></li><li><a href="#s8"><span class="n">08</span><span>5. בניית תוכנית</span></a></li><li><a href="#s9"><span class="n">09</span><span>6. בחירת קרב</span></a></li><li><a href="#s10"><span class="n">10</span><span>7. בחירת פרומו</span></a></li><li><a href="#s11"><span class="n">11</span><span>8. לוגיסטיקה</span></a></li><li><a href="#s12"><span class="n">12</span><span>9. ניהול רוסטר</span></a></li><li><a href="#s13"><span class="n">13</span><span>10. גיוס</span></a></li><li><a href="#s14"><span class="n">14</span><span>11. חוזים</span></a></li><li><a href="#s15"><span class="n">15</span><span>12. טריידים</span></a></li><li><a href="#s16"><span class="n">16</span><span>13. קלפי כוח וחנות</span></a></li><li><a href="#s17"><span class="n">17</span><span>14. עונה</span></a></li><li><a href="#s18"><span class="n">18</span><span>15. יומן ומטרות</span></a></li><li><a href="#s19"><span class="n">19</span><span>16. אירועים ובקשות</span></a></li><li><a href="#s20"><span class="n">20</span><span>17. דוח אחרי קרב</span></a></li><li><a href="#s21"><span class="n">21</span><span>18. דוח סוף שבוע</span></a></li><li><a href="#s22"><span class="n">22</span><span>19. סוף עונה</span></a></li><li><a href="#s23"><span class="n">23</span><span>מספרים חדשים (להחלטה 72)</span></a></li><li><a href="#s24"><span class="n">24</span><span>לא ברור</span></a></li></ol>
+    </nav>
+    <main class="content">
+<h2 id="s1"><span class="n">01</span><span>בקצרה</span></h2>
+<ul>
+<li><strong>המקורות:</strong> חמישה סרטונים של 2K26 (רשימה למטה). רוב החלונות מהמדריך של CodyVerse, שעובר על המשחק מההגדרות ועד הטריידים. בקשות, חוזים וסוף עונה מסדרת Immortal של Dan Allen.</li>
+<li><strong>הצילומים:</strong> 34 תמונות בתיקייה <code>research/screens/</code>, בשמות <code>NN-חלון-K.png</code>. התיקייה מוחרגת ב-<code>.gitignore</code>, כי המאגר ציבורי. מי שצריך את התמונות מצלם מחדש לפי חותמות הזמן כאן.</li>
+<li><strong>רוחב האזורים:</strong> באחוזים מרוחב התמונה (16:9), מדידה בעין מהצילום. לא מדויק לנקודה.</li>
+<li><strong>מה לא נמצא:</strong> מחירי האולמות בשכבות 3 עד 6, ומסך הדירוג של העונה (לשונית CAREER). פירוט בסוף.</li>
+</ul>
+<div class="callout note"><p class="callout-label">הערה</p><p>התיעוד מתאר את המבנה, הנתונים והפעולות. הגרפיקה עצמה (לוגואים, דיוקנאות, אמנות המותגים) לא מתוארת, כי אצלנו היא בזהות שלנו.</p>
+</div>
+<h2 id="s2"><span class="n">02</span><span>המקורות</span></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>קוד</th>
+<th>סרטון</th>
+<th>ערוץ</th>
+<th>מה יש בו</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td><a href="https://www.youtube.com/watch?v=xXhZFCuUvR8">The ULTIMATE MyGM Guide For Beginners and Experts</a></td>
+<td>CodyVerse, מרץ 2026</td>
+<td>מדריך מלא: הגדרות, דראפט, בנייה, דוחות, אירוע שיא, גיוס, טריידים</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><a href="https://www.youtube.com/watch?v=CfBU81ae2bA">MyGM (All Trophies &amp; Full &quot;Canceled&quot; Playthrough)</a></td>
+<td></td>
+<td>עונה מלאה בלי הסברים</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><a href="https://www.youtube.com/watch?v=H12vPFcYowI">MyGM Immortal Difficulty - Season 2 Draft</a></td>
+<td>Dan Allen</td>
+<td>תחילת עונה 2: שומרים (Keepers)</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><a href="https://www.youtube.com/watch?v=-GWseVWMn6M">MyGM Immortal Difficulty - Our First Wrestlemania</a></td>
+<td>Dan Allen</td>
+<td>הודעות, בקשות, חוזים, סיכום עונה</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><a href="https://www.youtube.com/watch?v=lzL4Xw7Qe3g">MyGM Is DEEPER Than You Think! Full Beginners Guide</a></td>
+<td>Wrestle Labs</td>
+<td>לוגיסטיקה ואולמות</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="s3"><span class="n">03</span><span>מה משותף לכל החלונות</span></h2>
+<p><strong>סרגל עליון קבוע</strong> (בכל חלונות המותג, <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1200s">S1 20:00</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל-מרכז</td>
+<td>&quot;SHOW 1 OF 50&quot; ומתחת העיר של התוכנית. מתחת: &quot;BUDGET&quot; ו-&quot;SHOW COST&quot; (העלות של התוכנית שנבנית, מתעדכנת בזמן הבנייה)</td>
+</tr>
+<tr>
+<td>מרכז</td>
+<td>לוגו המותג (באירוע שיא: לוגו האירוע)</td>
+</tr>
+<tr>
+<td>ימין-מרכז</td>
+<td>גביעים &quot;0 OF 10 TROPHIES&quot;, &quot;SEASON 1 RANK : 3&quot;, ומתחת &quot;FANS&quot;</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>שורת לשוניות</strong> מתחת לסרגל, לכל הרוחב: HOME · BOOK SHOW · SHOW LOGISTICS · MANAGE ROSTER · POWER CARDS · CAREER. מעבר בין לשוניות בכתפיות L1/R1 (הסמלים בשני קצוות השורה). כוכבית ליד לשונית מסמנת שיש בה משהו חדש (למשל לוגיסטיקה של אירוע שיא).</p>
+<p><strong>רמזי כפתורים</strong> בפינה השמאלית התחתונה, בשורה אחת: אייקון הכפתור ואחריו הפעולה. קבועים כמעט בכל חלון: SELECT, BACK או EXIT MyGM, ‏GM ASSISTANT (על R3), ‏INFO (על לוח המגע).</p>
+<p><strong>רקע:</strong> גרפיקה של המותג (צבעים ולוגו בגדול, מטושטש), ובאירוע שיא רקע בעיצוב האירוע. לא זירה תלת-ממדית חיה. החלונות עצמם הם לוחות כהים שקופים למחצה מעל הרקע.</p>
+<p><strong>כרטיס מתאבק קטן</strong> (בכל רשת של מתאבקים): מספר רמת הזירה בתוך מגן בפינה, אייקון צד (טוב ירוק, רע אדום), אייקון ושם מחלקה, שמות המומחיות בקרבות באותיות קטנות, ובצד ימין שלושה מספרים בטור: POP, ‏STA, ‏MOR (פרצוף). מתאבק ביריבות: שם היריב ופס של 4 מקטעים. פצוע: הכרטיס אדום, עם &quot;X WEEK(S)&quot;.</p>
+<p><strong>שעון בנייה:</strong> כשהשעון פועל, הוא מוצג בפינה הימנית התחתונה (&quot;04:55&quot;) בכל החלונות, כולל ההודעות (<a href="https://www.youtube.com/watch?v=-GWseVWMn6M&t=786s">S4 13:06</a>).</p>
+<h2 id="s4"><span class="n">04</span><span>1. הגדרות עונה</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=175s">S1 2:55</a>, הסבר על כל שורה מ-<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=164s">S1 2:44</a> עד 8:17. צילום: <code>01-season-settings-1.png</code>.</p>
+<p><strong>פריסה:</strong> חלון &quot;SESSION SETTINGS&quot; במרכז. משמאל רשימת הגדרות (כ-45% מהרוחב), שורה לכל הגדרה: שם משמאל, ערך באמצע עם חצים. מימין לוח הסבר (כ-27%) עם שם ההגדרה המסומנת ומשפט הסבר.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>הגדרה</th>
+<th>ערכים שנראו</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI DIFFICULTY</td>
+<td>Easy עד Immortal (Immortal חדשה ב-2K26)</td>
+</tr>
+<tr>
+<td>GAME DIFFICULTY</td>
+<td>אותן רמות. קובעת כמה קרבות אמצע, מורל, פציעות, ירידת סיבולת</td>
+</tr>
+<tr>
+<td>WIN CONDITION</td>
+<td>FANS או TROPHIES</td>
+</tr>
+<tr>
+<td>HALL OF FAME TROPHIES</td>
+<td>1 עד 30, בקפיצות של כ-5. גביע אחד = משחק של עונה אחת</td>
+</tr>
+<tr>
+<td>OPENING BUDGET</td>
+<td>‏3 עד 7 מיליון, ברירת מחדל 5,000,000</td>
+</tr>
+<tr>
+<td>PLAYER ORDER</td>
+<td>Default, Snake, Round Robin, Reverse Rank, Random. אותו סדר משמש גם לדראפט</td>
+</tr>
+<tr>
+<td>SHAKE UPS</td>
+<td>ON/OFF (אירועים אקראיים אחרי כל אירוע שיא)</td>
+</tr>
+<tr>
+<td>POWER CARD STORE</td>
+<td>ON/OFF (חנות של 3 קלפים בשבוע, חדש ב-2K26)</td>
+</tr>
+<tr>
+<td>DRAFT POOL</td>
+<td>Default או Custom (רק במשחק מקומי)</td>
+</tr>
+<tr>
+<td>AUTO DRAFT</td>
+<td>ON/OFF</td>
+</tr>
+<tr>
+<td>MATCH UNLOCKS</td>
+<td>Default (נפתחים דרך לוגיסטיקה) או Classic (הכול פתוח)</td>
+</tr>
+<tr>
+<td>BOOKING TIMER (MINS)</td>
+<td>OFF, או 1 עד 15 דקות</td>
+</tr>
+<tr>
+<td>TIMER PENALTY (% FANS)</td>
+<td>נעול עם מנעול ועל 0 כשהשעון כבוי. אחוז שהשחקן קובע (בהסבר: 20% או 100%)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>פעולות:</strong> חצים משנים ערך, ולוח ההסבר מתעדכן לפי השורה המסומנת. לפני החלון הזה בוחרים משחק מקומי או אונליין. באונליין אין צפייה או משחק בקרבות, רק הדמיה (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=55s">S1 0:55</a>).</p>
+<h2 id="s5"><span class="n">05</span><span>2. בחירת מנהל ומותג</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=112s">S1 1:52</a>. צילום: <code>02-gm-brand-1.png</code>.</p>
+<p><strong>פריסה:</strong> חלון &quot;ADD PLAYERS&quot;.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-55%</td>
+<td>4 עמודות שחקנים (PLAYER 1–4). בעמודה תפוסה: תווית HUMAN או CPU, דיוקן גדול של המנהל ושמו. בעמודה ריקה: פלוס ו-&quot;ADD PLAYER&quot;</td>
+</tr>
+<tr>
+<td>ימין, למעלה</td>
+<td>כ-30%</td>
+<td>&quot;SELECT YOUR GM&quot;: רשת דיוקנאות 5×4, המסומן במסגרת</td>
+</tr>
+<tr>
+<td>ימין, למטה</td>
+<td></td>
+<td>שם המנהל המסומן, אייקון הקלף הבלעדי שלו ותיאור הקלף (&quot;X2 PER SEASON...&quot;)</td>
+</tr>
+<tr>
+<td>ימין, תחתית</td>
+<td></td>
+<td>&quot;ONLINE COMPATIBLE: YES&quot; עם סמל רשת</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>תחתית:</strong> &quot;PARTICIPATING PLAYERS MUST BE ASSIGNED A HUMAN OR CPU ROLE AND BE READY BEFORE CONTINUING&quot;. רמזים: SELECT, BACK, INFO.</p>
+<p><strong>פעולות:</strong> אפשר לבחור אקראי לשניהם, או אקראי רק למנהל או רק למותג (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=140s">S1 2:20</a>). בחירת המותג באותו זרם (לא צולמה).</p>
+<h2 id="s6"><span class="n">06</span><span>3. דראפט</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=545s">S1 9:05</a> (לוח), <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=590s">S1 9:50</a> (מידע על מתאבק), <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1060s">S1 17:40</a> (בחירת אלופים). צילומים: <code>03-draft-1.png</code> עד <code>03-draft-3.png</code>.</p>
+<p><strong>פריסה:</strong> שלוש עמודות, לא שתיים.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>למעלה משמאל</td>
+<td></td>
+<td>&quot;BUDGET: $7,000,000&quot;</td>
+</tr>
+<tr>
+<td>שמאל</td>
+<td>כ-22%</td>
+<td>&quot;PICKING NOW&quot; עם הסיבוב והבחירה, לוגו המותג שבוחר. מתחת &quot;DRAFT ORDER&quot; לסיבוב. בתחתית &quot;RECOMMENDATIONS&quot;: 4 מתאבקים מומלצים עם רמת זירה</td>
+</tr>
+<tr>
+<td>מרכז, ראש</td>
+<td>כ-44%</td>
+<td>המתאבק המסומן: דיוקן, שם גדול, ושורה: עלות, רמת זירה, צד, מחלקה, STA, ‏POP</td>
+</tr>
+<tr>
+<td>מרכז, סרגל</td>
+<td></td>
+<td>L1 · ALL · MEN · WOMEN · 5 אייקוני מחלקה · 2 אייקוני צד · R1</td>
+</tr>
+<tr>
+<td>מרכז, טבלה</td>
+<td></td>
+<td>עמודות: NAME · COST (ממוין יורד כברירת מחדל, חץ ליד הכותרת) · RING LVL · ROLE · CLASS · STA · POP. 9 שורות גלויות, השורה המסומנת לבנה</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-22%</td>
+<td>&quot;ROSTER&quot; עם שם המותג (אפשר לדפדף בין מותגים), רשימת מי שנבחר. בתחתית &quot;ROSTER BREAKDOWN&quot;: טובים, רעים, גברים, נשים, ו-5 המחלקות, מספר לכל אחד</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>רמזים:</strong> ✕ SELECT · □ SUPERSTAR INFO · ○ EXIT MyGM · △ SORT DRAFT LIST · L3 RECOMMEND · לוח מגע HELP.</p>
+<p><strong>חוקים שנראו:</strong> 11 סיבובים ידניים לפחות, ואז אפשר לצאת (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=506s">S1 8:26</a>). העלות נבנית מרמת זירה, סיבולת, פופולריות ומיקרופון. הסיבולת נקבעת אקראית בכל דראפט. אפשר למיין לפי רמת זירה (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=995s">S1 16:35</a>).</p>
+<p><strong>מידע על מתאבק</strong> (□, מסך מלא):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-30%</td>
+<td>שם גדול, דיוקן. בתחתית תיבת הסבר על השדה המסומן (למשל CLASS: מה כל מחלקה ועם מי היא מתאימה)</td>
+</tr>
+<tr>
+<td>מרכז</td>
+<td>כ-23%</td>
+<td>שורות: CLASS · ROLE (עם אייקון) · MORALE (מילה ופרצוף, למשל OPTIMISTIC) · PROMO SKILL ‏5/5 עם מיקרופון · POPULARITY ‏65/100 · STAMINA ‏59/100. מתחת &quot;RIVALRY&quot;: שורת 1v1 ושורת 2v2, פס של 4 מקטעים לכל אחת. בתחתית &quot;CONTRACT DURATION&quot;: סוג החוזה (END OF SEASON) והמחיר</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-32%</td>
+<td>&quot;BUDGET&quot; למעלה. מגן רמה נוכחית ← מגן רמה הבאה, ביניהם דרגה (LEGEND, ‏ICON) ו-&quot;EARN 15 MORE RING XP TO LEVEL UP&quot;. מתחת 5 שורות PERK 1–5: שם היתרון ותיאור. יתרון שעוד לא נפתח: &quot;UNLOCKED AT LEVEL 25&quot; עם מנעול</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>בחירת אלופים</strong> (עונה 1, שבוע 1 בלבד): משמאל רשימת התארים לבחירה (&quot;SELECT YOUR ... WORLD CHAMPION&quot;, זוגות, משני), עם לשוניות MEN&#39;S DIVISION / WOMEN&#39;S DIVISION ב-L1/R1. מימין רשת של 3 עמודות כרטיסי מתאבקים, ממוינת לפי פופולריות. הערה בתחתית: אפשר להשאיר תואר פנוי, ובחירה נותנת פופולריות. רמזים: SELECT, CONFIRM SELECTIONS, HELP, ‏CUSTOMIZE BELT (L3), GM ASSISTANT.</p>
+<h2 id="s7"><span class="n">07</span><span>4. מסך הבית</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1200s">S1 20:00</a>. צילום: <code>04-home-1.png</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-42%</td>
+<td>שלוש תיבות בטור: JOURNAL (מצב, משפט, תמונת הנציב) · COMMISSIONER GOAL (‏FULFILLED בירוק או NOT FULFILLED, והמשימה) · SEASON CHALLENGES (&quot;CHALLENGES COMPLETED 0 / 20&quot; ו-4 סמלי גביע)</td>
+</tr>
+<tr>
+<td>מרכז-ימין</td>
+<td>כ-35%</td>
+<td>כותרת BRAND, לוגו גדול. שלוש אריחים: RANK, ‏FANS, ‏BUDGET במספרים גדולים. מתחת שתי ספירות לאחור: &quot;COUNTDOWN TO ... GO HOME SHOW&quot; (3 WEEKS) ו-&quot;COUNTDOWN TO&quot; אירוע השיא (4 WEEKS), עם משפט תיאור</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-18%</td>
+<td>כותרת MANAGER ודיוקן המנהל בגובה מלא</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>רמזים:</strong> SELECT · EXIT MyGM · ‏R3 GM ASSISTANT · INFO.</p>
+<p><strong>פעולות:</strong> בחירת תיבה פותחת פירוט בצד ימין (ראו חלון 15). אם אין הודעות, השבוע נפתח ישר במסך הזה. אם יש, נפתחת קודם תיבת ההודעות (חלון 16).</p>
+<h2 id="s8"><span class="n">08</span><span>5. בניית תוכנית</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1340s">S1 22:20</a> (כרטיס מלא), <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1670s">S1 27:50</a> (הרצה), <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2355s">S1 39:15</a> (אירוע שיא). צילומים: <code>05-book-show-1.png</code> עד <code>05-book-show-3.png</code>.</p>
+<p><strong>פריסה בתוכנית שבועית:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-31%</td>
+<td>הכרטיס ברשת של שני טורים. טור שמאלי: OPENER, ‏MID CARD ×3, ובתחתית MAIN EVENT באריח כפול. טור ימני: משבצות הפרומו (4 ברמה הקשה), או &quot;UNBOOKED&quot; באדום. בכל אריח: דמויות המשתתפים, סוג הקרב (NORMAL, ‏TLC, ‏TABLES), חגורה אם על תואר, ו-&quot;COST&quot;</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-62%</td>
+<td>המשבצת המסומנת בגדול: שם המשבצת, סוג הקרב, &quot;TITLE MATCH&quot; (גם כרצועה אנכית בצד). כרטיסי המשתתפים גבוהים עם &quot;VS&quot;: רמה, שם, POP ‏STA ‏MOR, צד ומחלקה. בתחתית &quot;COST: $18,750&quot; ומתחת &quot;COMMISSIONER GOAL MET&quot;</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>רמזים:</strong> SELECT · EXIT MyGM · □ CLEAR MATCH · SWAP · CONFIRM BOOKING · INFO · GM ASSISTANT.</p>
+<p><strong>מה לא מוצג:</strong> אין תחזית כוכבים לפני ההרצה. רואים רק עלות, נתוני המשתתפים ואם מטרת הנציב מתקיימת. ניקוד הקרב ועקומת הדרמה מופיעים רק אחרי ההרצה (חלון 17).</p>
+<p><strong>הרצת התוכנית:</strong> אותה רשת משמאל. מימין הקרב הנוכחי ושלושה כפתורים: SIMULATE, ‏SPECTATE, ‏PLAY MATCH (באונליין רק הדמיה). רמזים: SELECT, △ SIMULATE SHOW (מדלג על הכול), INFO, ‏R1 ENTRANCE: ON.</p>
+<p><strong>אירוע שיא:</strong> מתחת ללשוניות שורת תת-לשוניות: OPENER · MIDCARDS · MAIN EVENT. בקרבות בין מותגים: 4 עמודות, אחת לכל מותג, וכל מותג מוסיף מתאבק (&quot;ADD SUPERSTAR&quot;), השאר נעולים. משמאל לוח סוג הקרב: שם, תיאור, STAMINA COST, ‏QUALITY BOOST, ‏RING XP GAIN (נמוך/בינוני/גבוה), עלות, ומתחת &quot;MATCH REWARDS&quot;: קלף הכוח שהמנצח מקבל. רמז L3 AUTO-BOOK SHOW. אין עקומת דרמה באירוע שיא, רק איכות הקרבות (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2902s">S1 48:22</a>).</p>
+<h2 id="s9"><span class="n">09</span><span>6. בחירת קרב</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1305s">S1 21:45</a>. צילום: <code>06-match-1.png</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-32%</td>
+<td>MATCH RULES (&quot;ONE-ON-ONE • NORMAL&quot;) · PARTICIPANTS (צלליות עם VS, מתמלאות) · TITLE MATCH ‏OFF · INTERFERENCE ‏OFF · INTERFERERS עם &quot;COST: $0&quot;</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-57%</td>
+<td>שם המשבצת (&quot;OPENER&quot;) גדול ושקוף. סרגל: L1 · &quot;POPULARITY&quot; (המיון הנוכחי) · R1. רשת של 3 עמודות, כרטיסים קטנים (ראו &quot;מה משותף&quot;), עם פס גלילה</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>רמזים:</strong> SELECT · BACK · ‏R1 SUPERSTAR INFO · GM ASSISTANT.</p>
+<p><strong>פעולות:</strong> L1/R1 מחליפים את המיון. בחירת כרטיס ממלאת צללית. מתאבק שכבר בפרומו מסומן במינוס סיבולת (‎-6) על הכרטיס (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1376s">S1 22:56</a>). קרב מעורב (גבר מול אישה) עולה יותר וגובה יותר סיבולת, ולא יכול להיות על תואר.</p>
+<h2 id="s10"><span class="n">10</span><span>7. בחירת פרומו</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1400s">S1 23:20</a>, ‏<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1452s">S1 24:12</a>. צילומים: <code>07-promo-1.png</code>, <code>07-promo-2.png</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-32%</td>
+<td>PROMO TYPE · PARTICIPANTS (דמות, או שתיים עם חץ בפלישה ובקריאה) · &quot;PROMO SKILL&quot; עם מספר גדול · PROMO DETAILS: תיאור, COST, ‏STAMINA, אזהרת DOUBLE BOOKING</td>
+</tr>
+<tr>
+<td>מרכז</td>
+<td>כ-28%</td>
+<td>&quot;PROMO DETAILS&quot;: רשימת 9 סוגים: SELF PROMO · CALL OUT · TAG TEAM CALL OUT · ROLE CHANGE · CLASS CHANGE · ADVERTISING · CHARITY · INVASION · TRAINING</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-25%</td>
+<td>שם הסוג, תיאור, &quot;COST&quot; גדול, השפעה על סיבולת (חץ ירוק, או אדום עם ‎-6 בהזמנה כפולה)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>עלויות שנראו:</strong> SELF PROMO ‏2,500 · CALL OUT ‏3,000 · TRAINING ‏5,000 · CHARITY ‏15,000 · INVASION ‏25,000 דולר.</p>
+<p><strong>פעולות:</strong> בפלישה בוחרים את המותג היריב: מסמנים את המנהל ולוחצים △ כדי לעבור בין היריבים (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1466s">S1 24:26</a>). שינוי צד ושינוי מחלקה תמיד מצליחים, בלי קשר למיקרופון.</p>
+<h2 id="s11"><span class="n">11</span><span>8. לוגיסטיקה</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1277s">S1 21:17</a>, ‏<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2515s">S1 41:55</a> (אירוע שיא), ‏<a href="https://www.youtube.com/watch?v=lzL4Xw7Qe3g&t=846s">S5 14:06</a> (אולם). צילומים: <code>08-logistics-1.png</code> עד <code>08-logistics-3.png</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל, ראש</td>
+<td>כ-33%</td>
+<td>&quot;ASSETS&quot; עם סמל קופסה ומספר (נכס אחד בכל שבוע, לא יותר ולא פחות)</td>
+</tr>
+<tr>
+<td>שמאל</td>
+<td></td>
+<td>4 אריחים, אחד לכל תחום, עם מספר השכבה בענק: ARENA (‏TIER 1 HIGH SCHOOL, עם מחיר כרטיס, קיבולת ובונוס איכות) · CREW (‏ROAD CREW) · EFFECTS (‏BASIC EFFECTS) · ADVERTISING (‏LOCAL SIGNAGE). כל שכבה 1 נותנת +5% איכות</td>
+</tr>
+<tr>
+<td>ימין, ראש</td>
+<td>כ-50%</td>
+<td>שם התחום ו-6 שורות שכבות: הפעילה בירוק עם ACTIVE, הבאה עם נכסים ומחיר, והשאר נעולות במנעול (בלי מחיר)</td>
+</tr>
+<tr>
+<td>ימין, תחתית</td>
+<td></td>
+<td>&quot;LOGISTICS DETAILS&quot;: שכבה, שם, נכסים, מחיר, משפט תיאור, והשפעות: SHOW QUALITY, ‏SHOW COST COMPENSATION או CAPACITY ו-TICKET PRICE, ‏UNLOCKS (סוגי קרב שנפתחים)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>מספרים שנראו:</strong> אולם שכבה 2 (CONCERT HALL): ‏3 נכסים, 100,000 דולר, ‏+8% איכות, קיבולת 5,000, כרטיס 2 דולר. צוות שכבה 2 (BACKSTAGE CREW): ‏2 נכסים, 50,000 דולר, ‏+8% איכות, ‏+1% החזר עלות, פותח Backstage Brawl ו-Last Man Standing. באירוע שיא שורה נוספת &quot;PLE&quot;: נכס אחד ו-50,000 דולר, ‏+5% איכות, ‏+5,000 מקומות, ‏+2 דולר לכרטיס.</p>
+<p><strong>רמזים:</strong> PURCHASE (או SELECT) · BACK · CONFIRM BOOKING · GM ASSISTANT · INFO.</p>
+<h2 id="s12"><span class="n">12</span><span>9. ניהול רוסטר</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=CfBU81ae2bA&t=5940s">S2 1:39:00</a> (תפריט), <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2300s">S1 38:20</a> (רשת). צילומים: <code>09-roster-1.png</code>, <code>09-roster-2.png</code>.</p>
+<p><strong>תפריט הלשונית:</strong> שני אריחים גדולים זה לצד זה: MANAGE ROSTER (לוגו המותג) ו-TALENT SCOUTS.</p>
+<p><strong>הרוסטר:</strong> חלון אחד לכל הרוחב (כ-90%). סרגל L1 · &quot;POPULARITY&quot; · R1 למיון. רשת של 5 עמודות כרטיסים עם גלילה. בכרטיס גם היריבויות: שמות היריבים ופס. פצוע בכרטיס אדום עם מספר השבועות. רמזים: SELECT · BACK · GM ASSISTANT.</p>
+<p><strong>פעולות:</strong> בחירת כרטיס פותחת את מסך המידע של המתאבק (כמו בדראפט). אין עמודת פרטים קבועה לצד הרשת.</p>
+<h2 id="s13"><span class="n">13</span><span>10. גיוס</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2790s">S1 46:30</a>, ‏<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2772s">S1 46:12</a>. צילומים: <code>10-scouts-1.png</code>, <code>10-scouts-2.png</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-18%</td>
+<td>&quot;TALENT SCOUTS&quot; עם סמל זכוכית מגדלת ומספר הסוכנים שנשארו (5 בשבוע). אריח רמה עם חצים: שם וטווח (ROOKIES ‏LEVEL 0-4, ‏IMMORTALS ‏LEVEL 25), &quot;SEARCH COST&quot; ומספר הסוכנים שהחיפוש תופס. מתחת 4 מסננים: GENDER, ‏ROLE, ‏CLASS, ‏PROMO SKILL, כל אחד עם ANY ועלות בסוכנים. בתחתית SEARCH</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-72%</td>
+<td>סרגל מיון (POPULARITY). תוצאות: כרטיסים קטנים בשורה, עם עלות שבועית ומשך חוזה (&quot;$4,500 5 WEEK(S)&quot;)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>רמות:</strong> ‏0–4, ‏5–9, ‏10–14, ‏15–19, ‏20–24, ‏25. נראו: ROOKIES עולה 1,000 דולר וסוכן אחד. IMMORTALS עולה 75,000 דולר ו-3 סוכנים (ב-2K25: 50,000). מסנן מוסיף סוכנים לעלות. מעל 5 סוכנים צריך קלף &quot;I Know a Guy&quot;.</p>
+<p><strong>רמזים:</strong> CONFIRM · BACK · INFO · GM ASSISTANT.</p>
+<h2 id="s14"><span class="n">14</span><span>11. חוזים</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=-GWseVWMn6M&t=143s">S4 2:23</a> (חתימה), <a href="https://www.youtube.com/watch?v=-GWseVWMn6M&t=1614s">S4 26:54</a> (חידוש), <a href="https://www.youtube.com/watch?v=H12vPFcYowI&t=12s">S3 0:12</a> (שומרים לעונה הבאה). צילומים: <code>11-contracts-1.png</code>, <code>11-contracts-2.png</code>, <code>19-season-end-2.png</code>.</p>
+<p><strong>אין חלון חוזים נפרד.</strong> החוזה מופיע בשלושה מקומות:</p>
+<ol>
+<li><strong>חתימה:</strong> במסך המידע של המתאבק, תיבת &quot;CONTRACT DURATION&quot; נצבעת אדום. בתוכה חצים לבחירת המשך (למשל END OF SEASON), המחיר (42,000 דולר) וכפתור SIGN TALENT. בתיבת ההסבר: &quot;SIGN THIS TALENT FOR $42,000&quot;.</li>
+<li><strong>חידוש:</strong> הודעה בתיבת ההודעות (חלון 16): &quot;החוזה שלי נגמר בסוף השבוע&quot;, ובקשה של סכום עד סוף העונה (22,500 דולר). שלוש תשובות: להשתמש באישור חידוש (קלף), לא לחדש, או &quot;בוא נדבר על מספרים&quot; (משא ומתן).</li>
+<li><strong>שומרים בתחילת עונה חדשה:</strong> &quot;SELECT YOUR KEEPERS!&quot;. משמאל הסבר ו-3 משבצות פלוס, ומתחת BUDGET ו-TOTAL COST ו-CONFIRM. מימין רשת של 3 עמודות: כרטיס מתאבק ומתחתיו &quot;COST&quot; גדול. שומר עולה פחות מבדראפט, ומותג אחר לא יכול לבחור אותו. מתאבק עם מורל נמוך לא מוכן לחתום. מיון (LB/RB) וסינון &quot;AVAILABLE&quot; (LT/RT).</li>
+</ol>
+<h2 id="s15"><span class="n">15</span><span>12. טריידים</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2928s">S1 48:48</a>, ‏<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=3008s">S1 50:08</a>. צילומים: <code>12-trades-1.png</code>, <code>12-trades-2.png</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ראש</td>
+<td></td>
+<td>&quot;SHOW 6&quot;, ‏&quot;REQUEST A TRADE&quot;. לכל צד: דירוג, מעריצים, גביעים, ודיוקן המנהל. באמצע &quot;TRADE ATTEMPTS&quot; עם 5 ריבועים</td>
+</tr>
+<tr>
+<td>שמאל</td>
+<td>כ-44%</td>
+<td>המותג שלי (PLAYER 1) ותקציב. רשת 3×2: שלוש &quot;ADD TALENT TO TRADE&quot;, שתיים &quot;ADD POWER CARD TO TRADE&quot;, ו-&quot;CASH&quot; עם סכום. מתחת סיכום הרוסטר (צדדים, מגדר, מחלקות)</td>
+</tr>
+<tr>
+<td>אמצע</td>
+<td>כ-3%</td>
+<td>פס אנכי: מד אמון מול המחשב. מתמלא עם כל הצעה לא הוגנת, ובסוף המחשב מפסיק לנהל משא ומתן</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-44%</td>
+<td>אותו דבר לצד השני</td>
+</tr>
+<tr>
+<td>תחתית</td>
+<td></td>
+<td>תיבת מצב (&quot;AWAITING TRADE PROPOSAL FROM RAW&quot;), ומתחת PROPOSE TRADE · ACCEPT TRADE · DECLINE TRADE</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>הוספת קלף:</strong> נפתח לוח מעל הצד שלי: הקלף המסומן בגדול עם תיאור, WEEKLY LIMIT ו-QUANTITY, ומתחת רשת המלאי.</p>
+<p><strong>רמזים:</strong> END TRADING · EDIT TRADE · INFO · GM ASSISTANT.</p>
+<p><strong>חוקים:</strong> ערך קלף מהחנות = מחיר החנות. קלפי מנהל, מותג ואירוע שיא מסומנים בערך לא ידוע. הטריידים אחרי כל אירוע שיא.</p>
+<h2 id="s16"><span class="n">16</span><span>13. קלפי כוח וחנות</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1238s">S1 20:38</a>. צילום: <code>13-power-cards-1.png</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל, ראש</td>
+<td>כ-58%</td>
+<td>&quot;STORE&quot;: שלושה קלפים בשורה. בכל קלף: &quot;POWER CARD&quot;, אייקון, שם, &quot;TOTAL COST&quot;</td>
+</tr>
+<tr>
+<td>שמאל, תחתית</td>
+<td></td>
+<td>&quot;INVENTORY&quot; ו-&quot;10 AVAILABLE POWER CARDS&quot; באדום. רשת 3 עמודות: אייקון, שם, כמות בפינה</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-27%</td>
+<td>הקלף המסומן בגדול (שם, כמות, מחיר), ומתחת &quot;DETAILS&quot;: תיאור, WEEKLY LIMIT, ‏QUANTITY, ‏STORE (מחיר)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>רמזים:</strong> PURCHASE · EXIT MyGM · GM ASSISTANT · INFO. בחנות: Health Spa I ‏20,000, ‏Get Schooled I ‏25,000, ‏Funkadelic ‏50,000.</p>
+<h2 id="s17"><span class="n">17</span><span>14. עונה</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1520s">S1 25:20</a>. צילום: <code>14-season-1.png</code>.</p>
+<p><strong>אתגרי העונה</strong> (נפתח מתיבת SEASON CHALLENGES בבית):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-38%</td>
+<td>&quot;SEASON CHALLENGES&quot;: רשימה גוללת. בכל שורה: אייקון, שם, תיאור (&quot;BOOK 15 SHOWS WITH AN ADVERTISEMENT PROMO&quot;) ופס התקדמות</td>
+</tr>
+<tr>
+<td>ימין, ראש</td>
+<td>כ-47%</td>
+<td>&quot;SEASON CHALLENGE TROPHIES&quot;, ‏&quot;CHALLENGES COMPLETED 0 / 20&quot;, ‏&quot;COMPLETE 5 SEASON CHALLENGES TO EARN A HALL OF FAME TROPHY FOR THE SEASON&quot;, ו-4 סמלי גביע</td>
+</tr>
+<tr>
+<td>ימין, תחתית</td>
+<td></td>
+<td>האתגר המסומן: שם, התקדמות (0 / 15), ‏&quot;REWARDS&quot; עם אייקון והסבר (קלף אקראי או קבוע)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>לא צולם:</strong> לשונית CAREER (דירוג המותגים, תארים, היסטוריה). הדירוג עצמו נראה בסרגל העליון ובסיכום העונה.</p>
+<h2 id="s18"><span class="n">18</span><span>15. יומן ומטרות</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1210s">S1 20:10</a>, ‏<a href="https://www.youtube.com/watch?v=lzL4Xw7Qe3g&t=880s">S5 14:40</a>. צילומים: <code>15-journal-1.png</code>, <code>15-journal-2.png</code>.</p>
+<p><strong>היומן ומטרת הנציב הם תיבות בבית</strong> (חלון 4), לא חלון נפרד. בחירת מטרת הנציב משאירה את העמודה השמאלית, ומימין נפתח: דיוקן הנציב, &quot;COMMISSIONER GOAL&quot;, המשימה, המצב (V ירוק FULFILLED, או X ‏NOT FULFILLED), ומתחת &quot;REWARDS&quot;: הקלף ותיאורו (Injury Rehab III: מקצר פציעה של מתאבק אחד ב-5 שבועות). רמזים: BACK · GM ASSISTANT.</p>
+<p><strong>מה ביומן:</strong> חוזים זמניים, זוגות עם כימיה, הבטחות שנתת (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1213s">S1 20:13</a>).</p>
+<h2 id="s19"><span class="n">19</span><span>16. אירועים ובקשות</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=-GWseVWMn6M&t=786s">S4 13:06</a>, ‏<a href="https://www.youtube.com/watch?v=-GWseVWMn6M&t=801s">S4 13:21</a>. צילומים: <code>16-requests-1.png</code>, <code>16-requests-2.png</code>.</p>
+<p><strong>לא חלון קופץ.</strong> תיבת הודעות מלאה, בתחילת השבוע לפני הבית:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-27%</td>
+<td>כותרת תיבת ההודעות. רשימה: דיוקן קטן, שם, תחילת ההודעה. המסומנת אדומה</td>
+</tr>
+<tr>
+<td>ימין, ראש</td>
+<td>כ-63%</td>
+<td>השולח: דיוקן, רמה, שם. באמצע: &quot;BUDGET&quot;, ‏&quot;WEEK: 47&quot;, ושלושה נתונים (STA, ‏MOR, ‏POP) ומחלקה. מימין דיוקן המנהל ושמו</td>
+</tr>
+<tr>
+<td>ימין, אמצע</td>
+<td></td>
+<td>ההודעות כבועות: דיוקן, שם, טקסט. כמה בועות ברצף</td>
+</tr>
+<tr>
+<td>ימין, תחתית</td>
+<td></td>
+<td>2–3 תשובות לבחירה, המסומנת עם חץ</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>רמזים:</strong> SELECT · VIEW ROSTER (Y) · HELP · BACK · GM ASSISTANT. השעון בפינה כבר רץ (השעון מתחיל בקריאת ההודעות, <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=460s">S1 7:40</a>).</p>
+<p><strong>דוגמאות:</strong> &quot;רוצה לקרוע את החוזה&quot; (מורל נמוך) · &quot;אני לא מרגישה טוב, אפשר שבועיים חופש?&quot; (סיבולת 29, שתי תשובות: לא / כן) · &quot;גונתר דורש ניצחון&quot; · חוזה שנגמר · דרישה של 100,000 דולר ואיום לעזוב (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2599s">S1 43:19</a>).</p>
+<h2 id="s20"><span class="n">20</span><span>17. דוח אחרי קרב</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1805s">S1 30:05</a> (תוצאות), <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1840s">S1 30:40</a> (דוח קרב). צילומים: <code>17-match-report-1.png</code>, <code>17-match-report-2.png</code>.</p>
+<p><strong>תוצאות התוכנית:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>שמאל</td>
+<td>כ-35%</td>
+<td>לוגו המותג עם L1/R1 למעבר בין מותגים. רשת הכרטיס כמו בבנייה</td>
+</tr>
+<tr>
+<td>ימין, ראש</td>
+<td>כ-54%</td>
+<td>&quot;DRAMA CURVE&quot;: קו ירוק &quot;EXPECTATION&quot; (גבוה בפותח ובראשי, נמוך בקרבות 2 ו-4) מעל עמודות, ולכל משבצת כוכבים מתחת: OPENER · MID CARD ×3 · MAIN EVENT</td>
+</tr>
+<tr>
+<td>ימין, תחתית</td>
+<td></td>
+<td>שלוש לשוניות: RESULTS (כותרת כמו &quot;AMAZING BOOKING&quot; ומשפט הסבר) · RIVALRY OUTCOMES (פסי יריבות) · INJURIES</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>ציוני תוכנית:</strong> Poor, ‏Okay, ‏Good, ‏Amazing, לפי ההתאמה לעקומה (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1720s">S1 28:40</a>).</p>
+<p><strong>דוח קרב</strong> (△ MATCH REPORT): 5 כוכבים גדולים למעלה. פס: סוג הקרב · המשבצת · &quot;COST&quot;. המשתתפים: POP עם שינוי ירוק (‎+4), ‏STA עם שינוי אדום (‎-25), ‏MOR עם חץ. מתחת פס היריבות ו-&quot;RIVALRY GROWS&quot;. בתחתית 10 קטגוריות בשני טורים, כוכבים לכל אחת: POPULARITY · PERFORMANCE · ROLE · CLASS MATCHUPS · MATCH TYPE | RIVALRY · TITLE MATCH · TAG CHEMISTRY · MATCH SPECIALTIES · HOMETOWN.</p>
+<h2 id="s21"><span class="n">21</span><span>18. דוח סוף שבוע</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2016s">S1 33:36</a>. צילום: <code>18-week-report-1.png</code>.</p>
+<p><strong>פריסה:</strong> לוגו המותג למעלה, ושלוש עמודות שוות (כ-31% כל אחת):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>VIEWERSHIP</th>
+<th>REVENUE</th>
+<th>SHOW NOTES</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SHOW QUALITY (ציון D) ‏+6/30</td>
+<td>STARTING CASH ‏177,500</td>
+<td>פיד של תגובות: אייקון, שם משתמש, משפט</td>
+</tr>
+<tr>
+<td>MATCH CARD QUALITY (ציון B) ‏+80/120</td>
+<td>SHOW COST ‏80,500</td>
+<td>גם מתאבקים כותבים</td>
+</tr>
+<tr>
+<td>SUPERSTAR LEVEL BONUSES (כוכב) ‏+19</td>
+<td>NETWORK DEAL PAYOUT ‏18,000</td>
+<td>רמזים לכימיה, ליריבויות</td>
+</tr>
+<tr>
+<td>SHOW BONUSES ‏+0</td>
+<td>ARENA CROWD ‏2,000 · TICKET PRICE ‏1.50</td>
+<td>גלילה ב-R3</td>
+</tr>
+<tr>
+<td><strong>RATINGS SCORE ‏105</strong></td>
+<td>TICKET SALES PAYOUT ‏3,000</td>
+<td></td>
+</tr>
+<tr>
+<td>PROMO FAN BONUS ‏+4,000</td>
+<td>TOTAL FANS ‏1,042,720</td>
+<td></td>
+</tr>
+<tr>
+<td>LOGISTIC FAN BONUS · PLE VICTORIES FAN BONUS · OTHER FAN BONUS</td>
+<td>TELEVISION AD RATE ‏×0.035</td>
+<td></td>
+</tr>
+<tr>
+<td>NEW FANS ‏64,000</td>
+<td>AD REVENUE PAYOUT ‏36,495</td>
+<td></td>
+</tr>
+<tr>
+<td>LAST WEEK&#39;S FANS ‏1,000,000</td>
+<td>PROMO REVENUE BONUS · OTHER REVENUE BONUS</td>
+<td></td>
+</tr>
+<tr>
+<td>FAN RETENTION RATE ‏×0.9800</td>
+<td>GROSS REVENUE ‏57,495</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>TOTAL FANS</strong> · <strong>FANS CHANGE</strong> ‏+42,720</td>
+<td><strong>TOTAL PROFIT/LOSS</strong> ‏-23,005 · <strong>TOTAL BUDGET</strong> ‏154,495</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>הנוסחה, לפי המספרים:</strong> סך המעריצים = (מעריצי השבוע שעבר + מעריצים חדשים) × שיעור השימור: (1,000,000 + 64,000) × 0.98 = 1,042,720. הכנסה מפרסום = סך המעריצים × 0.035. כרטיסים = קהל × מחיר כרטיס. רווח = הכנסה ברוטו פחות עלות התוכנית.</p>
+<p><strong>הערת שוליים בתחתית:</strong> שורות &quot;OTHER&quot; כוללות מעריצים והכנסות מסוגי קרב, לוגיסטיקה, אירועים אקראיים, קלפים ויתרונות. <strong>רמזים:</strong> CONTINUE · BACK · HELP. אחרי הדוח מוצגת מטרת הנציב שהושלמה והדירוג.</p>
+<h2 id="s22"><span class="n">22</span><span>19. סוף עונה</span></h2>
+<p><strong>מקור:</strong> <a href="https://www.youtube.com/watch?v=-GWseVWMn6M&t=3942s">S4 1:05:42</a>, ואחריו <a href="https://www.youtube.com/watch?v=H12vPFcYowI&t=12s">S3 0:12</a>. צילומים: <code>19-season-end-1.png</code>, <code>19-season-end-2.png</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>אזור</th>
+<th>רוחב</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ראש</td>
+<td></td>
+<td>&quot;SEASON 1 SUMMARY&quot;, ולוגו המותג בין LB ל-RB (מעבר בין המותגים)</td>
+</tr>
+<tr>
+<td>שמאל</td>
+<td>כ-40%</td>
+<td>המקום הסופי במספר ענק, המנהל במרכז ושני האלופים עם החגורות</td>
+</tr>
+<tr>
+<td>ימין</td>
+<td>כ-40%</td>
+<td>&quot;SEASON STATS&quot;: TOTAL FANS · TOTAL REVENUE · AVERAGE MATCH QUALITY (‏2.91) · RIVALRIES COMPLETED (34). בתחתית נקודות עמודים (3) עם LS</td>
+</tr>
+<tr>
+<td>תחתית</td>
+<td></td>
+<td>5 פרסים, 3 ועוד 2, כל אחד עם דמות, מספר ותווית: MOST MATCHES WON · MOST POPULARITY GAINED · MOST MATCHES BOOKED · HIGHEST AVERAGE MATCH RATING · MOST WEEKS SPENT INJURED</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>רמזים:</strong> CONTINUE · GM ASSISTANT. <strong>אחרי זה:</strong> שומרים (חלון 11) ודראפט של עונה 2. בעונה 2 אין בחירת אלופים: האלופים שנשארו ממשיכים, והשאר פנויים (<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1062s">S1 17:42</a>).</p>
+<h2 id="s23"><span class="n">23</span><span>מספרים חדשים (להחלטה 72)</span></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>נושא</th>
+<th>מה נמצא</th>
+<th>מקור</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>מחיר הפלישה</td>
+<td>25,000 דולר</td>
+<td><a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1452s">S1 24:12</a>, על המסך</td>
+</tr>
+<tr>
+<td>קנס השעון</td>
+<td>לא קבוע: הגדרה &quot;TIMER PENALTY (% FANS)&quot; שהשחקן קובע. בהסבר 20% ו-100%. נעול על 0 כשהשעון כבוי</td>
+<td><a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=175s">S1 2:55</a>, ‏<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=468s">S1 7:48</a></td>
+</tr>
+<tr>
+<td>שבועות פציעה</td>
+<td>עד 12 שבועות בעונה של 50 (ב-2K25 עד 8). דוגמה: 9 שבועות. יתרון &quot;Quick Recovery&quot;: ‏‎-2 שבועות. Injury Rehab III: ‏‎-5 שבועות. Basic Injury: סיכוי ‎-10%. סיכון מתחת ל-40 סיבולת</td>
+<td><a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2295s">S1 38:15</a>, ‏<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=590s">S1 9:50</a>, ‏<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2840s">S1 47:20</a></td>
+</tr>
+<tr>
+<td>משבצות ב-Immortal</td>
+<td>3 קרבות אמצע בתוכנית רגילה <strong>ובתוכנית שלפני אירוע שיא</strong>, כלומר 5 קרבות. על המסך: 4 משבצות פרומו</td>
+<td><a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=197s">S1 3:17</a>, ‏<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=1340s">S1 22:20</a></td>
+</tr>
+<tr>
+<td>משבצות באירוע שיא (Immortal)</td>
+<td>שני שחקנים: 4 קרבות אמצע. 3–4 שחקנים: 2 קרבות אמצע, 2 פרומואים, 2 קרבות בין מותגים. ניצחון בקרב בין מותגים: 5,000 מעריצים וקלף</td>
+<td><a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=204s">S1 3:24</a>, ‏<a href="https://www.youtube.com/watch?v=xXhZFCuUvR8&t=2350s">S1 39:10</a></td>
+</tr>
+<tr>
+<td>מחירי אולמות 3–6</td>
+<td><strong>לא נמצא.</strong> השורות נעולות ובלי מחיר עד שקונים את השכבה הקודמת. אושר שוב: שכבה 2 עולה 3 נכסים ו-100,000 דולר, ויש 6 שכבות</td>
+<td><a href="https://www.youtube.com/watch?v=lzL4Xw7Qe3g&t=846s">S5 14:06</a></td>
+</tr>
+<tr>
+<td>עוד</td>
+<td>גיוס: מתחילים מ-1,000 דולר, Immortal ‏75,000 ו-3 סוכנים, 5 סוכנים בשבוע. טרייד: 5 ניסיונות. נכס לוגיסטיקה אחד בשבוע. שומרים: 3</td>
+<td>ראו החלונות 8, 10, 11, 12</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="s24"><span class="n">24</span><span>לא ברור</span></h2>
+<ul>
+<li><strong>מחירי אולמות 3–6:</strong> צריך סרטון שבו קונים אולמות גבוהים. אף אחד מהחמישה לא מראה אותם.</li>
+<li><strong>לשונית CAREER:</strong> לא צולמה. כנראה שם הדירוג, התארים וההיסטוריה.</li>
+<li><strong>סתירה בעניין התוכנית שלפני אירוע שיא:</strong> לפי S1, ב-Immortal יש 3 קרבות אמצע גם בתוכנית הזאת. לפי החלטה 72 (NoobFeed), יש בה קרב ועוד פרומו. אולי ההבדל רק בקושי Immortal. נשאר לאימות.</li>
+<li><strong>רמת הקושי של ההדגמה ב-S1:</strong> במסך ההגדרות שבתחילת הסרטון רואים NORMAL, אבל השמירה שבה הוא בונה היא שמירה אחרת, והוא אומר שהיא בקושי הגבוה ביותר. 4 משבצות הפרומו מתאימות לזה.</li>
+</ul>
+
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot-inner gutter"><span>מקור המסמך: <code>wrestling-gm/docs/ui-original.md</code></span><span>נבנה מהתבנית האחידה של מסמכי הפרויקט</span></div>
+  </footer>
+</div>
