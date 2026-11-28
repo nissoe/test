@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { Rng } from '../src/rng.ts';
 import { loadContent } from '../src/content.ts';
 import { rateMatch } from '../src/rating.ts';
-import { advanceWeek, endSeason, isSeasonOver, newGame } from '../src/game.ts';
+import { advanceWeek, endSeason, isSeasonOver, midSeasonBoost, newGame } from '../src/game.ts';
+import { CONFIG } from '../src/config.ts';
 import { defaultSettings } from '../src/setup.ts';
 import { slotsFor } from '../src/ai.ts';
 
@@ -54,6 +55,8 @@ test('go-home show gets +1 slot', () => {
   const { state } = newGame(defaultSettings(1), content);
   assert.equal(slotsFor(state, content, 1).matches, 4); // Normal
   assert.equal(slotsFor(state, content, 2).matches, 5); // before PLE week 3
+  assert.equal(slotsFor(state, content, 1).promos, 3);
+  assert.equal(slotsFor(state, content, 2).promos, 4); // go-home: +1 promo too
 });
 
 test('full 50-week season runs with 16 PLEs, same seed = same result', () => {
@@ -75,4 +78,14 @@ test('25-week season has 6 PLEs', () => {
   const { state, rng } = newGame(defaultSettings(5, { seasonWeeks: 25 }), content);
   while (!isSeasonOver(state)) advanceWeek(state, content, rng);
   assert.equal(state.history.filter((h) => h.isPle).length / 4, 6);
+});
+
+test('mid-season boost lifts up to 6 wrestlers per brand', () => {
+  const { state } = newGame(defaultSettings(3), content);
+  const b = state.brands[0];
+  for (const id of b.roster) { state.wrestlers[id].stamina = 10; state.wrestlers[id].morale = 10; }
+  midSeasonBoost(state);
+  const boosted = b.roster.filter((id) => state.wrestlers[id].stamina > 10);
+  assert.equal(boosted.length, Math.min(CONFIG.midSeason.count, b.roster.length));
+  for (const id of boosted) assert.ok(state.wrestlers[id].morale > 10);
 });

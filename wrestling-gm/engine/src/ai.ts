@@ -9,9 +9,13 @@ export function slotsFor(state: GameState, content: Content, week: number): { ma
   const d = content.difficulty.find((x) => x.name === state.settings.difficulty) ?? content.difficulty[1];
   const ples = pleWeeks(state);
   let extra = 0;
-  if (ples.includes(week + 1)) extra += CONFIG.pleExtraSlots; // מאומת: תוכנית לפני אירוע שיא
+  let extraPromos = 0;
+  if (ples.includes(week + 1)) {
+    extra += CONFIG.pleExtraSlots; // מאומת: תוכנית לפני אירוע שיא
+    extraPromos += CONFIG.pleExtraPromos;
+  }
   if (ples.includes(week)) extra += 2; // מודל עבודה: אירוע השיא עצמו
-  return { matches: d.matches + extra, promos: d.promos };
+  return { matches: d.matches + extra, promos: d.promos + extraPromos };
 }
 
 /** האם התנאי פתוח השבוע: מההתחלה, משבוע מסוים, או רק באירועי שיא */

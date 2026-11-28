@@ -36,7 +36,9 @@ export const CONFIG = {
     promoRecovery: 6,
     injuryBelow: 40, // מאומת: מתחת ל-40 סיכון הפציעה עולה
     injuryMaxChance: 0.25,
-    injuryWeeks: [1, 4] as [number, number],
+    // מאומת (דוח 2K26): בעונה של 50 שבועות הפציעות ארוכות יותר. הטווחים עצמם מודל עבודה
+    injuryWeeks: [1, 4] as [number, number], // עונה של 25 שבועות
+    injuryWeeks50: [2, 6] as [number, number], // עונה של 50 שבועות
   },
   // ---- מורל ----
   morale: {
@@ -86,5 +88,11 @@ export const CONFIG = {
     'Rise of Legends', 'Warpath', 'Iron Will', 'Vendetta', 'Blood & Glory', 'Steel Storm', 'Throne Wars', 'Hostile Takeover',
     'Wildfire', 'Winter Wars', 'Full Throttle', 'Supremacy', 'Ironclad', 'Night of Legends', 'Last Legend Standing', 'Legends Forever',
   ],
-  pleExtraSlots: 1, // מאומת: משבצת נוספת בתוכנית שלפני אירוע שיא
+  pleExtraSlots: 1, // מאומת: עוד קרב בתוכנית שלפני אירוע שיא
+  pleExtraPromos: 1, // מאומת (NoobFeed, מקור יחיד): גם עוד פרומו בתוכנית שלפני אירוע שיא
+  // ---- אמצע עונה (עונה של 50 שבועות) ----
+  // מאומת (דוח 2K26): בשבוע 25 כל מותג בוחר עד 6 מתאבקים לחיזוק סיבולת ומורל. גודל החיזוק מודל עבודה
+  midSeason: { week: 25, count: 6, stamina: 30, morale: 15 },
+  // ---- תקציב פתיחה ----
+  budgetOptions: [3_000_000, 4_000_000, 5_000_000, 6_000_000, 7_000_000], // מאומת, ברירת מחדל 5 מיליון
 };

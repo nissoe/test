@@ -5,6 +5,6 @@ export { rateMatch, rateShow, chemistry, isGoodMatchup } from './rating.ts';
 export { runDraft, draftValue, aiPick, draftSequence, applyPick, draftPool } from './draft.ts';
 export type { DraftOrder } from './draft.ts';
 export { aiPlanShow, slotsFor, pleWeeks, isStipUnlocked } from './ai.ts';
-export { newGame, setupTitles, runShow, advanceWeek, endSeason, isSeasonOver } from './game.ts';
+export { newGame, setupTitles, runShow, advanceWeek, midSeasonBoost, endSeason, isSeasonOver } from './game.ts';
 export { parseContent } from './parse.ts';
 export { defaultSettings } from './setup.ts';

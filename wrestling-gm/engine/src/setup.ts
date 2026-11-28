@@ -6,7 +6,7 @@ export function defaultSettings(seed = 1, overrides: Partial<Settings> = {}): Se
     seed,
     seasonWeeks: 50,
     difficulty: 'Normal',
-    budget: 5_000_000, // ברירת המחדל במקור
+    budget: 5_000_000, // ברירת המחדל במקור (האפשרויות: CONFIG.budgetOptions)
     rosterTarget: 20, // המינימום במקור לכל תוכנית
     brands: [
       { id: 'b1', name: 'Brand 1', controller: 'ai' },

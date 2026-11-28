@@ -113,7 +113,7 @@ export function runShow(brand: Brand, plan: ShowPlan, state: GameState, content:
         if (m.slot === 'main') w.morale = Math.min(100, w.morale + CONFIG.morale.mainEventGain);
         // פציעה: מתחת ל-40 סיבולת (מאומת), סיכוי עולה ככל שהיא נמוכה
         if (w.stamina < CONFIG.stamina.injuryBelow && rng.chance(((CONFIG.stamina.injuryBelow - w.stamina) / CONFIG.stamina.injuryBelow) * CONFIG.stamina.injuryMaxChance)) {
-          w.injuredWeeks = rng.int(...CONFIG.stamina.injuryWeeks);
+          w.injuredWeeks = rng.int(...(state.settings.seasonWeeks === 50 ? CONFIG.stamina.injuryWeeks50 : CONFIG.stamina.injuryWeeks));
           injuries.push(w.id);
         }
       }
@@ -180,8 +180,25 @@ export function advanceWeek(state: GameState, content: Content, rng: Rng, plans:
     return runShow(b, plan, state, content, rng);
   });
   state.history.push(...results);
+  if (state.settings.seasonWeeks === 50 && state.week === CONFIG.midSeason.week) midSeasonBoost(state);
   state.week++;
   return results;
+}
+
+/** אמצע עונה (מאומת, 2K26): כל מותג מחזק עד 6 מתאבקים. המחשב בוחר את העייפים ביותר */
+export function midSeasonBoost(state: GameState, picks: Record<string, string[]> = {}): void {
+  const { count, stamina, morale } = CONFIG.midSeason;
+  for (const b of state.brands) {
+    const ids = (picks[b.id] ?? [...b.roster].sort((x, y) => {
+      const a = state.wrestlers[x], c = state.wrestlers[y];
+      return a.stamina + a.morale - (c.stamina + c.morale);
+    })).slice(0, count);
+    for (const id of ids) {
+      const w = state.wrestlers[id];
+      w.stamina = Math.min(w.maxStamina, w.stamina + stamina);
+      w.morale = Math.min(100, w.morale + morale);
+    }
+  }
 }
 
 /** סוף עונה: דירוג לפי מעריצים, וגביע למקום הראשון */
