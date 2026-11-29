@@ -21,6 +21,8 @@ import { Setup } from './src/screens/Setup.tsx';
 import { GameProvider, useStore } from './src/store.tsx';
 import { C, Head } from './src/ui.tsx';
 import * as sfx from './src/sfx.ts';
+import * as music from './src/music.ts';
+import { pleWeeks } from '../engine/src/ai.ts';
 
 // שוליים בטוחים (מגרעת ופס תחתון) – פעם אחת בלבד, כאן
 const SAFE_TOP = Platform.OS === 'web' ? 'max(8px, env(safe-area-inset-top))' : 8;
@@ -35,9 +37,17 @@ function Logo() {
 }
 
 function Shell() {
-  const { phase, lang, setLang, t } = useStore();
+  const { phase, lang, setLang, t, game } = useStore();
   const [muted, setMuted] = useState(sfx.isMuted());
+  const [musicOn, setMusicOn] = useState(music.isMusicOn());
   useEffect(() => sfx.onMute(setMuted), []);
+  useEffect(() => music.onMusic(setMusicOn), []);
+  // מוזיקת רקע לפי המסך. בשבוע של אירוע שיא: מנגינה אפית
+  const pleWeek = !!game && (phase === 'results' ? !!game.lastResults[0]?.isPle : pleWeeks(game.state).includes(game.state.week));
+  useEffect(() => {
+    const mood: music.Mood = phase === 'setup' ? 'menu' : phase === 'draft' ? 'draft' : phase === 'hub' ? (pleWeek ? 'ple' : 'hub') : phase === 'results' ? (pleWeek ? 'ple' : 'results') : 'seasonEnd';
+    music.setMood(mood);
+  }, [phase, pleWeek]);
   useEffect(() => { arena.side(lang === 'he' ? 'start' : 'end'); }, [lang]);
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
@@ -48,6 +58,9 @@ function Shell() {
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 14, paddingBottom: 8, paddingTop: SAFE_TOP as any, borderBottomWidth: 1, borderBottomColor: '#ffffff12', backgroundColor: '#05060Acc' }}>
             <Logo />
             <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center' }}>
+              <Pressable onPress={() => { sfx.click(); music.setMusicOn(!musicOn); }} hitSlop={8} accessibilityLabel={t('music')}>
+                <Text style={{ fontSize: 18, color: musicOn && !muted ? C.gold : C.muted, opacity: musicOn ? 1 : 0.45 }}>♫</Text>
+              </Pressable>
               <Pressable onPress={() => sfx.setMuted(!muted)} hitSlop={8}>
                 <Text style={{ fontSize: 18, color: muted ? C.muted : C.gold }}>{muted ? '🔇' : '🔊'}</Text>
               </Pressable>

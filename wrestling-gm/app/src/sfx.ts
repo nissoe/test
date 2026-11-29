@@ -25,6 +25,12 @@ function ac(): AudioContext | null {
   return ctx;
 }
 
+/** גישה להקשר הצליל ולערוץ הראשי (בשביל המוזיקה). null עד שיש אינטראקציה ראשונה */
+export function audio(): { ctx: AudioContext; master: GainNode } | null {
+  const c = ac();
+  return c && master ? { ctx: c, master } : null;
+}
+
 export function isMuted() {
   return muted;
 }
