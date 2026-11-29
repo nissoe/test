@@ -10,7 +10,7 @@ import type { BookedPromo, LogisticsCategory, ShowPlan, Slot, Wrestler } from '.
 import { brandInfo, content, singlesStips } from '../data.ts';
 import { money } from '../i18n.ts';
 import { useStore } from '../store.tsx';
-import { Bar, Btn, C, Chip, Display, FadeIn, GLASS, Head, Hud, Mic, Num, Panel, Plate, Portrait, Row, Stage, T, TabBar, shade, useNarrow, wName, wTags } from '../ui.tsx';
+import { Bar, Btn, C, Chip, Display, FadeIn, GLASS, Head, Hud, Mic, Num, Panel, Plate, Portrait, Row, Stage, T, TabBar, shade, useNarrow, useCompact, wName, wTags } from '../ui.tsx';
 import { arena } from '../arena/arena.ts';
 import * as sfx from '../sfx.ts';
 
@@ -36,7 +36,7 @@ export function Hub() {
     arena.screen({ kicker: `${t('week')} ${st.week}`, title: isPle && pleName ? pleName.toUpperCase() : info.name.toUpperCase(), subtitle: isPle ? 'Premium Live Event' : pleName ? `Next: ${pleName}` : undefined, color: isPle ? '#B8860B' : info.color });
   }, [st.week]);
 
-  const narrow = useNarrow();
+  const narrow = useCompact(); // טלפון לרוחב: מידות קומפקטיות
   const tabs = [
     { key: 'book', icon: '📋', label: t('bookShow') },
     { key: 'roster', icon: '👥', label: t('roster') },
@@ -103,7 +103,7 @@ function Booking() {
   const info = brandInfo(me.id);
   const isPle = pleWeeks(st).includes(st.week);
   const slots = slotsFor(st, content, st.week);
-  const narrow = useNarrow();
+  const narrow = useCompact(); // טלפון לרוחב: מידות קומפקטיות
   const baseSlots = content.difficulty.find((d) => d.name === st.settings.difficulty)?.matches ?? 0;
 
   const emptyCard = (): { purchases: LogisticsCategory[]; pleBoost: boolean; matches: MatchDraft[]; promos: PromoDraft[] } => {
@@ -336,7 +336,7 @@ function Booking() {
 
 function Slotbox({ w, onPress, onClear, color }: { w: Wrestler | null; onPress: () => void; onClear: () => void; color: string }) {
   const { t, lang } = useStore();
-  const narrow = useNarrow();
+  const narrow = useCompact(); // טלפון לרוחב: מידות קומפקטיות
   return (
     <Pressable onPress={() => { sfx.click(); onPress(); }} style={{ flex: 1, minWidth: 0 }}>
       {w ? (

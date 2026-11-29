@@ -8,7 +8,7 @@ import type { ClassName, Wrestler } from '../../../engine/src/types.ts';
 import { brandInfo } from '../data.ts';
 import { money } from '../i18n.ts';
 import { useStore } from '../store.tsx';
-import { Btn, C, Chip, Display, F, FadeIn, GLASS, Head, Hud, Mic, Num, Panel, Plate, Portrait, Row, Stage, T, shade, wName, wTags } from '../ui.tsx';
+import { Btn, C, Chip, Display, F, FadeIn, GLASS, Head, Hud, Mic, Num, Panel, Plate, Portrait, Row, Stage, T, shade, useNarrow, useCompact, wName, wTags } from '../ui.tsx';
 import { arena } from '../arena/arena.ts';
 import * as sfx from '../sfx.ts';
 
@@ -28,8 +28,10 @@ export function Draft() {
   const [cls, setCls] = useState<ClassName | 'all'>('all');
   const [role, setRole] = useState<'all' | 'Face' | 'Heel'>('all');
   const [query, setQuery] = useState('');
-  const narrow = useWindowDimensions().width < 900;
-  const [showFilters, setShowFilters] = useState(!narrow);
+  const narrow = useNarrow();
+  // טלפון לרוחב: אותו תוכן מקוצר כמו בטלפון, בתוך הלוח הצדדי
+  const compact = useCompact();
+  const [showFilters, setShowFilters] = useState(!compact);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // דילוג על מותגים שהרוסטר שלהם מלא
@@ -140,7 +142,7 @@ export function Draft() {
   const cur = b ? brandInfo(b.id) : null;
   const mine = brandInfo(me.id);
 
-  const clockBar = narrow ? (
+  const clockBar = compact ? (
     <Hud color={cur?.color ?? C.gold}>
       <Row style={{ justifyContent: 'space-between' }} wrap={false}>
         <Head size={11} color="#ffffffaa">{t('round')} {Math.min(round, target)} · {t('pick')} {Math.min(g.draftIdx + 1, g.draftSeq.length)}/{g.draftSeq.length}</Head>
@@ -169,15 +171,15 @@ export function Draft() {
   const actions = (
     <Row gap={6} wrap={false}>
       {!myTurn ? <Btn small kind="ghost" label={t('skip')} onPress={skipToMe} /> : null}
-      <Btn small kind="ghost" label={narrow ? (lang === 'he' ? 'אוטו׳' : 'Auto') : t('autoPick')} disabled={!myTurn} onPress={() => { const w = aiPick(me, draftPool(st), st, slotsLeft); if (w) { doPick(me.id, w); sfx.pick(true); refresh(); } }} />
-      <Btn small kind="ghost" label={narrow ? (lang === 'he' ? 'השלם הכול' : 'Finish') : t('autoDraft')} onPress={autoRest} />
+      <Btn small kind="ghost" label={compact ? (lang === 'he' ? 'אוטו׳' : 'Auto') : t('autoPick')} disabled={!myTurn} onPress={() => { const w = aiPick(me, draftPool(st), st, slotsLeft); if (w) { doPick(me.id, w); sfx.pick(true); refresh(); } }} />
+      <Btn small kind="ghost" label={compact ? (lang === 'he' ? 'השלם הכול' : 'Finish') : t('autoDraft')} onPress={autoRest} />
     </Row>
   );
 
   return (
     <Stage arenaShare={0.22} width={640} overlay={clockBar}>
     <View style={{ flex: 1, gap: 6, paddingTop: 4 }}>
-      {!narrow && lastW && lastB ? (
+      {!compact && lastW && lastB ? (
         <FadeIn key={last!.no} from={-14}>
           <LinearGradient colors={[shade(lastB.color, -0.55) + 'e6', '#0B0E16e6']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ ...GLASS, borderRadius: 4, padding: 10, flexDirection: 'row', alignItems: 'center', gap: 12, borderLeftWidth: 4, borderLeftColor: lastB.color }}>
             <Portrait w={lastW} size={46} color={lastB.color} />
@@ -193,7 +195,7 @@ export function Draft() {
       <Row style={{ justifyContent: 'space-between' }} wrap={false}>
         <Row gap={6} wrap={false}>
           <Chip label={t('available')} active={tab === 'pool'} onPress={() => setTab('pool')} />
-          <Chip label={narrow ? (lang === 'he' ? 'לוח' : 'Board') : t('board')} active={tab === 'board'} onPress={() => setTab('board')} />
+          <Chip label={compact ? (lang === 'he' ? 'לוח' : 'Board') : t('board')} active={tab === 'board'} onPress={() => setTab('board')} />
         </Row>
         {actions}
       </Row>

@@ -7,7 +7,7 @@ import type { MatchResult } from '../../../engine/src/types.ts';
 import { brandInfo, content } from '../data.ts';
 import { money } from '../i18n.ts';
 import { useStore } from '../store.tsx';
-import { Btn, C, Display, FadeIn, GLASS, Head, Hud, Num, Panel, Plate, Portrait, Row, Stage, Stars, T, shade, useNarrow, wName } from '../ui.tsx';
+import { Btn, C, Display, FadeIn, GLASS, Head, Hud, Num, Panel, Plate, Portrait, Row, Stage, Stars, T, shade, useNarrow, useCompact, wName } from '../ui.tsx';
 import { arena } from '../arena/arena.ts';
 import * as sfx from '../sfx.ts';
 
@@ -28,7 +28,7 @@ export function Results() {
     else setPhase('hub');
   };
 
-  const narrow = useNarrow();
+  const narrow = useCompact(); // טלפון לרוחב: מידות קומפקטיות
   useEffect(() => { arena.shot('ring'); arena.hype(mine.isPle ? 0.6 : 0.4); }, []);
   return (
     <Stage arenaShare={0.32} width={600} overlay={
@@ -57,7 +57,7 @@ function MatchReveal({ m, color, onNext, onSkip, isLast }: { m: MatchResult; col
   const { t, lang, game } = useStore();
   const st = game!.state;
   const [phase, setPhase] = useState<'vs' | 'stars' | 'winner'>('vs');
-  const narrow = useNarrow();
+  const narrow = useCompact(); // טלפון לרוחב: מידות קומפקטיות
   const slam = useRef(new Animated.Value(0)).current;
   const a = st.wrestlers[m.match.sides[0][0]];
   const b = st.wrestlers[m.match.sides[1][0]];

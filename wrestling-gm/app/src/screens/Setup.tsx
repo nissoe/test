@@ -4,7 +4,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BRANDS, content } from '../data.ts';
 import { useStore } from '../store.tsx';
-import { Btn, C, Chip, Display, FadeIn, Head, Panel, Row, Stage, T, shade, useNarrow } from '../ui.tsx';
+import { Btn, C, Chip, Display, FadeIn, Head, Panel, Row, Stage, T, shade, useNarrow, useCompact } from '../ui.tsx';
 import { arena } from '../arena/arena.ts';
 import * as sfx from '../sfx.ts';
 
@@ -14,7 +14,7 @@ export function Setup() {
   const [rivals, setRivals] = useState(3);
   const [difficulty, setDifficulty] = useState('Normal');
   const [weeks, setWeeks] = useState<50 | 25>(50);
-  const narrow = useNarrow();
+  const narrow = useCompact(); // טלפון לרוחב: מידות קומפקטיות
 
   useEffect(() => {
     const b = BRANDS.find((x) => x.id === brandId)!;

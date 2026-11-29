@@ -225,8 +225,21 @@ export const GLASS: any = Platform.OS === 'web' ? { backdropFilter: 'blur(14px) 
 
 export const SAFE_BOTTOM: any = Platform.OS === 'web' ? 'max(8px, env(safe-area-inset-bottom))' : 8;
 
+/** פריסה צרה (רצועת זירה למעלה) רק כשהמסך גבוה מרוחבו. מסך לרוחב, גם בטלפון, מקבל לוח צדדי כמו במקור (החלטה 64) */
 export function useNarrow() {
-  return useWindowDimensions().width < 900;
+  const { width, height } = useWindowDimensions();
+  return width < 900 && width <= height;
+}
+
+/** מידות קומפקטיות: טלפון לאורך, או מסך נמוך (טלפון לרוחב). hook אחד, תמיד אותה קריאה */
+export function useCompact() {
+  const { width, height } = useWindowDimensions();
+  return (width < 900 && width <= height) || height < 520;
+}
+
+/** מסך נמוך (טלפון לרוחב): מרווחים וכותרת קומפקטיים */
+export function useShort() {
+  return useWindowDimensions().height < 520;
 }
 
 /**
@@ -236,11 +249,14 @@ export function useNarrow() {
  */
 export function Stage({ children, arenaShare = 0.26, side = 'end', width = 560, overlay, bottomBar }: { children: ReactNode; arenaShare?: number; side?: 'start' | 'end'; width?: number; overlay?: ReactNode; bottomBar?: ReactNode }) {
   const { width: W, height: H } = useWindowDimensions();
-  const wide = W >= 900;
+  const wide = !useNarrow();
+  const short = H < 520;
   if (wide) {
+    // בטלפון לרוחב הלוח רחב יותר, כדי שיישאר מקום לתוכן
+    const panelW = W < 1000 ? Math.max(Math.min(width, W * 0.62), Math.min(W - 16, 420)) : Math.min(width, W * 0.55);
     return (
-      <View style={{ flex: 1, flexDirection: 'row', justifyContent: side === 'end' ? 'flex-end' : 'flex-start', padding: 14 }}>
-        <View style={{ width: Math.min(width, W * 0.55), height: '100%', gap: 8 }}>
+      <View style={{ flex: 1, flexDirection: 'row', justifyContent: side === 'end' ? 'flex-end' : 'flex-start', padding: short ? 6 : 14, paddingBottom: short ? SAFE_BOTTOM : 14 }}>
+        <View style={{ width: panelW, height: '100%', gap: short ? 5 : 8 }}>
           {overlay}
           {bottomBar}
           <View style={{ flex: 1 }}>{children}</View>
