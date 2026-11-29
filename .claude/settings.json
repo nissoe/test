@@ -1,0 +1,11 @@
+{
+  "language": "hebrew",
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/wrestling-gm/.claude/hooks/hebrew-guard.mjs\" prompt", "timeout": 10 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/wrestling-gm/.claude/hooks/hebrew-guard.mjs\" stop", "timeout": 10, "statusMessage": "בודק שהתשובה בעברית" } ] }
+    ]
+  }
+}
