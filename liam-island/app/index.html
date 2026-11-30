@@ -276,6 +276,48 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .palette{position:absolute;left:190px;width:900px;top:545px;display:flex;justify-content:center;gap:12px;direction:ltr}
 .paint{width:58px;height:58px;border-radius:50%;border:4px solid #fff;background:var(--p);box-shadow:0 4px 0 rgba(0,0,0,.15),0 0 0 2px #d8d0ee;padding:0;transition:transform .15s}
 .paint.on{transform:scale(1.25) translateY(-6px);box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 4px var(--grape)}
+.coin-pill{left:990px;top:30px;height:60px;min-width:150px;padding:0 18px;border-radius:30px;background:#fff;box-shadow:0 6px 0 #e9d48a,0 10px 20px rgba(43,35,80,.15);display:flex;align-items:center;justify-content:center;gap:6px;font:900 30px var(--font-display);font-family:var(--emoji),var(--font-display);color:var(--ink);direction:ltr;pointer-events:none}
+.coin-pill b{font:900 30px var(--font-display)}
+.cele-box{display:flex;flex-direction:column;align-items:center}
+.cele-stars{display:flex;gap:16px;font-size:64px;font-family:var(--emoji);margin-bottom:10px;direction:ltr}
+.cele-stars i{font-style:normal;animation:starPop .5s cubic-bezier(.3,1.8,.5,1) backwards}
+.cele-stars i.off{filter:grayscale(1) opacity(.35);animation:none}
+@keyframes starPop{from{transform:scale(0) rotate(-90deg)}}
+.cele-box .cele-sticker{width:200px;height:200px;font-size:120px}
+.cele-sticker.shiny,.slotS.shiny{background:radial-gradient(circle at 35% 30%,#fff 0,#fff3b0 40%,#ffd23f 75%,#f5a400 100%);box-shadow:0 8px 0 #c98400,0 0 0 8px #fff,0 0 40px #ffe066}
+.slotS{position:relative}
+.pg-grid .slotS.shiny,.slotS.shiny{border:5px solid transparent;background:radial-gradient(circle at 35% 30%,#fff 0,#fff6c2 40%,#ffd23f 80%) padding-box,conic-gradient(#ff5d8f,#ffb020,#ffe14d,#2fd39a,#3b9bff,#a06cff,#ff5d8f) border-box;animation:shine2 1.8s ease-in-out infinite}
+.slotS.shiny::after{content:"✨";position:absolute;top:-8px;right:-6px;font-size:26px;font-family:var(--emoji);animation:twinkle 1.6s ease-in-out infinite}
+.cele-sticker.shiny{animation:stickerIn 1s cubic-bezier(.3,1.5,.5,1),shine2 1.6s ease-in-out infinite 1s}
+@keyframes shine2{50%{filter:brightness(1.25) drop-shadow(0 0 16px #fff6a8)}}
+.cele-box .cele-text{margin:26px 0 8px;font-size:48px}
+.cele-coins{font:900 40px var(--font-display);font-family:var(--emoji),var(--font-display);color:#fff;-webkit-text-stroke:5px #b07a00;paint-order:stroke fill;margin-bottom:10px;direction:ltr}
+.cele-coins b{font:900 40px var(--font-display)}
+.cele-page{background:var(--pc);color:#fff;font:800 24px var(--font-display);padding:8px 20px;border-radius:20px;margin-bottom:12px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:boing .6s .8s backwards}
+.cele-box .cele-btns .toy{width:116px;height:116px;font-size:56px}
+.gift-box{text-align:center}
+.gift{font-size:220px;font-family:var(--emoji);line-height:1;cursor:pointer;animation:giftWiggle 1.2s ease-in-out infinite;display:inline-block}
+.gift.opening{animation:giftOpen .7s ease-in forwards}
+@keyframes giftWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.05)}40%{transform:rotate(8deg)}60%{transform:rotate(-4deg)}}
+@keyframes giftOpen{60%{transform:scale(1.4) rotate(10deg)}100%{transform:scale(.2);opacity:0}}
+.gift-text{font:900 54px var(--font-display);font-family:var(--emoji),var(--font-display);color:#fff;-webkit-text-stroke:6px var(--grape);paint-order:stroke fill;margin-top:20px}
+.shiny-em{filter:drop-shadow(0 0 12px #ffe066)}
+.album-tabs{position:absolute;left:30px;top:20px;display:flex;gap:10px;direction:rtl}
+.album-tab{padding:12px 18px;font:800 21px var(--font-display);font-family:var(--emoji),var(--font-display);--c:#fff}
+.album-tab.on{--c:var(--grape);--cd:var(--grape-d);color:#fff}
+.album-grid.stickers{display:block;left:120px;width:1040px;top:110px}
+.pg-head{display:flex;align-items:center;justify-content:center;gap:30px;margin-bottom:16px}
+.pg-arrow{width:70px;height:70px;border-radius:50%;font:900 34px var(--font-display);--c:var(--pc);--cd:rgba(0,0,0,.25);color:#fff;padding:0}
+.pg-title{display:flex;flex-direction:column;align-items:center;min-width:360px}
+.pg-title b{font:900 42px var(--font-display);color:var(--pc);-webkit-text-stroke:2px #fff;paint-order:stroke fill}
+.pg-title span{font:700 20px var(--font-display);color:var(--ink-soft)}
+.pg-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;background:#fff;border-radius:30px;padding:22px;box-shadow:0 8px 0 color-mix(in srgb,var(--pc) 40%,#fff),0 16px 30px rgba(43,35,80,.12);border:4px solid color-mix(in srgb,var(--pc) 30%,#fff)}
+.pg-grid .slotS{border-color:color-mix(in srgb,var(--pc) 45%,#fff)}
+.pg-dots{display:flex;justify-content:center;gap:12px;margin-top:20px;direction:rtl}
+.pg-dot{width:22px;height:22px;border-radius:50%;border:3px solid var(--pc);background:#fff;padding:0}
+.pg-dot.on{background:var(--pc);transform:scale(1.3)}
+.pg-dot.full::after{content:"✓";color:#fff;font:900 12px/16px var(--font-display);display:block}
+.pg-dot.full{background:var(--pc)}
 .album-switch{position:absolute;left:30px;top:20px;padding:12px 20px;font:800 22px var(--font-display);--c:#fff}
 .album-grid.art{grid-template-columns:repeat(4,1fr);gap:22px}
 .art-item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 #f0d7e4;cursor:pointer}
@@ -540,6 +582,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
     <div class="dudu" id="mapDudu" style="left:40px;top:488px;width:180px;height:200px" data-dudu="wave"></div>
     <div class="bubble" id="mapBubble" style="left:40px;top:400px;--tail-x:60px;max-width:340px;font-size:23px"></div>
     <button class="toy corner-btn" id="btnAlbum" aria-label="אלבום המדבקות">📒<span class="count" id="albumCount">0</span></button>
+    <div class="coin-pill corner-btn" id="coinPill">🪙 <b>0</b></div>
     <button class="corner-btn gear" id="btnGear" aria-label="אזור הורים: לחיצה ארוכה"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32"/></svg>⚙️</button>
   </section>
 
@@ -558,7 +601,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
   <!-- ALBUM -->
   <section class="screen" id="scr-album" hidden>
     <div class="album-head" id="albumHead">המדבקות שלי</div>
-    <button class="toy album-switch" id="btnArt"></button>
+    <div class="album-tabs" id="albumTabs"></div>
     <button class="toy round" id="btnAlbumHome" style="position:absolute;left:1180px;top:14px" aria-label="חזרה לאי">🏠</button>
     <div class="album-grid" id="albumGrid"></div>
   </section>
@@ -687,7 +730,19 @@ const EN_WORDS = [
 ];
 const COUNT_ITEMS = ['🍎','🍓','⭐','🎈','🐟','🦆','🌸','🍪','🚗','🐞','🧁','🐣','⚽','🍊','🦋','🐝','🍄','🧸'];
 const COUNT_NAMES = {'🍎':'תפוחים','🍓':'תותים','⭐':'כוכבים','🎈':'בלונים','🐟':'דגים','🦆':'ברווזים','🌸':'פרחים','🍪':'עוגיות','🚗':'מכוניות','🐞':'חיפושיות','🧁':'עוגות','🐣':'אפרוחים','⚽':'כדורים','🍊':'תפוזים','🦋':'פרפרים','🐝':'דבורים','🍄':'פטריות','🧸':'דובונים'};
-const STICKERS = ['🦁','🐯','🦊','🐼','🐨','🐸','🦄','🐙','🦖','🚒','🚀','🌈','🍦','🎈','⭐','🐝','🦋','🐢','🐬','🚂','🏎️','🍓','🌻','🎸','🐳','🦒','🐧','🦉','🍩','🎂','🚁','⚽','🦜','🐞','🍉','🌟','🦕','🚜','🧸','🎠'];
+const STICKER_PAGES = [
+  {id:'jungle', name:'ג׳ונגל', c:'#2fbf71', items:['🦁','🐯','🦊','🐼','🐨','🐸','🦒','🦜','🐒','🐘','🦓','🦛','🐊','🦍','🐆','🦘']},
+  {id:'sea', name:'בים', c:'#3b9bff', items:['🐙','🐬','🐳','🐢','🦈','🐠','🐡','🦀','🦞','🐚','🦭','🐧','🐋','🦑','🐟','⛵']},
+  {id:'nature', name:'חרקים וטבע', c:'#6fbf2f', items:['🐝','🦋','🐞','🐛','🐌','🐜','🌻','🌷','🌈','🍄','🌳','🌵','🍁','🌸','🌙','☀️']},
+  {id:'cars', name:'כלי רכב', c:'#ff6b6b', items:['🚒','🚀','🚂','🏎️','🚁','🚜','🚌','🚑','🚓','✈️','🚲','🛵','🚤','🛸','🚢','🚗']},
+  {id:'sweets', name:'מתוקים ופירות', c:'#ff7fa8', items:['🍦','🍓','🍩','🎂','🍉','🍭','🍫','🧁','🍪','🍒','🍌','🍇','🍍','🍰','🍬','🥨']},
+  {id:'magic', name:'קסם ודינוזאורים', c:'#a06cff', items:['🦖','🦕','🐉','🦄','🧚','🧙','🪄','🔮','👑','💎','🏰','🧜','🐲','🌟','⭐','✨']},
+  {id:'play', name:'משחק ומוזיקה', c:'#ffa41b', items:['🎈','🎸','⚽','🧸','🎠','🪁','🎨','🥁','🎺','🎹','🏀','🎾','🛝','🎪','🎡','🧩']},
+  {id:'farm', name:'בחווה', c:'#c58b4a', items:['🦉','🐮','🐷','🐑','🐔','🐤','🦆','🐴','🐶','🐱','🐰','🐹','🦔','🐿️','🦢','🦚']},
+];
+const ALL_STICKERS = STICKER_PAGES.flatMap(pg=>pg.items);
+const STICKERS = ALL_STICKERS;
+const pageOf = st => STICKER_PAGES.find(pg=>pg.items.includes(st));
 const PRAISE = ['כל הכבוד!','מעולה!','יופי!','וואו, איזה אלוף!','נכון מאוד!','מדהים!','אלוף!'];
 const OOPS = ['אופס, ננסה שוב?','כמעט! עוד פעם','לא נורא, נסה שוב','הממ... אולי משהו אחר?'];
 
@@ -1051,7 +1106,7 @@ $$('[data-dudu]').forEach(d=>{ d.innerHTML = duduSVG(); if(d.dataset.dudu==='min
 /* =========================================================
    "NEW" BADGES: shown on anything added recently, until its first tap
    ========================================================= */
-const NEW_FEATURES = ['game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
+const NEW_FEATURES = ['album:pages', 'game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
 function trackMix(a, b){ if(!a || !b || a===b) return; P.mix = P.mix || {}; const k = a + '|' + b; P.mix[k] = (P.mix[k]||0) + 1; save(); }
 /* practice weight: new and often-missed items come up more, mastered ones less */
 function itemWeight(key){
@@ -1204,7 +1259,7 @@ function renderDecor(animateNew){
     layer.appendChild(el);
   }
   if(n < 4) $('#rainbow').classList.remove('on');
-  $('#albumCount').textContent = n;
+  $('#albumCount').textContent = n + (P.shiny||[]).length;
   return newest;
 }
 function goMap(first=false){
@@ -1214,7 +1269,9 @@ function goMap(first=false){
   buildStations(); gearBadge();
   $$('.station').forEach((b,i)=>{ b.style.animationDelay = (i*90)+'ms'; retrigger(b,'enter'); });
   if(timeUp()){ showSleep(); return; }
+  updateCoins(false); $('#btnAlbum').querySelector('.new-badge')?.remove(); if(isNew('album:pages')) $('#btnAlbum').insertAdjacentHTML('beforeend', newBadge());
   const newest = renderDecor(true);
+  if(!first && P.giftDay !== today() && Object.keys(P.stats||{}).length){ setTimeout(dailyGift, newest ? 2600 : 700); }
   if(newest){
     P.decorSeen = Math.max(...DECOR.filter(d=>d.at<=P.stickers.length).map(d=>d.at)); save();
     setTimeout(()=>{ say(newest.say); if(newest.rainbow){ burst(640,250,['🌈','✨'],16); } else burst(newest.x,newest.y,['✨','🌟'],14); sfx.win(); }, 500);
@@ -1223,6 +1280,28 @@ function goMap(first=false){
   } else {
     setTimeout(()=>say(pick(['לאן עכשיו?','מה נשחק עכשיו?',`בוא ${S.childName}, נבחר משחק!`])), 300);
   }
+}
+function dailyGift(){
+  if($('#scr-map').hidden || P.giftDay === today() || $('.overlay')) return;
+  P.giftDay = today(); save();
+  const o = h(`<div class="overlay" id="gift"><div class="gift-box"><div class="gift" role="button" aria-label="לפתוח את ההפתעה">🎁</div><div class="gift-text">תיבת הפתעה! לחץ לפתוח</div></div></div>`);
+  stage.appendChild(o);
+  say('תיבת הפתעה! לחץ לפתוח');
+  const g = o.querySelector('.gift');
+  g.addEventListener('click', ()=>{
+    if(g.dataset.open) return; g.dataset.open = 1;
+    g.classList.add('opening'); sfx.win();
+    setTimeout(()=>{
+      let txt, words;
+      if(Math.random() < .35){ const got = awardSticker(); if(got){ txt = `<span class="${got.shiny?'shiny-em':''}">${got.st}</span> מדבקה${got.shiny?' נוצצת':''}!`; words = [[got.shiny ? 'מדבקה נוצצת!' : 'קיבלת מדבקה חדשה!','he']]; } }
+      if(!txt){ const n = rnd(15, 30); addCoins(n); txt = `🪙 +${n}`; words = [['קיבלת מטבעות!','he']]; }
+      g.textContent = '✨'; o.querySelector('.gift-text').innerHTML = txt; updateCoins(true); renderDecor(false);
+      const c = centerOf(g); burst(c.x, c.y, ['🪙','⭐','✨','🎉'], 22);
+      sayList(words);
+      setTimeout(()=>o.remove(), 3200);
+    }, 700);
+  });
+  o.addEventListener('click', e=>{ if(e.target===o && g.dataset.open) o.remove(); });
 }
 $('#mapDudu').style.pointerEvents='auto';
 $('#mapDudu').addEventListener('click', ()=>{ sfx.pop(); say(pick([`היי ${S.childName}!`,'אני אוהב לשחק איתך!','בוא נלמד משהו חדש!','לחץ על אחד הבתים!'])); });
@@ -1250,28 +1329,50 @@ function openZone(zid){
 let albumView = 'stickers';
 function artLoad(){ try{ return JSON.parse(localStorage.getItem('liam-art-v1') || '[]'); }catch(e){ return []; } }
 function artAdd(svg){ const a = artLoad(); a.push({t:Date.now(), svg}); while(a.length > 24) a.shift(); try{ localStorage.setItem('liam-art-v1', JSON.stringify(a)); }catch(e){} }
-$('#btnArt').addEventListener('click', ()=>{ sfx.tap(); markSeen('album:art'); albumView = albumView==='art' ? 'stickers' : 'art'; renderAlbum(); });
+let albumPage = 0;
+const ALBUM_TABS = [['stickers','📒 מדבקות'], ['trophies','🏆 גביעים'], ['art','🖼️ ציורים']];
 function renderAlbum(){
   const g = $('#albumGrid'); g.innerHTML = '';
-  $('#btnArt').innerHTML = albumView==='art' ? '⭐ המדבקות' : '🖼️ הציורים שלי' + (isNew('album:art') ? newBadge() : '');
-  $('#albumHead').textContent = albumView==='art' ? 'הציורים שלי' : 'המדבקות שלי';
-  g.classList.toggle('art', albumView==='art');
+  const tabs = $('#albumTabs'); tabs.innerHTML = '';
+  ALBUM_TABS.forEach(([id, label])=>{
+    if(id==='trophies' && typeof renderTrophies !== 'function') return;
+    const b = h(`<button class="toy album-tab ${albumView===id?'on':''}">${label}${isNew('album:'+(id==='stickers'?'pages':id)) ? newBadge() : ''}</button>`);
+    b.addEventListener('click', ()=>{ sfx.tap(); markSeen('album:'+(id==='stickers'?'pages':id)); albumView = id; renderAlbum(); });
+    tabs.appendChild(b);
+  });
+  $('#albumHead').textContent = albumView==='art' ? 'הציורים שלי' : albumView==='trophies' ? 'חדר הגביעים' : 'המדבקות שלי';
+  g.className = 'album-grid ' + albumView;
+  if(albumView==='trophies'){ renderTrophies(g); return; }
   if(albumView==='art'){
     const a = artLoad();
     if(!a.length) g.appendChild(h(`<div class="art-empty">עוד אין ציורים. בספריית החוברות יש דף צביעה 🎨</div>`));
     a.slice().reverse().forEach(x=>{ const c = h(`<div class="art-item">${x.svg}</div>`); c.addEventListener('click', ()=>{ retrigger(c,'boing'); sfx.pop(); }); g.appendChild(c); });
     return;
   }
-  const total = Math.max(32, Math.ceil((P.stickers.length+1)/8)*8);
-  for(let i=0;i<Math.min(total,40);i++){
-    const st = P.stickers[i];
-    const s = h(`<div class="slotS ${st?'got':''}">${st||''}</div>`);
-    if(st) s.addEventListener('click', ()=>{ retrigger(s,'boing'); sfx.pop(); const c=centerOf(s); burst(c.x,c.y,['✨','⭐'],8); });
-    g.appendChild(s);
-  }
+  const pg = STICKER_PAGES[albumPage], own = new Set(P.stickers), sh = new Set(P.shiny||[]);
+  const have = pg.items.filter(x=>own.has(x)).length, shinyN = pg.items.filter(x=>sh.has(x)).length;
+  const head = h(`<div class="pg-head" style="--pc:${pg.c}"><button class="toy pg-arrow" aria-label="העמוד הקודם">→</button><div class="pg-title"><b>${pg.name}</b><span>${have}/16${shinyN ? ` · ✨ ${shinyN}` : ''}${have===16 ? ' · הושלם! 🏅' : ''}</span></div><button class="toy pg-arrow" aria-label="העמוד הבא">←</button></div>`);
+  const [prev, next] = head.querySelectorAll('.pg-arrow');
+  prev.addEventListener('click', ()=>{ sfx.tap(); albumPage = (albumPage + STICKER_PAGES.length - 1) % STICKER_PAGES.length; renderAlbum(); });
+  next.addEventListener('click', ()=>{ sfx.tap(); albumPage = (albumPage + 1) % STICKER_PAGES.length; renderAlbum(); });
+  g.appendChild(head);
+  const grid = h(`<div class="pg-grid" style="--pc:${pg.c}"></div>`);
+  pg.items.forEach(x=>{
+    const got = own.has(x), shiny = sh.has(x);
+    const sl = h(`<div class="slotS ${got?'got':''} ${shiny?'shiny':''}">${got ? x : ''}</div>`);
+    if(got) sl.addEventListener('click', ()=>{ retrigger(sl,'boing'); sfx.pop(); const c=centerOf(sl); burst(c.x,c.y, shiny ? ['✨','🌟','💛'] : ['✨','⭐'], shiny ? 14 : 8); });
+    grid.appendChild(sl);
+  });
+  g.appendChild(grid);
+  const dots = h(`<div class="pg-dots"></div>`);
+  STICKER_PAGES.forEach((p2,i)=>{ const n = p2.items.filter(x=>own.has(x)).length; const d = h(`<button class="pg-dot ${i===albumPage?'on':''} ${n===16?'full':''}" style="--pc:${p2.c}" aria-label="${p2.name}"></button>`); d.addEventListener('click', ()=>{ albumPage = i; renderAlbum(); }); dots.appendChild(d); });
+  g.appendChild(dots);
 }
 $('#btnAlbum').addEventListener('click', ()=>{
-  sfx.tap(); show('scr-album'); albumView = 'stickers'; renderAlbum();
+  sfx.tap(); show('scr-album'); albumView = 'stickers'; markSeen('album:pages');
+  // open the album on the page that is closest to being complete
+  const own = new Set(P.stickers); let best = 0, bv = -1; STICKER_PAGES.forEach((pg,i)=>{ const n = pg.items.filter(x=>own.has(x)).length; if(n < 16 && n > bv){ bv = n; best = i; } }); albumPage = best;
+  renderAlbum();
   sayList(P.stickers.length ? [['יש לך','he'],[String(P.stickers.length),'he'],['מדבקות! כל הכבוד','he']] : [['עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!','he']], false);
 });
 $('#btnAlbumHome').addEventListener('click', ()=>goMap());
@@ -1325,6 +1426,27 @@ function nextQ(ctx){
 $('#btnHome').addEventListener('click', ()=>{ sfx.tap(); goMap(); });
 $('#btnRepeat').addEventListener('click', ()=>{ sfx.tap(); if(current && current.lastPrompt) sayList(current.lastPrompt); });
 
+/* stars, coins, stickers, daily gift */
+const today = () => new Date().toISOString().slice(0,10);
+function gameStars(ctx){ return ctx.mist === 0 ? 3 : ctx.mist <= Math.ceil(ctx.total/2) ? 2 : 1; }
+function addCoins(n){ P.coins = (P.coins||0) + n; save(); updateCoins(true); }
+function updateCoins(bump){ const el = $('#coinPill'); if(!el) return; el.querySelector('b').textContent = P.coins||0; if(bump) retrigger(el, 'boing'); }
+function awardSticker(){
+  P.shiny = P.shiny || [];
+  const own = new Set(P.stickers), sh = new Set(P.shiny);
+  let pool = ALL_STICKERS.filter(x=>!own.has(x)), shiny = false;
+  if(!pool.length){ pool = ALL_STICKERS.filter(x=>!sh.has(x)); shiny = true; }
+  if(!pool.length) return null;
+  // half the time, finish a page that is already started
+  const started = pool.filter(x=>{ const pg = pageOf(x); return pg.items.some(y=>(shiny ? sh : own).has(y)); });
+  const st = (started.length && Math.random() < .5) ? pick(started) : pick(pool);
+  (shiny ? P.shiny : P.stickers).push(st);
+  const pg = pageOf(st), list = shiny ? P.shiny : P.stickers;
+  const pageDone = pg.items.every(x=>list.includes(x));
+  if(pageDone) P.coins = (P.coins||0) + (shiny ? 100 : 50);
+  save();
+  return {st, shiny, pg, pageDone};
+}
 function finishGame(ctx){
   const st = P.stats[ctx.id] = P.stats[ctx.id] || {rounds:0, qs:0, mist:0};
   st.rounds++; st.qs += ctx.total; st.mist += ctx.mist;
@@ -1335,26 +1457,40 @@ function finishGame(ctx){
     if(ctx.mist===0 && P.lv[skill] < LV_LEN[skill]-1){ P.lv[skill]++; lvMsg='up'; }
     else if(ctx.mist >= ctx.total*1.5 && P.lv[skill] > 0){ P.lv[skill]--; }
   }
-  const pool = STICKERS.filter(s=>!P.stickers.includes(s));
-  const sticker = pool.length ? pick(pool) : pick(STICKERS);
-  P.stickers.push(sticker); save();
-  celebrate(ctx, sticker, lvMsg);
+  const stars = gameStars(ctx);
+  P.best = P.best || {}; P.best[ctx.id] = Math.max(P.best[ctx.id]||0, stars);
+  const coins = 3 + 2*stars;
+  P.coins = (P.coins||0) + coins;
+  const got = awardSticker();
+  save();
+  celebrate(ctx, {stars, coins, got, lvMsg});
 }
-function celebrate(ctx, sticker, lvMsg){
+function celebrate(ctx, r){
   current = null; sfx.win();
+  const {stars, coins, got, lvMsg} = r;
+  const st = got ? got.st : '🪙';
   const o = h(`<div class="overlay" id="celebrate"><canvas width="1280" height="720"></canvas>
      <div class="cele-box">
-       <div class="cele-sticker">${sticker}</div>
-       <div class="cele-text">${S.childName}, קיבלת מדבקה!</div>
+       <div class="cele-stars">${'<i>⭐</i>'.repeat(stars)}${'<i class="off">⭐</i>'.repeat(3-stars)}</div>
+       <div class="cele-sticker ${got && got.shiny ? 'shiny' : ''}">${st}</div>
+       <div class="cele-text">${got ? (got.shiny ? 'מדבקה נוצצת!' : `${S.childName}, קיבלת מדבקה!`) : `כל הכבוד ${S.childName}!`}</div>
+       <div class="cele-coins">🪙 +<b>${coins}</b></div>
+       ${got && got.pageDone ? `<div class="cele-page" style="--pc:${got.pg.c}">📒 השלמת את העמוד "${got.pg.name}"! 🪙 +${got.shiny ? 100 : 50}</div>` : ''}
        <div class="cele-btns"><button class="toy" style="--c:var(--mint);--cd:var(--mint-d)" aria-label="עוד פעם">🔁</button><button class="toy" style="--c:var(--sun);--cd:var(--sun-d)" aria-label="חזרה לאי">🏠</button></div>
      </div>
      <div class="dudu dance" style="left:1060px;top:1120px;width:220px;height:250px;position:absolute">${duduSVG()}</div></div>`);
   stage.appendChild(o);
+  o.querySelectorAll('.cele-stars i:not(.off)').forEach((x,i)=>{ x.style.animationDelay = (.3 + i*.25)+'s'; });
   const [again, home] = o.querySelectorAll('.cele-btns .toy');
   again.addEventListener('click', ()=>{ o.remove(); startGame(ctx.id); });
   home.addEventListener('click', ()=>{ o.remove(); goMap(); });
   confetti(o.querySelector('canvas'));
-  const words = [[`כל הכבוד ${S.childName}! קיבלת מדבקה חדשה!`,'he']];
+  setTimeout(()=>{ const c = o.querySelector('.cele-coins'); if(c){ const p = centerOf(c); burst(p.x, p.y, ['🪙'], 10); sfx.ding(); } }, 900);
+  const words = [];
+  if(got) words.push([got.shiny ? 'מדבקה נוצצת!' : `כל הכבוד ${S.childName}! קיבלת מדבקה חדשה!`, 'he']);
+  else words.push([`כל הכבוד ${S.childName}!`, 'he']);
+  words.push(['קיבלת מטבעות!', 'he']);
+  if(got && got.pageDone) words.push(['השלמת עמוד באלבום!', 'he']);
   if(lvMsg==='up') words.push(['ובפעם הבאה, זה יהיה קצת יותר מאתגר!','he']);
   sayList(words, false);
 }
@@ -2600,7 +2736,7 @@ function voiceCatalog(){
     {id:'numbers', name:'מספרים', items: Array.from({length:41},(_,i)=>({t:String(i), lang:'he'}))},
     {id:'newgames', name:'משחקים חדשים', items: he(NEW_LINES())},
     {id:'syllables', name:'הברות ומילים', items: (()=>{ const out = []; SYL_WORDS.forEach(([sy])=>{ sy.forEach(x=>out.push({t:x, lang:'hes', label:x})); out.push({t:sy.join(''), lang:'he', label:sy.join('')}); }); SHORT_WORDS.forEach(([w])=>out.push({t:w, lang:'he', label:w})); return out; })()},
-    {id:'album', name:'מדבקות', items: [{t:'יש לך', lang:'he'}, {t:'מדבקות! כל הכבוד', lang:'he'}, {t:'עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!', lang:'he'}, {t:`כל הכבוד ${N}! קיבלת מדבקה חדשה!`, lang:'he'}, {t:'ובפעם הבאה, זה יהיה קצת יותר מאתגר!', lang:'he'}]},
+    {id:'album', name:'מדבקות', items: [{t:'מדבקה נוצצת!', lang:'he'}, {t:'קיבלת מטבעות!', lang:'he'}, {t:'השלמת עמוד באלבום!', lang:'he'}, {t:'תיבת הפתעה! לחץ לפתוח', lang:'he'}, {t:'קיבלת מדבקה חדשה!', lang:'he'}, {t:`כל הכבוד ${N}!`, lang:'he'}, {t:'יש לך', lang:'he'}, {t:'מדבקות! כל הכבוד', lang:'he'}, {t:'עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!', lang:'he'}, {t:`כל הכבוד ${N}! קיבלת מדבקה חדשה!`, lang:'he'}, {t:'ובפעם הבאה, זה יהיה קצת יותר מאתגר!', lang:'he'}]},
     {id:'colors', name:'צבעים', items: COLORS.flatMap(c=>[{t:c.he, lang:'he'}, {t:`פוצץ את הבלונים ה${c.pl}!`, lang:'he'}])},
     {id:'words', name:'מילים לקריאה', items: HE_WORDS.map(w=>({t:w[2]||w[0], lang:'he', label:`${w[1]}  ${w[0]}`}))},
     {id:'english', name:'English', items: [...EN.flatMap(l=>[{t:l.ch, lang:'en'}, {t:`${l.ch} is for ${l.word}`, lang:'en'}]), ...COLORS.map(c=>({t:c.en, lang:'en'})), ...EN_WORDS.map(w=>({t:w[0].toLowerCase(), lang:'en', label:`${w[1]}  ${w[0]}`}))]},
@@ -2712,6 +2848,16 @@ async function saveBackup(){
   }catch(e){ vMsg = 'לא הצלחתי לשמור את הקובץ במכשיר הזה.'; }
   renderParent();
 }
+async function prepareFullBackup(){
+  vMsg = 'מכין גיבוי מלא...'; renderParent();
+  const items = [];
+  for(const [key, blob] of REC.all()) items.push({key, type:blob.type, data:await blobToB64(blob)});
+  const day = today();
+  const json = JSON.stringify({app:'liam-island-full', v:2, created:new Date().toISOString(), S, P, notebook:nbLoad(), art:artLoad(), items});
+  backupFile = new File([json], `liam-island-backup-${day}.json`, {type:'application/json'});
+  vMsg = `הגיבוי המלא מוכן: מדבקות, מטבעות, רמות, מחברת, ציורים ו-${items.length} הקלטות (${backupFile.size > 1048576 ? (backupFile.size/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(backupFile.size/1024))+' KB'}). לחצו "שמירת הגיבוי".`;
+  renderParent();
+}
 function restoreBackup(){
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json';
   inp.addEventListener('change', async ()=>{
@@ -2719,10 +2865,15 @@ function restoreBackup(){
     vMsg = 'משחזר...'; renderParent();
     try{
       const d = JSON.parse(await f.text());
-      if(!d || d.app!=='liam-island-voice' || !Array.isArray(d.items)) throw new Error('bad');
+      if(!d || !['liam-island-voice','liam-island-full'].includes(d.app) || !Array.isArray(d.items)) throw new Error('bad');
+      if(d.app==='liam-island-full'){
+        Object.assign(S, d.S||{}); P = Object.assign(P, d.P||{}); save(); setTitles();
+        try{ localStorage.setItem(NB_KEY, JSON.stringify(d.notebook||[])); localStorage.setItem('liam-art-v1', JSON.stringify(d.art||[])); }catch(e){}
+        renderDecor(false);
+      }
       let n = 0;
       for(const it of d.items){ if(!it.key || !it.data) continue; await REC.put(it.key, b64ToBlob(it.data, it.type)); n++; }
-      vMsg = `שוחזרו ${n} הקלטות.` + (d.child && d.child!==S.childName ? ` שימו לב: הגיבוי נעשה כששם הילד היה "${d.child}", ומשפטים עם השם יתאימו רק לשם הזה.` : '');
+      vMsg = (d.app==='liam-island-full' ? 'כל ההתקדמות שוחזרה. ' : '') + `שוחזרו ${n} הקלטות.` + (d.child && d.child!==S.childName ? ` שימו לב: הגיבוי נעשה כששם הילד היה "${d.child}", ומשפטים עם השם יתאימו רק לשם הזה.` : '');
     }catch(e){ vMsg = 'הקובץ הזה הוא לא גיבוי של הקלטות דודו.'; }
     renderParent();
   });
@@ -2872,6 +3023,11 @@ function renderParent(){
     vrow.querySelector('#tVoice').addEventListener('click', ()=>sayList([[`שלום ${S.childName}! אני ${S.mascot}`,'he'],['Hello! Let’s play!','en']], false));
     vrow.querySelector('#tFull').addEventListener('click', ()=>{ fullWanted = true; goFull(); });
     g.appendChild(vrow);
+    const fb = h(`<div class="p-row"><div class="lbl">גיבוי מלא</div><div class="sub">כל ההתקדמות של ${S.childName} בקובץ אחד: מדבקות, מטבעות, רמות, מחברת הכתיבה, הציורים וההקלטות. כדאי לשמור ב-iCloud.</div>${vMsg ? `<div class="v-msg">${vMsg}</div>` : ''}<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="p-btn alt" id="fbPrep">💾 הכנת גיבוי מלא</button>${backupFile ? '<button class="p-btn" id="fbSave">שמירת הגיבוי</button>' : ''}<button class="p-btn alt" id="fbRest">📂 שחזור</button></div></div>`);
+    fb.querySelector('#fbPrep').addEventListener('click', prepareFullBackup);
+    fb.querySelector('#fbSave')?.addEventListener('click', saveBackup);
+    fb.querySelector('#fbRest').addEventListener('click', restoreBackup);
+    g.appendChild(fb);
     const reset = h(`<div class="p-row"><div class="lbl">איפוס התקדמות</div><div class="sub">מוחק מדבקות, סטטיסטיקה ורמות. ההגדרות נשמרות.</div><div style="display:flex;gap:10px"><button class="p-btn warn" id="rst">לאפס</button><button class="p-btn alt" id="rstNo" hidden>ביטול</button></div></div>`);
     const rst = reset.querySelector('#rst'), no = reset.querySelector('#rstNo'); let armed = false;
     rst.addEventListener('click', ()=>{ if(!armed){ armed=true; rst.textContent='כן, למחוק הכול'; no.hidden=false; return; } P = {stickers:[], stats:{}, lv:{numbers:1,math:0,reading:0,find:0}, decorSeen:0}; save(); renderDecor(false); rst.textContent='אופס'; no.hidden=true; armed=false; renderParent(); });
