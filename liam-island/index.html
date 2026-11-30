@@ -260,7 +260,40 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .palette{position:absolute;left:190px;width:900px;top:545px;display:flex;justify-content:center;gap:12px;direction:ltr}
 .paint{width:58px;height:58px;border-radius:50%;border:4px solid #fff;background:var(--p);box-shadow:0 4px 0 rgba(0,0,0,.15),0 0 0 2px #d8d0ee;padding:0;transition:transform .15s}
 .paint.on{transform:scale(1.25) translateY(-6px);box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 4px var(--grape)}
-.coin-pill{left:990px;top:30px;height:60px;min-width:150px;padding:0 18px;border-radius:30px;background:#fff;box-shadow:0 6px 0 #e9d48a,0 10px 20px rgba(43,35,80,.15);display:flex;align-items:center;justify-content:center;gap:6px;font:900 30px var(--font-display);font-family:var(--emoji),var(--font-display);color:var(--ink);direction:ltr;pointer-events:none}
+.shop-btn{left:96px;top:14px;width:84px;height:84px;border-radius:50%;font-size:44px;display:grid;place-items:center;padding:0;--c:#fff;font-family:var(--emoji)}
+#stageChip{position:absolute;left:870px;top:28px;font:800 22px var(--font-display);color:#fff;background:var(--grape);padding:6px 16px;border-radius:16px;box-shadow:0 4px 0 var(--grape-d)}
+.gc-stage{font:800 16px var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--ink-soft);background:#f1ecff;border-radius:10px;padding:2px 10px}
+.zone-cards .game-card{gap:8px}
+.cele-stage{font:900 28px var(--font-display);font-family:var(--font-display),var(--emoji);color:#fff;background:var(--grape);padding:6px 18px;border-radius:18px;box-shadow:0 5px 0 var(--grape-d);margin-bottom:10px;animation:boing .6s .6s backwards}
+.cele-medal{font:900 28px var(--font-display);font-family:var(--font-display),var(--emoji);color:#5a3a00;background:linear-gradient(#fff3b0,#ffd23f);padding:6px 20px;border-radius:20px;box-shadow:0 5px 0 #c98a00;margin-bottom:10px;animation:boing .6s 1s backwards}
+.cele-medal span{font-size:40px;vertical-align:middle}
+.cele-box .cele-sticker{width:170px;height:170px;font-size:104px}
+.cele-box .cele-text{margin:18px 0 6px;font-size:44px}
+.shop-coins{position:absolute;left:30px;top:96px}
+.shop-dudu{position:absolute;left:40px;top:200px;width:330px;height:370px}
+.shop-grid{position:absolute;left:390px;right:30px;top:112px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.shop-item{height:138px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;--c:#fff}
+.shop-item .si-e{font-size:48px;font-family:var(--emoji);line-height:1}
+.shop-item .si-n{font:800 18px var(--font-display)}
+.shop-item .si-p{font:800 17px var(--font-display);font-family:var(--font-display),var(--emoji);color:#b07a00}
+.shop-item.owned .si-p{color:var(--mint-d)}
+.shop-item.worn{--c:#dcfbea;--cd:var(--mint-d);box-shadow:0 8px 0 var(--mint-d),0 0 0 4px var(--mint)}
+.shop-item.cant{opacity:.55}
+.shop-item.armed{--c:#fff3b0;animation:pulse .8s ease-in-out infinite}
+#scr-shop{--sbg:linear-gradient(#fff1e0 700px,#ffe0f0 1420px)}
+.album-grid.trophies{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;left:60px;width:1160px;top:110px}
+.tr-card{position:relative;background:#fff;border-radius:22px;padding:10px;box-shadow:0 6px 0 color-mix(in srgb,var(--zc) 45%,#fff);text-align:center;border-top:6px solid var(--zc)}
+.tr-medal{position:absolute;top:4px;left:8px;font-size:34px;font-family:var(--emoji)}
+.tr-medal.none{filter:grayscale(1) opacity(.25)}
+.tr-icon{font-size:40px;font-family:var(--emoji);line-height:1.1}
+.tr-name{font:800 16px var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-stage{font:700 14px var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--ink-soft)}
+.tr-bar{height:9px;border-radius:5px;background:#f1ecff;overflow:hidden;margin:5px 4px 3px}
+.tr-bar i{display:block;height:100%;background:var(--zc)}
+.tr-next{font:700 13px var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--ink-soft)}
+.decor.spin-slow{animation:spinWheel 14s linear infinite}
+@keyframes spinWheel{to{rotate:360deg}}
+.coin-pill{left:990px;top:30px;height:60px;min-width:150px;padding:0 18px;border-radius:30px;background:#fff;box-shadow:0 6px 0 #e9d48a,0 10px 20px rgba(43,35,80,.15);display:flex;align-items:center;justify-content:center;gap:6px;font:900 30px var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--ink);direction:ltr;pointer-events:none}
 .coin-pill b{font:900 30px var(--font-display)}
 .cele-box{display:flex;flex-direction:column;align-items:center}
 .cele-stars{display:flex;gap:16px;font-size:64px;font-family:var(--emoji);margin-bottom:10px;direction:ltr}
@@ -275,7 +308,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .cele-sticker.shiny{animation:stickerIn 1s cubic-bezier(.3,1.5,.5,1),shine2 1.6s ease-in-out infinite 1s}
 @keyframes shine2{50%{filter:brightness(1.25) drop-shadow(0 0 16px #fff6a8)}}
 .cele-box .cele-text{margin:26px 0 8px;font-size:48px}
-.cele-coins{font:900 40px var(--font-display);font-family:var(--emoji),var(--font-display);color:#fff;-webkit-text-stroke:5px #b07a00;paint-order:stroke fill;margin-bottom:10px;direction:ltr}
+.cele-coins{font:900 40px var(--font-display);font-family:var(--font-display),var(--emoji);color:#fff;-webkit-text-stroke:5px #b07a00;paint-order:stroke fill;margin-bottom:10px;direction:ltr}
 .cele-coins b{font:900 40px var(--font-display)}
 .cele-page{background:var(--pc);color:#fff;font:800 24px var(--font-display);padding:8px 20px;border-radius:20px;margin-bottom:12px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:boing .6s .8s backwards}
 .cele-box .cele-btns .toy{width:116px;height:116px;font-size:56px}
@@ -284,10 +317,10 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .gift.opening{animation:giftOpen .7s ease-in forwards}
 @keyframes giftWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.05)}40%{transform:rotate(8deg)}60%{transform:rotate(-4deg)}}
 @keyframes giftOpen{60%{transform:scale(1.4) rotate(10deg)}100%{transform:scale(.2);opacity:0}}
-.gift-text{font:900 54px var(--font-display);font-family:var(--emoji),var(--font-display);color:#fff;-webkit-text-stroke:6px var(--grape);paint-order:stroke fill;margin-top:20px}
+.gift-text{font:900 54px var(--font-display);font-family:var(--font-display),var(--emoji);color:#fff;-webkit-text-stroke:6px var(--grape);paint-order:stroke fill;margin-top:20px}
 .shiny-em{filter:drop-shadow(0 0 12px #ffe066)}
 .album-tabs{position:absolute;left:30px;top:20px;display:flex;gap:10px;direction:rtl}
-.album-tab{padding:12px 18px;font:800 21px var(--font-display);font-family:var(--emoji),var(--font-display);--c:#fff}
+.album-tab{padding:12px 18px;font:800 21px var(--font-display);font-family:var(--font-display),var(--emoji);--c:#fff}
 .album-tab.on{--c:var(--grape);--cd:var(--grape-d);color:#fff}
 .album-grid.stickers{display:block;left:120px;width:1040px;top:110px}
 .pg-head{display:flex;align-items:center;justify-content:center;gap:30px;margin-bottom:16px}
@@ -567,6 +600,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
     <div class="bubble" id="mapBubble" style="left:40px;top:400px;--tail-x:60px;max-width:340px;font-size:23px"></div>
     <button class="toy corner-btn" id="btnAlbum" aria-label="אלבום המדבקות">📒<span class="count" id="albumCount">0</span></button>
     <div class="coin-pill corner-btn" id="coinPill">🪙 <b>0</b></div>
+    <button class="toy corner-btn shop-btn" id="btnShop" aria-label="החנות של דודו">🛍️</button>
     <button class="corner-btn gear" id="btnGear" aria-label="אזור הורים: לחיצה ארוכה"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32"/></svg>⚙️</button>
   </section>
 
@@ -576,10 +610,21 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
       <div class="dudu mini-dudu" data-dudu="mini"></div>
       <div class="bubble" id="gameBubble"></div>
       <div id="stars"></div>
+      <div id="stageChip"></div>
       <button class="toy round" id="btnRepeat" aria-label="לשמוע שוב">🔊</button>
       <button class="toy round" id="btnHome" aria-label="חזרה לאי">🏠</button>
     </div>
     <div id="area"></div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="screen" id="scr-shop" hidden>
+    <div class="album-head">החנות של דודו</div>
+    <div class="coin-pill shop-coins" id="shopCoins">🪙 <b>0</b></div>
+    <button class="toy round" id="btnShopHome" style="position:absolute;left:1180px;top:14px" aria-label="חזרה לאי">🏠</button>
+    <div class="album-tabs" id="shopTabs"></div>
+    <div class="shop-dudu dudu" data-dudu="shop"></div>
+    <div class="shop-grid" id="shopGrid"></div>
   </section>
 
   <!-- ALBUM -->
@@ -725,6 +770,30 @@ const STICKER_PAGES = [
   {id:'farm', name:'בחווה', c:'#c58b4a', items:['🦉','🐮','🐷','🐑','🐔','🐤','🦆','🐴','🐶','🐱','🐰','🐹','🦔','🐿️','🦢','🦚']},
 ];
 const ALL_STICKERS = STICKER_PAGES.flatMap(pg=>pg.items);
+const SHOP_DUDU = [
+  {id:'tie:blue', slot:'tie', v:'blue', e:'🎀', name:'פפיון כחול', price:20}, {id:'tie:green', slot:'tie', v:'green', e:'🎀', name:'פפיון ירוק', price:20},
+  {id:'tie:purple', slot:'tie', v:'purple', e:'🎀', name:'פפיון סגול', price:20}, {id:'tie:gold', slot:'tie', v:'gold', e:'🎀', name:'פפיון זהב', price:35},
+  {id:'glasses:round', slot:'glasses', v:'round', e:'👓', name:'משקפיים', price:30}, {id:'hat:party', slot:'hat', v:'party', e:'🥳', name:'כובע מסיבה', price:40},
+  {id:'cape:scarf', slot:'cape', v:'scarf', e:'🧣', name:'צעיף', price:40}, {id:'hat:cap', slot:'hat', v:'cap', e:'🧢', name:'כובע מצחייה', price:50},
+  {id:'glasses:sun', slot:'glasses', v:'sun', e:'🕶️', name:'משקפי שמש', price:50}, {id:'hat:flowers', slot:'hat', v:'flowers', e:'💐', name:'זר פרחים', price:60},
+  {id:'glasses:star', slot:'glasses', v:'star', e:'🌟', name:'משקפי כוכבים', price:60}, {id:'hat:cowboy', slot:'hat', v:'cowboy', e:'🤠', name:'כובע בוקרים', price:70},
+  {id:'hat:pirate', slot:'hat', v:'pirate', e:'🏴‍☠️', name:'כובע פיראטים', price:80}, {id:'hat:wizard', slot:'hat', v:'wizard', e:'🧙', name:'כובע קוסמים', price:90},
+  {id:'cape:red', slot:'cape', v:'red', e:'🦸', name:'גלימת גיבור', price:100}, {id:'cape:blue', slot:'cape', v:'blue', e:'💫', name:'גלימה כחולה', price:100},
+  {id:'hat:crown', slot:'hat', v:'crown', e:'👑', name:'כתר', price:120},
+];
+const SHOP_ISLAND = [
+  {id:'isl:cow', e:'🐄', name:'פרה', price:40, x:330, y:560, size:46, cls:''}, {id:'isl:flamingo', e:'🦩', name:'פלמינגו', price:40, x:1185, y:640, size:52, cls:'sway'},
+  {id:'isl:trees', e:'🌲', name:'עצי אורן', price:50, x:205, y:525, size:52, cls:'sway'}, {id:'isl:tent', e:'⛺', name:'אוהל', price:60, x:390, y:420, size:56, cls:''},
+  {id:'isl:fountain', e:'⛲', name:'מזרקה', price:70, x:462, y:388, size:52, cls:''}, {id:'isl:slide', e:'🛝', name:'מגלשה', price:80, x:905, y:445, size:56, cls:''},
+  {id:'isl:train', e:'🚂', name:'רכבת', price:90, x:760, y:402, size:46, cls:'hopper'}, {id:'isl:volcano', e:'🌋', name:'הר געש', price:100, x:1222, y:560, size:72, cls:''},
+  {id:'isl:heli', e:'🚁', name:'מסוק', price:110, x:950, y:150, size:56, cls:'floaty'}, {id:'isl:carousel', e:'🎠', name:'קרוסלה', price:120, x:650, y:600, size:62, cls:'hopper'},
+  {id:'isl:circus', e:'🎪', name:'קרקס', price:140, x:1090, y:545, size:64, cls:''}, {id:'isl:wheel', e:'🎡', name:'גלגל ענק', price:150, x:172, y:250, size:92, cls:'spin-slow'},
+  {id:'isl:dragon', e:'🐉', name:'דרקון', price:200, x:310, y:175, size:72, cls:'fly'},
+];
+/* stages per game and medals */
+const MEDALS = [{at:5, e:'🥉', name:'ארד'}, {at:10, e:'🥈', name:'כסף'}, {at:20, e:'🥇', name:'זהב'}, {at:35, e:'🏆', name:'גביע'}, {at:50, e:'💎', name:'יהלום'}];
+const gameStage = gid => (P.gs && P.gs[gid]) || 1;
+const medalOf = gid => { const done = gameStage(gid) - 1; let t = -1; MEDALS.forEach((m,i)=>{ if(done >= m.at) t = i; }); return t; };
 const STICKERS = ALL_STICKERS;
 const pageOf = st => STICKER_PAGES.find(pg=>pg.items.includes(st));
 const PRAISE = ['כל הכבוד!','מעולה!','יופי!','וואו, איזה אלוף!','נכון מאוד!','מדהים!','אלוף!'];
@@ -1063,9 +1132,36 @@ function burst(x, y, set=['⭐','✨','🌟','💛'], n=12){
 function retrigger(node, cls){ node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
 
 /* ---------- Dudu (SVG bear) ---------- */
-function duduSVG(){
-  return `<svg viewBox="0 0 200 220" aria-hidden="true"><g class="d-body">
-  <ellipse cx="100" cy="214" rx="56" ry="7" fill="rgba(43,35,80,.18)"/>
+const OUTFIT = {
+  hat: {
+    party:`<path d="M74 40 L100 -26 L126 40 Z" fill="#a06cff" stroke="#3d2f5b" stroke-width="3" stroke-linejoin="round"/><path d="M85 14 H115 M80 28 H120" stroke="#ffe14d" stroke-width="5"/><circle cx="100" cy="-28" r="8" fill="#ff5d8f" stroke="#3d2f5b" stroke-width="2"/>`,
+    cap:`<path d="M48 54 Q50 18 100 16 Q150 18 152 54 Z" fill="#ef4444" stroke="#3d2f5b" stroke-width="3"/><path d="M148 50 Q186 46 190 60 Q168 64 146 58 Z" fill="#c62828" stroke="#3d2f5b" stroke-width="3"/><circle cx="100" cy="18" r="6" fill="#fff"/>`,
+    flowers:[[62,40,'#ff5d8f'],[76,30,'#ffd23f'],[92,25,'#3b9bff'],[108,25,'#ff8c42'],[124,30,'#2fd39a'],[138,40,'#a06cff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#3d2f5b" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="#fff6a8"/>`).join(''),
+    cowboy:`<ellipse cx="100" cy="40" rx="80" ry="14" fill="#a0642a" stroke="#3d2f5b" stroke-width="3"/><path d="M66 40 Q62 0 100 4 Q138 0 134 40 Z" fill="#b5793a" stroke="#3d2f5b" stroke-width="3"/><rect x="66" y="27" width="68" height="8" fill="#5a3416"/>`,
+    pirate:`<path d="M40 48 Q100 -14 160 48 Q100 30 40 48 Z" fill="#2b2350" stroke="#000" stroke-width="2"/><circle cx="100" cy="24" r="8" fill="#fff"/><path d="M94 32 l12 -12 M94 20 l12 12" stroke="#fff" stroke-width="3"/>`,
+    wizard:`<path d="M62 44 L108 -44 L138 44 Z" fill="#3b4cca" stroke="#3d2f5b" stroke-width="3" stroke-linejoin="round"/><path d="M48 44 Q100 58 152 44 Q100 32 48 44 Z" fill="#2a3399" stroke="#3d2f5b" stroke-width="2"/><path d="M100 0 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#ffd23f"/><path d="M116 20 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1z" fill="#ffd23f"/>`,
+    crown:`<path d="M66 44 L72 12 L88 30 L100 4 L112 30 L128 12 L134 44 Z" fill="#ffd23f" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><rect x="66" y="36" width="68" height="9" rx="3" fill="#ffb703"/><circle cx="100" cy="7" r="5" fill="#ff5d8f"/><circle cx="72" cy="14" r="4" fill="#3b9bff"/><circle cx="128" cy="14" r="4" fill="#2fd39a"/>`,
+  },
+  glasses: {
+    round:`<circle cx="78" cy="82" r="15" fill="rgba(190,230,255,.35)" stroke="#3d2f5b" stroke-width="4"/><circle cx="122" cy="82" r="15" fill="rgba(190,230,255,.35)" stroke="#3d2f5b" stroke-width="4"/><path d="M93 81 Q100 75 107 81" fill="none" stroke="#3d2f5b" stroke-width="4"/>`,
+    sun:`<rect x="57" y="70" width="40" height="25" rx="11" fill="#2b2350"/><rect x="103" y="70" width="40" height="25" rx="11" fill="#2b2350"/><path d="M96 80 H104" stroke="#2b2350" stroke-width="5"/><path d="M64 77 l9 -3 M110 77 l9 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+    star:[78,122].map(x=>`<path d="M${x} 64 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#ff5d8f" stroke="#3d2f5b" stroke-width="2.5" stroke-linejoin="round"/>`).join('') + `<path d="M92 82 H108" stroke="#3d2f5b" stroke-width="4"/>`,
+  },
+  cape: {
+    scarf:{front:`<path d="M68 130 Q100 146 132 130 L134 144 Q100 160 66 144 Z" fill="#2fd39a" stroke="#1e9456" stroke-width="2.5"/><path d="M116 142 L126 180 L108 178 Z" fill="#2fd39a" stroke="#1e9456" stroke-width="2.5"/>`},
+    red:{back:`<path d="M62 134 Q26 196 40 214 L160 214 Q174 196 138 134 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>`},
+    blue:{back:`<path d="M62 134 Q26 196 40 214 L160 214 Q174 196 138 134 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/><path d="M100 160 l5 10 11 1 -8 7 3 11 -11 -6 -11 6 3 -11 -8 -7 11 -1z" fill="#ffd23f" transform="translate(0 20)"/>`},
+  },
+  tie: {blue:'#3b82f6', green:'#2fbf71', purple:'#a855f7', gold:'#ffc93c'},
+};
+function duduSVG(o){
+  o = o || P.outfit || {};
+  const cape = OUTFIT.cape[o.cape] || {}, hat = OUTFIT.hat[o.hat] || '', gl = OUTFIT.glasses[o.glasses] || '', tie = OUTFIT.tie[o.tie] || '#ff6b6b';
+  return duduBase(cape.back || '', hat + gl, cape.front || '', tie);
+}
+function duduBase(capeBack, headExtra, front, tie){
+  return `<svg viewBox="0 0 200 220" aria-hidden="true" style="overflow:visible"><g class="d-body">
+  <ellipse cx="100" cy="214" rx="56" ry="7" fill="rgba(43,35,80,.18)"/>${capeBack}
   <ellipse cx="100" cy="176" rx="52" ry="42" fill="#b5794a"/>
   <ellipse cx="100" cy="184" rx="31" ry="26" fill="#f2d3ae"/>
   <ellipse cx="72" cy="208" rx="18" ry="11" fill="#9c6438"/><ellipse cx="128" cy="208" rx="18" ry="11" fill="#9c6438"/>
@@ -1080,17 +1176,19 @@ function duduSVG(){
     <g class="d-eyes"><circle cx="78" cy="82" r="7.5" fill="#2b1a10"/><circle cx="122" cy="82" r="7.5" fill="#2b1a10"/><circle cx="80.5" cy="79.5" r="2.6" fill="#fff"/><circle cx="124.5" cy="79.5" r="2.6" fill="#fff"/></g>
     <ellipse cx="100" cy="101" rx="10" ry="7" fill="#3b2314"/>
     <path class="d-mouth" d="M90 115 Q100 125 110 115" fill="none" stroke="#3b2314" stroke-width="3.5" stroke-linecap="round"/>
-  </g>
-  <path d="M82 140 L100 150 L118 140 L118 160 L100 150 L82 160Z" fill="#ff6b6b" stroke="#d94848" stroke-width="2" stroke-linejoin="round"/>
+    ${headExtra}
+  </g>${front}
+  <path d="M82 140 L100 150 L118 140 L118 160 L100 150 L82 160Z" fill="${tie}" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/>
   <circle cx="100" cy="150" r="5" fill="#ffc93c"/>
   </g></svg>`;
 }
-$$('[data-dudu]').forEach(d=>{ d.innerHTML = duduSVG(); if(d.dataset.dudu==='mini') d.querySelector('.d-arm').style.animation='none'; });
+function refreshDudus(){ $$('[data-dudu]').forEach(d=>{ d.innerHTML = duduSVG(); if(d.dataset.dudu==='mini') d.querySelector('.d-arm').style.animation='none'; }); }
+refreshDudus();
 
 /* =========================================================
    "NEW" BADGES: shown on anything added recently, until its first tap
    ========================================================= */
-const NEW_FEATURES = ['album:pages', 'game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
+const NEW_FEATURES = ['shop', 'album:trophies', 'album:pages', 'game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
 function trackMix(a, b){ if(!a || !b || a===b) return; P.mix = P.mix || {}; const k = a + '|' + b; P.mix[k] = (P.mix[k]||0) + 1; save(); }
 /* practice weight: new and often-missed items come up more, mastered ones less */
 function itemWeight(key){
@@ -1243,6 +1341,7 @@ function renderDecor(animateNew){
     layer.appendChild(el);
   }
   if(n < 4) $('#rainbow').classList.remove('on');
+  (P.owned||[]).forEach(id=>{ const it = SHOP_ISLAND.find(x=>x.id===id); if(it) layer.appendChild(h(`<div class="decor ${it.cls}" style="left:${it.x}px;top:${it.y}px;font-size:${it.size}px">${it.e}</div>`)); });
   $('#albumCount').textContent = n + (P.shiny||[]).length;
   return newest;
 }
@@ -1253,7 +1352,8 @@ function goMap(first=false){
   buildStations(); gearBadge();
   $$('.station').forEach((b,i)=>{ b.style.animationDelay = (i*90)+'ms'; retrigger(b,'enter'); });
   if(timeUp()){ showSleep(); return; }
-  updateCoins(false); $('#btnAlbum').querySelector('.new-badge')?.remove(); if(isNew('album:pages')) $('#btnAlbum').insertAdjacentHTML('beforeend', newBadge());
+  updateCoins(false); $('#btnShop').querySelector('.new-badge')?.remove(); if(isNew('shop')) $('#btnShop').insertAdjacentHTML('beforeend', newBadge());
+  $('#btnAlbum').querySelector('.new-badge')?.remove(); if(isNew('album:pages') || isNew('album:trophies')) $('#btnAlbum').insertAdjacentHTML('beforeend', newBadge());
   const newest = renderDecor(true);
   if(!first && P.giftDay !== today() && Object.keys(P.stats||{}).length){ setTimeout(dailyGift, newest ? 2600 : 700); }
   if(newest){
@@ -1265,6 +1365,45 @@ function goMap(first=false){
     setTimeout(()=>say(pick(['לאן עכשיו?','מה נשחק עכשיו?',`בוא ${S.childName}, נבחר משחק!`])), 300);
   }
 }
+/* ---------- Dudu's shop ---------- */
+let shopTab = 'dudu', shopArm = null;
+$('#btnShop').addEventListener('click', ()=>{ sfx.tap(); markSeen('shop'); shopArm = null; show('scr-shop'); renderShop(); say('בוא נקנה משהו לדודו'); });
+$('#btnShopHome').addEventListener('click', ()=>goMap());
+function renderShop(){
+  $('#shopCoins').querySelector('b').textContent = P.coins||0;
+  const tabs = $('#shopTabs'); tabs.innerHTML = '';
+  [['dudu','🧸 בגדים לדודו'], ['island','🏝️ דברים לאי']].forEach(([id,l])=>{ const b = h(`<button class="toy album-tab ${shopTab===id?'on':''}">${l}</button>`); b.addEventListener('click', ()=>{ sfx.tap(); shopTab = id; shopArm = null; renderShop(); }); tabs.appendChild(b); });
+  P.owned = P.owned || []; P.outfit = P.outfit || {};
+  const grid = $('#shopGrid'); grid.innerHTML = '';
+  const list = shopTab==='dudu' ? SHOP_DUDU : SHOP_ISLAND;
+  list.forEach(it=>{
+    const owned = P.owned.includes(it.id) || (it.id.startsWith('tie:red'));
+    const worn = it.slot && P.outfit[it.slot] === it.v;
+    const can = (P.coins||0) >= it.price;
+    const state = owned ? (it.slot ? (worn ? '✓ לבוש' : 'ללבוש') : '✓ באי') : (shopArm===it.id ? 'שוב כדי לקנות' : `🪙 ${it.price}`);
+    const c = h(`<button class="toy shop-item ${owned?'owned':''} ${worn?'worn':''} ${!owned && !can?'cant':''} ${shopArm===it.id?'armed':''}"><span class="si-e">${it.e}</span><span class="si-n">${it.name}</span><span class="si-p">${state}</span></button>`);
+    if(it.slot==='tie' && !owned) c.querySelector('.si-e').style.filter = `drop-shadow(0 0 0 ${OUTFIT.tie[it.v]})`;
+    c.addEventListener('click', ()=>{
+      if(owned){
+        if(!it.slot) { retrigger(c,'boing'); return; }
+        P.outfit[it.slot] = worn ? null : it.v; save(); refreshDudus(); sfx.pop(); renderShop();
+        if(!worn) sayAside([['איזה יופי!','he']], true);
+        return;
+      }
+      if(!can){ retrigger(c,'shake'); sfx.oops(); sayAside([['אין מספיק מטבעות עדיין','he']], true); return; }
+      if(shopArm !== it.id){ shopArm = it.id; sfx.tap(); renderShop(); sayAside([['לחץ שוב כדי לקנות','he']], true); return; }
+      P.coins -= it.price; P.owned.push(it.id); shopArm = null;
+      if(it.slot) P.outfit[it.slot] = it.v;
+      save(); refreshDudus(); sfx.win();
+      const p = centerOf(c); burst(p.x, p.y, ['✨','⭐','🎉', it.e], 18);
+      renderShop(); renderDecor(false); updateCoins(true);
+      say(it.slot ? 'איזה יופי!' : 'איזה יופי! זה כבר באי');
+    });
+    grid.appendChild(c);
+  });
+  $('.shop-dudu').hidden = shopTab !== 'dudu';
+}
+
 function dailyGift(){
   if($('#scr-map').hidden || P.giftDay === today() || $('.overlay')) return;
   P.giftDay = today(); save();
@@ -1299,7 +1438,7 @@ function openZone(zid){
   if(z.games.length > 3) cards.classList.add('many');
   for(const gid of z.games){
     const g = GAMES[gid];
-    const c = h(`<button class="toy game-card" style="--cd:${z.cd}55"><div class="big">${g.icon}</div><div class="name">${g.name}</div>${isNew('game:'+gid) ? newBadge() : ''}</button>`);
+    const c = h(`<button class="toy game-card" style="--cd:${z.cd}55"><div class="big">${g.icon}</div><div class="name">${g.name}</div><div class="gc-stage">שלב ${gameStage(gid)}${medalOf(gid) >= 0 ? ' ' + MEDALS[medalOf(gid)].e : ''}</div>${isNew('game:'+gid) ? newBadge() : ''}</button>`);
     c.addEventListener('click', ()=>{ markSeen('game:'+gid); o.remove(); startGame(gid); });
     cards.appendChild(c);
   }
@@ -1314,6 +1453,15 @@ let albumView = 'stickers';
 function artLoad(){ try{ return JSON.parse(localStorage.getItem('liam-art-v1') || '[]'); }catch(e){ return []; } }
 function artAdd(svg){ const a = artLoad(); a.push({t:Date.now(), svg}); while(a.length > 24) a.shift(); try{ localStorage.setItem('liam-art-v1', JSON.stringify(a)); }catch(e){} }
 let albumPage = 0;
+function renderTrophies(g){
+  const zoneOf = gid => Object.values(ZONES).find(z=>z.games.includes(gid));
+  Object.keys(GAMES).forEach(gid=>{
+    const gm = GAMES[gid], st = gameStage(gid), done = st - 1, t = medalOf(gid), next = MEDALS[t+1], z = zoneOf(gid);
+    const prevAt = t >= 0 ? MEDALS[t].at : 0, pct = next ? Math.round(100*(done - prevAt)/(next.at - prevAt)) : 100;
+    const best = (P.best||{})[gid] || 0;
+    g.appendChild(h(`<div class="tr-card" style="--zc:${z ? z.c : '#8b5cf6'}"><div class="tr-medal ${t<0?'none':''}">${t >= 0 ? MEDALS[t].e : '🏅'}</div><div class="tr-icon">${gm.icon}</div><div class="tr-name">${gm.name}</div><div class="tr-stage">שלב ${st} · ${'⭐'.repeat(best)}</div><div class="tr-bar"><i style="width:${pct}%"></i></div><div class="tr-next">${next ? `עוד ${next.at - done} ל${next.e}` : 'הכי גבוה! 💎'}</div></div>`));
+  });
+}
 const ALBUM_TABS = [['stickers','📒 מדבקות'], ['trophies','🏆 גביעים'], ['art','🖼️ ציורים']];
 function renderAlbum(){
   const g = $('#albumGrid'); g.innerHTML = '';
@@ -1375,6 +1523,7 @@ function startGame(gid){
   };
   current = ctx;
   $('#stars').innerHTML = Array.from({length:ctx.total},()=>'<i>⭐</i>').join('');
+  $('#stageChip').textContent = `שלב ${gameStage(gid)}`;
   ctx.alive = tok => current===ctx && ctx.token===tok;
   ctx.prompt = list => { ctx.lastPrompt = list; return sayList(list); };
   ctx.right = (pt, words) => {
@@ -1446,12 +1595,18 @@ function finishGame(ctx){
   const coins = 3 + 2*stars;
   P.coins = (P.coins||0) + coins;
   const got = awardSticker();
+  P.gs = P.gs || {}; P.medals = P.medals || {};
+  const before = medalOf(ctx.id);
+  P.gs[ctx.id] = gameStage(ctx.id) + 1;
+  const tier = medalOf(ctx.id);
+  let medal = null;
+  if(tier > before){ medal = MEDALS[tier]; P.medals[ctx.id] = tier; P.coins += 20*(tier+1); }
   save();
-  celebrate(ctx, {stars, coins, got, lvMsg});
+  celebrate(ctx, {stars, coins, got, lvMsg, stage:P.gs[ctx.id], medal, medalCoins: medal ? 20*(tier+1) : 0});
 }
 function celebrate(ctx, r){
   current = null; sfx.win();
-  const {stars, coins, got, lvMsg} = r;
+  const {stars, coins, got, lvMsg, stage:newStage, medal, medalCoins} = r;
   const st = got ? got.st : '🪙';
   const o = h(`<div class="overlay" id="celebrate"><canvas width="1280" height="720"></canvas>
      <div class="cele-box">
@@ -1459,6 +1614,8 @@ function celebrate(ctx, r){
        <div class="cele-sticker ${got && got.shiny ? 'shiny' : ''}">${st}</div>
        <div class="cele-text">${got ? (got.shiny ? 'מדבקה נוצצת!' : `${S.childName}, קיבלת מדבקה!`) : `כל הכבוד ${S.childName}!`}</div>
        <div class="cele-coins">🪙 +<b>${coins}</b></div>
+       <div class="cele-stage">⬆️ עלית לשלב ${newStage}!</div>
+       ${medal ? `<div class="cele-medal"><span>${medal.e}</span> מדליית ${medal.name}! 🪙 +${medalCoins}</div>` : ''}
        ${got && got.pageDone ? `<div class="cele-page" style="--pc:${got.pg.c}">📒 השלמת את העמוד "${got.pg.name}"! 🪙 +${got.shiny ? 100 : 50}</div>` : ''}
        <div class="cele-btns"><button class="toy" style="--c:var(--mint);--cd:var(--mint-d)" aria-label="עוד פעם">🔁</button><button class="toy" style="--c:var(--sun);--cd:var(--sun-d)" aria-label="חזרה לאי">🏠</button></div>
      </div>
@@ -1475,6 +1632,8 @@ function celebrate(ctx, r){
   else words.push([`כל הכבוד ${S.childName}!`, 'he']);
   words.push(['קיבלת מטבעות!', 'he']);
   if(got && got.pageDone) words.push(['השלמת עמוד באלבום!', 'he']);
+  words.push(['עלית שלב!','he']);
+  if(medal) words.push(['זכית במדליה!','he']);
   if(lvMsg==='up') words.push(['ובפעם הבאה, זה יהיה קצת יותר מאתגר!','he']);
   sayList(words, false);
 }
@@ -1803,7 +1962,7 @@ GAMES.hunt = {
     const lang = S.huntLang==='both' ? (ctx.q%2 ? 'en':'he') : S.huntLang;
     const pool = lang==='he' ? HE : EN;
     const target = smartPick(pool, l=>lang+':'+l.ch, 1)[0], T = 3;
-    const others = shuffle(pool.filter(l=>l.ch!==target.ch)).slice(0,8);
+    const others = shuffle(pool.filter(l=>l.ch!==target.ch)).slice(0, Math.min(15-T, 8 + Math.floor(gameStage('hunt')/3)));
     const letters = shuffle([...Array(T).fill(target), ...others]);
     const cells = shuffle(Array.from({length:15},(_,i)=>i)).slice(0, letters.length);
     const palette = ['#ff6b6b','#ffb020','#2fd39a','#3b82f6','#a855f7','#f472b6','#14b8a6','#fb7185'];
@@ -1963,7 +2122,7 @@ GAMES.balloons = {
   name:'בלונים צבעוניים', icon:'🎈', rounds:4,
   init(ctx){ ctx.data.order = smartPick(COLORS, c=>'color:'+c.id, ctx.total); },
   question(ctx, tok){
-    const target = ctx.data.order[ctx.q]; const need = 4; let got = 0;
+    const sg = gameStage('balloons'); const target = ctx.data.order[ctx.q]; const need = Math.min(7, 4 + Math.floor(sg/6)); let got = 0; const spd = 1 + Math.min(sg, 20)*.04;
     area.appendChild(h(`<div class="target-flag"><i style="background:${target.c}"></i>${target.pl}</div>`));
     const balloons = []; let lastSpawn = 0, spawned = 0;
     function spawn(){
@@ -1971,7 +2130,7 @@ GAMES.balloons = {
       const col = isT ? target : pick(COLORS.filter(c=>c.id!==target.id));
       const x = rnd(40, 1120);
       const el = h(`<button class="balloon" aria-label="בלון ${col.he}"><svg viewBox="0 0 60 90"><path d="M30 2C12 2 3 17 3 31C3 49 18 61 30 65C42 61 57 49 57 31C57 17 48 2 30 2Z" fill="${col.c}" stroke="${col.d}" stroke-width="1.5"/><path d="M26 65L34 65L30 71Z" fill="${col.d}"/><path d="M30 71Q25 79 31 89" stroke="#7c86a2" fill="none" stroke-width="1.4"/><ellipse cx="19" cy="22" rx="5.5" ry="10" fill="#fff" opacity=".45" transform="rotate(20 19 22)"/></svg></button>`);
-      const b = {el, x, y:640, v:.9+Math.random()*.9, t:col.id===target.id, col, sway:Math.random()*6.28};
+      const b = {el, x, y:640, v:(.9+Math.random()*.9)*spd, t:col.id===target.id, col, sway:Math.random()*6.28};
       el.addEventListener('pointerdown', e=>{
         e.preventDefault(); if(!ctx.alive(tok) || b.dead) return;
         if(b.t){
@@ -1999,12 +2158,12 @@ GAMES.sort = {
   name:'מסדרים לפי צבע', icon:'🧺', rounds:6,
   question(ctx, tok){
     const [e, cid] = pick(SORT_ITEMS); const col = colorById(cid);
-    const others = shuffle(COLORS.filter(c=>c.id!==cid)).slice(0,2);
+    const nb = gameStage('sort') >= 6 ? 4 : 3; const others = shuffle(COLORS.filter(c=>c.id!==cid)).slice(0, nb-1);
     const bs = shuffle([col, ...others]);
     const item = h(`<div class="sort-item">${e}</div>`); area.appendChild(item);
     let busy = false;
     bs.forEach((c,i)=>{
-      const x = 190 + i*340, b = h(`<button class="basket" style="left:${x}px;top:350px;--c:${c.c};--cd:${c.d}" aria-label="סל ${c.he}"><div class="rim"></div><div class="bk"></div></button>`);
+      const x = nb===4 ? 75 + i*290 : 190 + i*340, b = h(`<button class="basket" style="left:${x}px;top:350px;--c:${c.c};--cd:${c.d}" aria-label="סל ${c.he}"><div class="rim"></div><div class="bk"></div></button>`);
       b.addEventListener('click', ()=>{
         if(!ctx.alive(tok) || busy) return;
         if(c.id===cid){
@@ -2280,7 +2439,7 @@ GAMES.diff = {
   name:'מצא את ההבדלים', icon:'🔍', rounds:3,
   question(ctx, tok){
     const kind = ctx.data.lastKind = pick(ILL.KINDS.filter(k=>k!==ctx.data.lastKind));
-    const PW = 560, PH = 500, D = Math.min(S.diffCount, 5);
+    const PW = 560, PH = 500, D = Math.min(5, S.diffCount + Math.floor((gameStage('diff')-1)/6));
     let A, res;
     for(let t=0;t<6;t++){ A = ILL.build(kind, PW, PH); res = ILL.makeDiffs(A, D); if(res.diffs.length>=D) break; }
     const diffs = res.diffs;
@@ -2314,7 +2473,7 @@ GAMES.find = {
     const kind = ctx.data.lastKind = pick(ILL.KINDS.filter(k=>k!==ctx.data.lastKind));
     const [type, tname] = pick(ILL.FIND[kind]);
     const lv = S.autoLevel ? P.lv.find : 1;
-    const T = Math.min(6, 3 + lv);
+    const T = Math.min(6, Math.max(3 + lv, 3 + Math.floor(gameStage('find')/5)));
     const SW = 1184, SH = 514;
     const sc = ILL.build(kind, SW, SH, {dense:1.7, exclude:new Set([type])});
     const spots = ILL.hideFriends(sc, type, T, lv);
@@ -2442,7 +2601,7 @@ GAMES.dots = {
   init(ctx){ ctx.data.order = shuffle(DOT_SHAPES); },
   question(ctx, tok){
     const sh = ctx.data.order[ctx.q % ctx.data.order.length];
-    const N = Math.max(8, Math.min(30, numMaxNow()));
+    const N = Math.max(8, Math.min(30, numMaxNow(), 6 + 2*gameStage('dots')));
     const BOX = 580, VB0 = -6, VBS = 112;
     const board = h(`<div class="trace-paper dots-board" style="left:350px;top:16px;width:${BOX}px;height:${BOX}px"><svg viewBox="${VB0} ${VB0} ${VBS} ${VBS}"></svg></div>`);
     area.appendChild(board);
@@ -2520,7 +2679,7 @@ function makeMaze(cols, rows){
 GAMES.maze = {
   name:'מבוך', icon:'🐰', rounds:3, skill:'maze',
   question(ctx, tok){
-    const [cols, rows] = MAZE_SIZES[S.autoLevel ? P.lv.maze : 1];
+    const [cols, rows] = MAZE_SIZES[Math.min(3, Math.max(S.autoLevel ? P.lv.maze : 1, Math.floor((gameStage('maze')-1)/3)))];
     const BW = 1100, BH = 520, cell = Math.min(BW/cols, BH/rows), w = cell*cols, hh = cell*rows;
     const ox = (1280-w)/2, oy = 40 + (BH-hh)/2;
     const W = makeMaze(cols, rows);
@@ -2720,7 +2879,7 @@ function voiceCatalog(){
     {id:'numbers', name:'מספרים', items: Array.from({length:41},(_,i)=>({t:String(i), lang:'he'}))},
     {id:'newgames', name:'משחקים חדשים', items: he(NEW_LINES())},
     {id:'syllables', name:'הברות ומילים', items: (()=>{ const out = []; SYL_WORDS.forEach(([sy])=>{ sy.forEach(x=>out.push({t:x, lang:'hes', label:x})); out.push({t:sy.join(''), lang:'he', label:sy.join('')}); }); SHORT_WORDS.forEach(([w])=>out.push({t:w, lang:'he', label:w})); return out; })()},
-    {id:'album', name:'מדבקות', items: [{t:'מדבקה נוצצת!', lang:'he'}, {t:'קיבלת מטבעות!', lang:'he'}, {t:'השלמת עמוד באלבום!', lang:'he'}, {t:'תיבת הפתעה! לחץ לפתוח', lang:'he'}, {t:'קיבלת מדבקה חדשה!', lang:'he'}, {t:`כל הכבוד ${N}!`, lang:'he'}, {t:'יש לך', lang:'he'}, {t:'מדבקות! כל הכבוד', lang:'he'}, {t:'עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!', lang:'he'}, {t:`כל הכבוד ${N}! קיבלת מדבקה חדשה!`, lang:'he'}, {t:'ובפעם הבאה, זה יהיה קצת יותר מאתגר!', lang:'he'}]},
+    {id:'album', name:'מדבקות', items: [{t:'מדבקה נוצצת!', lang:'he'}, {t:'עלית שלב!', lang:'he'}, {t:'זכית במדליה!', lang:'he'}, {t:'בוא נקנה משהו לדודו', lang:'he'}, {t:'לחץ שוב כדי לקנות', lang:'he'}, {t:'אין מספיק מטבעות עדיין', lang:'he'}, {t:'איזה יופי!', lang:'he'}, {t:'איזה יופי! זה כבר באי', lang:'he'}, {t:'קיבלת מטבעות!', lang:'he'}, {t:'השלמת עמוד באלבום!', lang:'he'}, {t:'תיבת הפתעה! לחץ לפתוח', lang:'he'}, {t:'קיבלת מדבקה חדשה!', lang:'he'}, {t:`כל הכבוד ${N}!`, lang:'he'}, {t:'יש לך', lang:'he'}, {t:'מדבקות! כל הכבוד', lang:'he'}, {t:'עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!', lang:'he'}, {t:`כל הכבוד ${N}! קיבלת מדבקה חדשה!`, lang:'he'}, {t:'ובפעם הבאה, זה יהיה קצת יותר מאתגר!', lang:'he'}]},
     {id:'colors', name:'צבעים', items: COLORS.flatMap(c=>[{t:c.he, lang:'he'}, {t:`פוצץ את הבלונים ה${c.pl}!`, lang:'he'}])},
     {id:'words', name:'מילים לקריאה', items: HE_WORDS.map(w=>({t:w[2]||w[0], lang:'he', label:`${w[1]}  ${w[0]}`}))},
     {id:'english', name:'English', items: [...EN.flatMap(l=>[{t:l.ch, lang:'en'}, {t:`${l.ch} is for ${l.word}`, lang:'en'}]), ...COLORS.map(c=>({t:c.en, lang:'en'})), ...EN_WORDS.map(w=>({t:w[0].toLowerCase(), lang:'en', label:`${w[1]}  ${w[0]}`}))]},
