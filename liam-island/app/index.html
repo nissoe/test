@@ -339,6 +339,49 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .album-tab{padding:12px 18px;font:800 21px var(--font-display);font-family:var(--font-display),var(--emoji);--c:#fff}
 .album-tab.on{--c:var(--grape);--cd:var(--grape-d);color:#fff}
 .album-grid.stickers{display:block;left:120px;width:1040px;top:110px}
+.album-grid.stickers{left:0;top:96px;width:1280px;height:624px}
+.book-view{position:absolute;inset:0}
+.book{position:absolute;left:130px;top:0;width:1020px;height:430px;display:flex;flex-direction:row;perspective:2200px;filter:drop-shadow(0 14px 18px rgba(43,35,80,.22))}
+.bk-page{position:relative;width:510px;height:430px;overflow:hidden;backface-visibility:hidden;border:6px solid #fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pc) 35%,#fff)}
+.bk-page.r{border-radius:8px 28px 28px 8px}
+.bk-page.l{border-radius:28px 8px 8px 28px}
+.bk-page.r::after,.bk-page.l::after{content:"";position:absolute;top:0;bottom:0;width:40px;pointer-events:none}
+.bk-page.r::after{left:0;background:linear-gradient(90deg,rgba(80,60,40,.22),transparent)}
+.bk-page.l::after{right:0;background:linear-gradient(270deg,rgba(80,60,40,.22),transparent)}
+.bk-spine{position:absolute;left:504px;top:-6px;bottom:-6px;width:12px;background:linear-gradient(90deg,#d9cbb0,#fff 50%,#d9cbb0);z-index:3;border-radius:6px}
+.bk-page.turning{position:absolute;top:0;z-index:5;transform-style:preserve-3d;backface-visibility:hidden}
+.bk-page.l.turning{left:0;transform-origin:right center}
+.bk-page.r.turning{left:510px;transform-origin:left center}
+.bk-deco{position:absolute;right:16px;bottom:10px;font-size:90px;opacity:.16;font-family:var(--emoji);transform:rotate(-12deg);pointer-events:none}
+.bk-title{position:absolute;top:14px;left:0;right:0;text-align:center;font:900 34px var(--font-display);color:#fff;-webkit-text-stroke:7px var(--pc);paint-order:stroke fill}
+.bk-count{position:absolute;top:18px;left:0;right:0;text-align:center;font:800 24px var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--pc)}
+.bk-num{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:700 15px var(--font-display);color:color-mix(in srgb,var(--pc) 70%,#000);opacity:.6}
+.bk-slots{position:absolute;left:22px;right:22px;top:72px;bottom:36px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:14px;place-items:center;direction:rtl}
+.bslot{width:104px;height:104px;border-radius:24px;border:3px dashed color-mix(in srgb,var(--pc) 55%,#fff);background:rgba(255,255,255,.55);display:grid;place-items:center;transition:background .2s}
+.bslot .shadow{font-size:64px;font-family:var(--emoji);filter:brightness(0) opacity(.16)}
+.bslot.on{border:none;background:none}
+.bslot .stk{font-size:76px;font-family:var(--emoji);transform:rotate(var(--r));filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.25))}
+.bslot.shiny .stk{filter:drop-shadow(2px 0 0 #ffe066) drop-shadow(-2px 0 0 #ffe066) drop-shadow(0 2px 0 #ffe066) drop-shadow(0 -2px 0 #ffe066) drop-shadow(0 0 10px #ffd23f);animation:shine2 1.8s ease-in-out infinite}
+.bslot.just .stk{animation:stickOn .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stickOn{0%{transform:scale(1.6) rotate(-20deg);opacity:.4}60%{transform:scale(.9) rotate(var(--r))}100%{transform:scale(1) rotate(var(--r))}}
+.bslot.glow{animation:slotGlow 1.1s ease-in-out 3}
+@keyframes slotGlow{50%{background:#fff6a8;box-shadow:0 0 0 8px #ffe066;transform:scale(1.08)}}
+.bk-arrow{position:absolute;top:170px;width:84px;height:84px;border-radius:50%;font:900 40px var(--font-display);--c:#fff;padding:0;z-index:6}
+.bk-arrow.next{left:28px}
+.bk-arrow.prev{left:1168px}
+.bk-arrow.hint-pulse{animation:pulse .5s ease-in-out 4;--c:#fff3b0}
+.bk-dots{position:absolute;left:0;right:0;top:440px;margin:0}
+.bk-tray{position:absolute;left:130px;width:1020px;top:474px;height:132px;background:linear-gradient(#fff,#fff4e2);border-radius:26px;box-shadow:0 6px 0 #ecd9b6,0 12px 22px rgba(43,35,80,.12);border:3px dashed #e6c78f;display:flex;align-items:center;gap:14px;padding:0 18px}
+.tray-label{font:800 20px var(--font-display);font-family:var(--font-display),var(--emoji);color:#9a6a1f;min-width:150px;line-height:1.3}
+.tray-items{display:flex;gap:12px;align-items:center;flex:1;direction:rtl}
+.tray-st{width:86px;height:86px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:58px;font-family:var(--emoji);box-shadow:0 5px 0 #e9d9bc,0 0 0 3px #fff inset;cursor:grab;touch-action:none;animation:float 2.6s ease-in-out infinite}
+.tray-st:nth-child(2n){animation-delay:-1.2s}
+.tray-st.shiny{background:radial-gradient(circle,#fff8cc,#ffd23f);box-shadow:0 5px 0 #c98a00}
+.tray-st.held{opacity:.35}
+.tray-more{font:900 28px var(--font-display);color:#9a6a1f}
+.drag-st{position:absolute;z-index:120;font-size:92px;font-family:var(--emoji);transform:translate(-50%,-60%) rotate(-6deg) scale(1.1);pointer-events:none;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 12px 10px rgba(0,0,0,.3))}
+#albumCount.pending{background:#ff2e63;animation:newPulse 1.2s ease-in-out infinite}
+.cele-stick{animation:pulse 1.2s ease-in-out infinite}
 .pg-head{display:flex;align-items:center;justify-content:center;gap:30px;margin-bottom:16px}
 .pg-arrow{width:70px;height:70px;border-radius:50%;font:900 34px var(--font-display);--c:var(--pc);--cd:rgba(0,0,0,.25);color:#fff;padding:0}
 .pg-title{display:flex;flex-direction:column;align-items:center;min-width:360px}
@@ -1204,7 +1247,7 @@ refreshDudus();
 /* =========================================================
    "NEW" BADGES: shown on anything added recently, until its first tap
    ========================================================= */
-const NEW_FEATURES = ['shop', 'album:trophies', 'album:pages', 'game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
+const NEW_FEATURES = ['album:book', 'shop', 'album:trophies', 'album:pages', 'game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
 function trackMix(a, b){ if(!a || !b || a===b) return; P.mix = P.mix || {}; const k = a + '|' + b; P.mix[k] = (P.mix[k]||0) + 1; save(); }
 /* practice weight: new and often-missed items come up more, mastered ones less */
 function itemWeight(key){
@@ -1358,7 +1401,7 @@ function renderDecor(animateNew){
   }
   if(n < 4) $('#rainbow').classList.remove('on');
   (P.owned||[]).forEach(id=>{ const it = SHOP_ISLAND.find(x=>x.id===id); if(it) layer.appendChild(h(`<div class="decor ${it.cls}" style="left:${it.x}px;top:${it.y}px;font-size:${it.size}px">${it.e}</div>`)); });
-  $('#albumCount').textContent = n + (P.shiny||[]).length;
+  updateAlbumCount();
   return newest;
 }
 function goMap(first=false){
@@ -1369,7 +1412,7 @@ function goMap(first=false){
   $$('.station').forEach((b,i)=>{ b.style.animationDelay = (i*90)+'ms'; retrigger(b,'enter'); });
   if(timeUp()){ showSleep(); return; }
   updateCoins(false); $('#btnShop').querySelector('.new-badge')?.remove(); if(isNew('shop')) $('#btnShop').insertAdjacentHTML('beforeend', newBadge());
-  $('#btnAlbum').querySelector('.new-badge')?.remove(); if(isNew('album:pages') || isNew('album:trophies')) $('#btnAlbum').insertAdjacentHTML('beforeend', newBadge());
+  $('#btnAlbum').querySelector('.new-badge')?.remove(); if(isNew('album:pages') || isNew('album:trophies') || isNew('album:book')) $('#btnAlbum').insertAdjacentHTML('beforeend', newBadge());
   const newest = renderDecor(true);
   if(!first && P.giftDay !== today() && Object.keys(P.stats||{}).length){ setTimeout(dailyGift, newest ? 2600 : 700); }
   if(newest){
@@ -1497,31 +1540,129 @@ function renderAlbum(){
     a.slice().reverse().forEach(x=>{ const c = h(`<div class="art-item">${x.svg}</div>`); c.addEventListener('click', ()=>{ retrigger(c,'boing'); sfx.pop(); }); g.appendChild(c); });
     return;
   }
-  const pg = STICKER_PAGES[albumPage], own = new Set(P.stickers), sh = new Set(P.shiny||[]);
-  const have = pg.items.filter(x=>own.has(x)).length, shinyN = pg.items.filter(x=>sh.has(x)).length;
-  const head = h(`<div class="pg-head" style="--pc:${pg.c}"><button class="toy pg-arrow" aria-label="העמוד הקודם">→</button><div class="pg-title"><b>${pg.name}</b><span>${have}/16${shinyN ? ` · ✨ ${shinyN}` : ''}${have===16 ? ' · הושלם! 🏅' : ''}</span></div><button class="toy pg-arrow" aria-label="העמוד הבא">←</button></div>`);
-  const [prev, next] = head.querySelectorAll('.pg-arrow');
-  prev.addEventListener('click', ()=>{ sfx.tap(); albumPage = (albumPage + STICKER_PAGES.length - 1) % STICKER_PAGES.length; renderAlbum(); });
-  next.addEventListener('click', ()=>{ sfx.tap(); albumPage = (albumPage + 1) % STICKER_PAGES.length; renderAlbum(); });
-  g.appendChild(head);
-  const grid = h(`<div class="pg-grid" style="--pc:${pg.c}"></div>`);
-  pg.items.forEach(x=>{
-    const got = own.has(x), shiny = sh.has(x);
-    const sl = h(`<div class="slotS ${got?'got':''} ${shiny?'shiny':''}">${got ? x : ''}</div>`);
-    if(got) sl.addEventListener('click', ()=>{ retrigger(sl,'boing'); sfx.pop(); const c=centerOf(sl); burst(c.x,c.y, shiny ? ['✨','🌟','💛'] : ['✨','⭐'], shiny ? 14 : 8); });
-    grid.appendChild(sl);
+  renderBook(g);
+}
+/* a real sticker book: new stickers wait in a tray and are dragged onto their own outlined place */
+const PAGE_BG = {
+  jungle:'linear-gradient(170deg,#f1fbe4 0%,#d4f2b8 100%)', sea:'linear-gradient(180deg,#e4f6ff 0%,#a9ddf6 100%)', nature:'linear-gradient(180deg,#fbfde9 0%,#e3f5c4 100%)',
+  cars:'linear-gradient(180deg,#fff3ef 0%,#ffd9cf 100%)', sweets:'linear-gradient(180deg,#fff2f7 0%,#ffd6e7 100%)', magic:'linear-gradient(180deg,#f5efff 0%,#dccdff 100%)',
+  play:'linear-gradient(180deg,#fff8e8 0%,#ffe3ad 100%)', farm:'linear-gradient(180deg,#fbf3e6 0%,#ecd6b2 100%)',
+};
+const PAGE_DECO = {jungle:'🌿', sea:'🫧', nature:'🍃', cars:'🛣️', sweets:'🍬', magic:'✨', play:'🎶', farm:'🌾'};
+function trayList(){
+  const placed = new Set(P.placed||[]), placedSh = new Set(P.placedShiny||[]);
+  return [...P.stickers.filter(x=>!placed.has(x)).map(st=>({st, shiny:false})), ...(P.shiny||[]).filter(x=>!placedSh.has(x)).map(st=>({st, shiny:true}))];
+}
+function pagePlaced(pg){ const pl = new Set(P.placed||[]); return pg.items.filter(x=>pl.has(x)).length; }
+function bookPage(pg, items, side, num){
+  const pl = new Set(P.placed||[]), ps = new Set(P.placedShiny||[]);
+  const page = h(`<div class="bk-page ${side}" style="--pc:${pg.c};background:${PAGE_BG[pg.id]}"><div class="bk-deco">${PAGE_DECO[pg.id]}</div>${side==='r' ? `<div class="bk-title">${pg.name}</div>` : `<div class="bk-count">${pagePlaced(pg)}/16${pagePlaced(pg)===16 ? ' 🏅' : ''}</div>`}<div class="bk-slots"></div><div class="bk-num">${num}</div></div>`);
+  const box = page.querySelector('.bk-slots');
+  items.forEach((x, i)=>{
+    const on = pl.has(x), sh = ps.has(x);
+    const sl = h(`<div class="bslot ${on?'on':''} ${sh?'shiny':''}" data-st="${x}"><span class="${on ? 'stk' : 'shadow'}" style="--r:${((i*37)%11)-5}deg">${x}</span></div>`);
+    if(on) sl.addEventListener('click', ()=>{ retrigger(sl,'boing'); sfx.pop(); const c = centerOf(sl); burst(c.x, c.y, sh ? ['✨','🌟'] : ['✨','⭐'], sh ? 12 : 7); });
+    box.appendChild(sl);
   });
-  g.appendChild(grid);
-  const dots = h(`<div class="pg-dots"></div>`);
-  STICKER_PAGES.forEach((p2,i)=>{ const n = p2.items.filter(x=>own.has(x)).length; const d = h(`<button class="pg-dot ${i===albumPage?'on':''} ${n===16?'full':''}" style="--pc:${p2.c}" aria-label="${p2.name}"></button>`); d.addEventListener('click', ()=>{ albumPage = i; renderAlbum(); }); dots.appendChild(d); });
-  g.appendChild(dots);
+  return page;
+}
+function renderBook(g, turn){
+  const pg = STICKER_PAGES[albumPage];
+  const view = h(`<div class="book-view"></div>`); g.appendChild(view);
+  const book = h(`<div class="book"><div class="bk-spine"></div></div>`); view.appendChild(book);
+  // Hebrew book: the first page of a spread is on the right
+  book.appendChild(bookPage(pg, pg.items.slice(0,8), 'r', albumPage*2+1));
+  book.appendChild(bookPage(pg, pg.items.slice(8), 'l', albumPage*2+2));
+  const next = h(`<button class="toy bk-arrow next" aria-label="העמוד הבא">←</button>`), prev = h(`<button class="toy bk-arrow prev" aria-label="העמוד הקודם">→</button>`);
+  next.addEventListener('click', ()=>flipTo((albumPage+1) % STICKER_PAGES.length, 1));
+  prev.addEventListener('click', ()=>flipTo((albumPage+STICKER_PAGES.length-1) % STICKER_PAGES.length, -1));
+  view.appendChild(next); view.appendChild(prev);
+  const dots = h(`<div class="pg-dots bk-dots"></div>`);
+  STICKER_PAGES.forEach((p2,i)=>{ const d = h(`<button class="pg-dot ${i===albumPage?'on':''} ${pagePlaced(p2)===16?'full':''}" style="--pc:${p2.c}" aria-label="${p2.name}"></button>`); d.addEventListener('click', ()=>flipTo(i, i > albumPage ? 1 : -1)); dots.appendChild(d); });
+  view.appendChild(dots);
+  // tray of stickers waiting to be stuck in
+  // stickers that belong to the open page come first, so they are always in reach
+  const list = trayList().sort((x,y)=>(pageOf(y.st)===pg) - (pageOf(x.st)===pg));
+  const tray = h(`<div class="bk-tray"><div class="tray-label">📨 ${list.length ? `מדבקות להדבקה: ${list.length}` : 'כל המדבקות בפנים!'}</div><div class="tray-items"></div></div>`);
+  view.appendChild(tray);
+  list.slice(0, 9).forEach(it=>{
+    const t = h(`<div class="tray-st ${it.shiny?'shiny':''}">${it.st}</div>`);
+    t.addEventListener('pointerdown', e=>dragSticker(e, it, t));
+    tray.querySelector('.tray-items').appendChild(t);
+  });
+  if(list.length > 9) tray.querySelector('.tray-items').appendChild(h(`<div class="tray-more">+${list.length-9}</div>`));
+  if(turn) animateTurn(book, turn);
+}
+function flipTo(i, dir){ if(i === albumPage) return; sfx.tap(); tone(300,.18,'sine',.08,0,700); albumPage = i; const g = $('#albumGrid'); const old = g.querySelector('.book'); const oldPage = old && old.querySelector(dir > 0 ? '.bk-page.l' : '.bk-page.r'); g.innerHTML = ''; renderBook(g, dir); if(oldPage) turnOver(oldPage, dir); }
+function turnOver(page, dir){
+  // the old page lifts off the spine and turns over the new spread
+  const book = $('#albumGrid .book'); if(!book) return;
+  const c = page.cloneNode(true); c.classList.add('turning'); book.appendChild(c);
+  c.animate([{transform:'rotateY(0deg)'}, {transform:`rotateY(${dir > 0 ? 180 : -180}deg)`}], {duration:620, easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish = ()=>c.remove();
+}
+function animateTurn(){}
+let dragging = null;
+function dragSticker(e, it, el){
+  e.preventDefault();
+  const start = toStage(e.clientX, e.clientY);
+  const fl = h(`<div class="drag-st ${it.shiny?'shiny':''}">${it.st}</div>`); stage.appendChild(fl);
+  const move = ev=>{ const q = toStage(ev.clientX, ev.clientY); fl.style.left = q.x+'px'; fl.style.top = q.y+'px'; if(Math.hypot(q.x-start.x, q.y-start.y) > 12) el.classList.add('lifted'); };
+  move(e); el.classList.add('held'); sfx.tap();
+  const end = ev=>{
+    document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', end); document.removeEventListener('pointercancel', end);
+    const q = toStage(ev.clientX, ev.clientY), moved = Math.hypot(q.x-start.x, q.y-start.y) > 12;
+    const target = ev.type==='pointerup' ? document.elementFromPoint(ev.clientX, ev.clientY) : null;
+    const slot = target && target.closest && target.closest('.bslot');
+    fl.remove(); el.classList.remove('held','lifted');
+    const pg = pageOf(it.st), idx = STICKER_PAGES.indexOf(pg);
+    if(!moved){ showPlace(it, idx); return; }
+    if(slot && slot.dataset.st === it.st){ placeSticker(it, slot); return; }
+    sfx.oops();
+    if(idx !== albumPage){ sayAside([['המדבקה הזאת שייכת לעמוד אחר','he']], true); const arr = $('#albumGrid .bk-arrow.' + (idx > albumPage ? 'next' : 'prev')); arr && retrigger(arr, 'hint-pulse'); }
+    else { sayAside([['איפה המקום שלה?','he']], true); const own = $(`#albumGrid .bslot[data-st="${it.st}"]`); own && retrigger(own, 'glow'); }
+  };
+  document.addEventListener('pointermove', move); document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+}
+function showPlace(it, idx){
+  // a tap on a tray sticker turns to its page and lights up its place
+  if(idx !== albumPage) flipTo(idx, idx > albumPage ? 1 : -1);
+  setTimeout(()=>{ const own = $(`#albumGrid .bslot[data-st="${it.st}"]`); own && retrigger(own, 'glow'); }, idx !== albumPage ? 650 : 0);
+  sayAside([['הדבק את המדבקה במקום שלה','he']], true);
+}
+function placeSticker(it, slot){
+  P.placed = P.placed || []; P.placedShiny = P.placedShiny || [];
+  if(!P.placed.includes(it.st)) P.placed.push(it.st);
+  if(it.shiny && !P.placedShiny.includes(it.st)) P.placedShiny.push(it.st);
+  const pg = pageOf(it.st);
+  const done = pagePlaced(pg) === 16 && !(P.pagesDone||[]).includes(pg.id + (it.shiny ? ':shiny' : ''));
+  const shinyPageDone = it.shiny && pg.items.every(x=>P.placedShiny.includes(x));
+  let bonus = 0;
+  if(!it.shiny && done){ P.pagesDone = [...(P.pagesDone||[]), pg.id]; bonus = 50; }
+  if(shinyPageDone && !(P.pagesDone||[]).includes(pg.id+':shiny')){ P.pagesDone = [...(P.pagesDone||[]), pg.id+':shiny']; bonus = 100; }
+  if(bonus) P.coins = (P.coins||0) + bonus;
+  save();
+  const c = centerOf(slot);
+  sfx.pop(); tone(900,.12,'triangle',.14,.05);
+  const g = $('#albumGrid'); g.innerHTML = ''; renderBook(g);
+  const ns = $(`#albumGrid .bslot[data-st="${it.st}"]`); if(ns) ns.classList.add('just');
+  burst(c.x, c.y, it.shiny ? ['✨','🌟','💛'] : ['✨','⭐'], 10);
+  updateAlbumCount();
+  if(bonus){ setTimeout(()=>{ burst(640, 330, ['🪙','⭐','🎉','✨'], 30); sfx.win(); }, 300); sayList([['השלמת עמוד באלבום!','he'],['קיבלת מטבעות!','he']]); }
+  else sayAside([[pick(['מצאת את המקום!','כל הכבוד!','יופי!']),'he']], true);
+}
+function updateAlbumCount(){
+  const n = trayList().length, el = $('#albumCount');
+  el.textContent = n ? n : P.stickers.length + (P.shiny||[]).length;
+  el.classList.toggle('pending', n > 0);
 }
 $('#btnAlbum').addEventListener('click', ()=>{
-  sfx.tap(); show('scr-album'); albumView = 'stickers'; markSeen('album:pages');
+  sfx.tap(); show('scr-album'); albumView = 'stickers'; markSeen('album:pages'); markSeen('album:book');
   // open the album on the page that is closest to being complete
-  const own = new Set(P.stickers); let best = 0, bv = -1; STICKER_PAGES.forEach((pg,i)=>{ const n = pg.items.filter(x=>own.has(x)).length; if(n < 16 && n > bv){ bv = n; best = i; } }); albumPage = best;
+  const waiting = trayList();
+  if(waiting.length) albumPage = STICKER_PAGES.indexOf(pageOf(waiting[0].st));
   renderAlbum();
-  sayList(P.stickers.length ? [['יש לך','he'],[String(P.stickers.length),'he'],['מדבקות! כל הכבוד','he']] : [['עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!','he']], false);
+  if(waiting.length) sayList([['יש לך מדבקות חדשות להדביק!','he'],['הדבק את המדבקה במקום שלה','he']]);
+  else sayList(P.stickers.length ? [['יש לך','he'],[String(P.stickers.length),'he'],['מדבקות! כל הכבוד','he']] : [['עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!','he']], false);
 });
 $('#btnAlbumHome').addEventListener('click', ()=>goMap());
 
@@ -1591,8 +1732,7 @@ function awardSticker(){
   const st = (started.length && Math.random() < .5) ? pick(started) : pick(pool);
   (shiny ? P.shiny : P.stickers).push(st);
   const pg = pageOf(st), list = shiny ? P.shiny : P.stickers;
-  const pageDone = pg.items.every(x=>list.includes(x));
-  if(pageDone) P.coins = (P.coins||0) + (shiny ? 100 : 50);
+  const pageDone = false;
   save();
   return {st, shiny, pg, pageDone};
 }
@@ -1633,18 +1773,19 @@ function celebrate(ctx, r){
        <div class="cele-stage">⬆️ עלית לשלב ${newStage}!</div>
        ${medal ? `<div class="cele-medal"><span>${medal.e}</span> מדליית ${medal.name}! 🪙 +${medalCoins}</div>` : ''}
        ${got && got.pageDone ? `<div class="cele-page" style="--pc:${got.pg.c}">📒 השלמת את העמוד "${got.pg.name}"! 🪙 +${got.shiny ? 100 : 50}</div>` : ''}
-       <div class="cele-btns"><button class="toy" style="--c:var(--mint);--cd:var(--mint-d)" aria-label="עוד פעם">🔁</button><button class="toy" style="--c:var(--sun);--cd:var(--sun-d)" aria-label="חזרה לאי">🏠</button></div>
+       <div class="cele-btns"><button class="toy" style="--c:var(--mint);--cd:var(--mint-d)" aria-label="עוד פעם">🔁</button><button class="toy" style="--c:var(--sun);--cd:var(--sun-d)" aria-label="חזרה לאי">🏠</button>${got ? '<button class="toy cele-stick" style="--c:#ff8fab;--cd:#d9577f" aria-label="להדביק באלבום">📒</button>' : ''}</div>
      </div>
      <div class="dudu dance" style="left:1060px;top:1120px;width:220px;height:250px;position:absolute">${duduSVG()}</div></div>`);
   stage.appendChild(o);
   o.querySelectorAll('.cele-stars i:not(.off)').forEach((x,i)=>{ x.style.animationDelay = (.3 + i*.25)+'s'; });
   const [again, home] = o.querySelectorAll('.cele-btns .toy');
+  o.querySelector('.cele-stick')?.addEventListener('click', ()=>{ o.remove(); $('#btnAlbum').click(); });
   again.addEventListener('click', ()=>{ o.remove(); startGame(ctx.id); });
   home.addEventListener('click', ()=>{ o.remove(); goMap(); });
   confetti(o.querySelector('canvas'));
   setTimeout(()=>{ const c = o.querySelector('.cele-coins'); if(c){ const p = centerOf(c); burst(p.x, p.y, ['🪙'], 10); sfx.ding(); } }, 900);
   const words = [];
-  if(got) words.push([got.shiny ? 'מדבקה נוצצת!' : `כל הכבוד ${S.childName}! קיבלת מדבקה חדשה!`, 'he']);
+  if(got) words.push([got.shiny ? 'מדבקה נוצצת!' : `כל הכבוד ${S.childName}! קיבלת מדבקה חדשה!`, 'he'], ['בוא נדביק אותה באלבום','he']);
   else words.push([`כל הכבוד ${S.childName}!`, 'he']);
   words.push(['קיבלת מטבעות!', 'he']);
   if(got && got.pageDone) words.push(['השלמת עמוד באלבום!', 'he']);
@@ -2895,7 +3036,7 @@ function voiceCatalog(){
     {id:'numbers', name:'מספרים', items: Array.from({length:41},(_,i)=>({t:String(i), lang:'he'}))},
     {id:'newgames', name:'משחקים חדשים', items: he(NEW_LINES())},
     {id:'syllables', name:'הברות ומילים', items: (()=>{ const out = []; SYL_WORDS.forEach(([sy])=>{ sy.forEach(x=>out.push({t:x, lang:'hes', label:x})); out.push({t:sy.join(''), lang:'he', label:sy.join('')}); }); SHORT_WORDS.forEach(([w])=>out.push({t:w, lang:'he', label:w})); return out; })()},
-    {id:'album', name:'מדבקות', items: [{t:'מדבקה נוצצת!', lang:'he'}, {t:'עלית שלב!', lang:'he'}, {t:'זכית במדליה!', lang:'he'}, {t:'בוא נקנה משהו לדודו', lang:'he'}, {t:'לחץ שוב כדי לקנות', lang:'he'}, {t:'אין מספיק מטבעות עדיין', lang:'he'}, {t:'איזה יופי!', lang:'he'}, {t:'איזה יופי! זה כבר באי', lang:'he'}, {t:'קיבלת מטבעות!', lang:'he'}, {t:'השלמת עמוד באלבום!', lang:'he'}, {t:'תיבת הפתעה! לחץ לפתוח', lang:'he'}, {t:'קיבלת מדבקה חדשה!', lang:'he'}, {t:`כל הכבוד ${N}!`, lang:'he'}, {t:'יש לך', lang:'he'}, {t:'מדבקות! כל הכבוד', lang:'he'}, {t:'עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!', lang:'he'}, {t:`כל הכבוד ${N}! קיבלת מדבקה חדשה!`, lang:'he'}, {t:'ובפעם הבאה, זה יהיה קצת יותר מאתגר!', lang:'he'}]},
+    {id:'album', name:'מדבקות', items: [{t:'מדבקה נוצצת!', lang:'he'}, {t:'יש לך מדבקות חדשות להדביק!', lang:'he'}, {t:'הדבק את המדבקה במקום שלה', lang:'he'}, {t:'בוא נדביק אותה באלבום', lang:'he'}, {t:'מצאת את המקום!', lang:'he'}, {t:'איפה המקום שלה?', lang:'he'}, {t:'המדבקה הזאת שייכת לעמוד אחר', lang:'he'}, {t:'עלית שלב!', lang:'he'}, {t:'זכית במדליה!', lang:'he'}, {t:'בוא נקנה משהו לדודו', lang:'he'}, {t:'לחץ שוב כדי לקנות', lang:'he'}, {t:'אין מספיק מטבעות עדיין', lang:'he'}, {t:'איזה יופי!', lang:'he'}, {t:'איזה יופי! זה כבר באי', lang:'he'}, {t:'קיבלת מטבעות!', lang:'he'}, {t:'השלמת עמוד באלבום!', lang:'he'}, {t:'תיבת הפתעה! לחץ לפתוח', lang:'he'}, {t:'קיבלת מדבקה חדשה!', lang:'he'}, {t:`כל הכבוד ${N}!`, lang:'he'}, {t:'יש לך', lang:'he'}, {t:'מדבקות! כל הכבוד', lang:'he'}, {t:'עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!', lang:'he'}, {t:`כל הכבוד ${N}! קיבלת מדבקה חדשה!`, lang:'he'}, {t:'ובפעם הבאה, זה יהיה קצת יותר מאתגר!', lang:'he'}]},
     {id:'colors', name:'צבעים', items: COLORS.flatMap(c=>[{t:c.he, lang:'he'}, {t:`פוצץ את הבלונים ה${c.pl}!`, lang:'he'}])},
     {id:'words', name:'מילים לקריאה', items: HE_WORDS.map(w=>({t:w[2]||w[0], lang:'he', label:`${w[1]}  ${w[0]}`}))},
     {id:'english', name:'English', items: [...EN.flatMap(l=>[{t:l.ch, lang:'en'}, {t:`${l.ch} is for ${l.word}`, lang:'en'}]), ...COLORS.map(c=>({t:c.en, lang:'en'})), ...EN_WORDS.map(w=>({t:w[0].toLowerCase(), lang:'en', label:`${w[1]}  ${w[0]}`}))]},
