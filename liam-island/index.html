@@ -1249,6 +1249,7 @@ function retrigger(node, cls){ node.classList.remove(cls); void node.offsetWidth
 /* ---------- Dudu's wardrobe: every item is drawn in Dudu's own 200x220 space ---------- */
 const OL = '#3d2f5b';
 const FURS = {
+  cream:{main:'#eee5d4', dark:'#e6dbc6', feet:'#e2d5bd', light:'#f6efe3', inner:'#f8ecd6', line:'#cdbd9f'},
   brown:{main:'#b5794a', dark:'#a86d40', feet:'#9c6438', light:'#f2d3ae', inner:'#f2b9a0'},
   honey:{main:'#e0a14a', dark:'#cc8a33', feet:'#b97624', light:'#fbe3b5', inner:'#f6c1a0'},
   polar:{main:'#f3f1ee', dark:'#dedad3', feet:'#cfcac0', light:'#ffffff', inner:'#f7c9d2'},
@@ -1334,31 +1335,44 @@ const WARDROBE = {
 };
 const TIE_COLORS = {red:'#ff6b6b', blue:'#3b82f6', green:'#2fbf71', purple:'#a855f7', gold:'#ffc93c', pink:'#ff8fab', black:'#2b2350'};
 const SHIRT_KEEPS_BELLY = {overalls:1};
+const DOTS_BOW = (()=>{
+  const dots = [[80,138],[86,146],[78,152],[90,140],[84,158],[114,138],[120,146],[122,154],[110,140],[116,158],[100,150],[94,172],[106,172],[92,182],[108,184]];
+  return `<path d="M98 150 L92 186 L84 184 L94 150 Z" fill="#5b3a2e"/><path d="M102 150 L108 188 L116 185 L106 150 Z" fill="#5b3a2e"/>
+  <path d="M100 150 Q80 128 72 138 Q66 150 74 160 Q84 166 100 150 Z" fill="#6b4434" stroke="#4a2d22" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M100 150 Q120 128 128 138 Q134 150 126 160 Q116 166 100 150 Z" fill="#6b4434" stroke="#4a2d22" stroke-width="2" stroke-linejoin="round"/>
+  ${dots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#fff"/>`).join('')}<rect x="94" y="144" width="12" height="12" rx="4" fill="#5b3a2e" stroke="#4a2d22" stroke-width="2"/>`;
+})();
+const CURL_HEAD = [[70,52],[92,40],[116,44],[134,62],[62,80],[140,90]], CURL_BODY = [[64,150],[136,150],[66,190],[134,190]];
+const CURLS = (c, pts)=>pts.map(([x,y],i)=>`<path d="M${x-4} ${y} q4 -${4+i%3} 8 0" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`).join('');
 function duduSVG(o){
   o = o || P.outfit || {};
-  const f = FURS[o.fur] || FURS.brown;
+  const f = FURS[o.fur] || FURS.cream;
+  const L = f.line ? ` stroke="${f.line}" stroke-width="2.5"` : '';
   const g = slot => (WARDROBE[slot] && WARDROBE[slot][o[slot]]) || '';
   const sh = g('shirt'), neck = g('neck');
-  const tie = TIE_COLORS[o.tie] || TIE_COLORS.red;
+  const tieV = o.tie || 'dots';
+  const tie = tieV === 'dots' ? DOTS_BOW : `<path d="M82 140 L100 150 L118 140 L118 160 L100 150 L82 160Z" fill="${TIE_COLORS[tieV] || TIE_COLORS.red}" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="150" r="5" fill="#ffc93c"/>`;
   return `<svg viewBox="0 0 200 220" aria-hidden="true" style="overflow:visible"><g class="d-body">
   <ellipse cx="100" cy="214" rx="56" ry="7" fill="rgba(43,35,80,.18)"/>${g('back')}
-  <ellipse cx="100" cy="176" rx="52" ry="42" fill="${f.main}"/>
-  ${(!sh || SHIRT_KEEPS_BELLY[o.shirt]) ? `<ellipse cx="100" cy="184" rx="31" ry="26" fill="${f.light}"/>` : ''}${sh}
-  <ellipse cx="72" cy="208" rx="18" ry="11" fill="${f.feet}"/><ellipse cx="128" cy="208" rx="18" ry="11" fill="${f.feet}"/>${g('feet')}
-  <ellipse cx="52" cy="170" rx="14" ry="25" fill="${f.dark}" transform="rotate(20 52 170)"/>
-  <g class="d-arm"><ellipse cx="160" cy="138" rx="14" ry="26" fill="${f.dark}" transform="rotate(-35 160 138)"/>${g('hand')}</g>
+  <ellipse cx="100" cy="176" rx="52" ry="42" fill="${f.main}"${L}/>
+  ${(!sh || SHIRT_KEEPS_BELLY[o.shirt]) ? `<ellipse cx="100" cy="184" rx="31" ry="26" fill="${f.light}"/>` : ''}${sh ? sh : CURLS(f.line || f.dark, CURL_BODY)}
+  <ellipse cx="72" cy="208" rx="18" ry="11" fill="${f.feet}"${L}/><ellipse cx="128" cy="208" rx="18" ry="11" fill="${f.feet}"${L}/>${g('feet')}
+  <ellipse cx="52" cy="170" rx="14" ry="25" fill="${f.dark}" transform="rotate(20 52 170)"${L}/>
+  <g class="d-arm"><ellipse cx="160" cy="138" rx="14" ry="26" fill="${f.dark}" transform="rotate(-35 160 138)"${L}/>${g('hand')}</g>
   <g class="d-head">
-    <circle cx="54" cy="46" r="27" fill="${f.dark}"/><circle cx="54" cy="46" r="14" fill="${f.inner}"/>
-    <circle cx="146" cy="46" r="27" fill="${f.dark}"/><circle cx="146" cy="46" r="14" fill="${f.inner}"/>
-    <circle cx="100" cy="90" r="62" fill="${f.main}"/>
-    <ellipse cx="100" cy="112" rx="30" ry="22" fill="${f.light}"/>
-    <ellipse cx="66" cy="106" rx="10" ry="7" fill="#ff8fa3" opacity=".55"/><ellipse cx="134" cy="106" rx="10" ry="7" fill="#ff8fa3" opacity=".55"/>
-    <g class="d-eyes"><circle cx="78" cy="82" r="7.5" fill="#2b1a10"/><circle cx="122" cy="82" r="7.5" fill="#2b1a10"/><circle cx="80.5" cy="79.5" r="2.6" fill="#fff"/><circle cx="124.5" cy="79.5" r="2.6" fill="#fff"/></g>
-    <ellipse cx="100" cy="101" rx="10" ry="7" fill="#3b2314"/>
-    <path class="d-mouth" d="M90 115 Q100 125 110 115" fill="none" stroke="#3b2314" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="54" cy="46" r="27" fill="${f.dark}"${L}/><circle cx="54" cy="46" r="14" fill="${f.inner}"/>
+    <circle cx="146" cy="46" r="27" fill="${f.dark}"${L}/><circle cx="146" cy="46" r="14" fill="${f.inner}"/>
+    <circle cx="100" cy="90" r="62" fill="${f.main}"${L}/>
+    ${CURLS(f.line || f.dark, CURL_HEAD)}
+    <ellipse cx="100" cy="110" rx="30" ry="21" fill="${f.light}"/>
+    <ellipse cx="64" cy="106" rx="10" ry="7" fill="#ff8fa3" opacity=".35"/><ellipse cx="136" cy="106" rx="10" ry="7" fill="#ff8fa3" opacity=".35"/>
+    <g class="d-eyes"><circle cx="80" cy="86" r="6.5" fill="#141010"/><circle cx="120" cy="86" r="6.5" fill="#141010"/><circle cx="82.3" cy="83.6" r="2.2" fill="#fff"/><circle cx="122.3" cy="83.6" r="2.2" fill="#fff"/></g>
+    <rect x="87" y="93" width="26" height="16" rx="6" fill="#1c1818"/><path d="M90 96 H110 M90 100 H110 M90 104 H110" stroke="#2f2a2a" stroke-width="1.2"/><ellipse cx="94" cy="97" rx="3.5" ry="2" fill="#fff" opacity=".25"/>
+    <path d="M100 109 V115" stroke="#1c1818" stroke-width="2" stroke-linecap="round"/>
+    <path class="d-mouth" d="M91 115 Q100 122 109 115" fill="none" stroke="#1c1818" stroke-width="2.4" stroke-linecap="round"/>
     ${g('face')}${g('glasses')}${g('hat')}
   </g>
-  ${neck ? neck : `<path d="M82 140 L100 150 L118 140 L118 160 L100 150 L82 160Z" fill="${tie}" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="150" r="5" fill="#ffc93c"/>`}
+  ${neck ? neck : tie}
   </g></svg>`;
 }
 const WARDROBE_CATS = [['hat','🎩','כובעים'], ['glasses','👓','משקפיים'], ['face','😊','פנים'], ['neck','🧣','צוואר'], ['back','🦸','גב'], ['hand','✋','ביד'], ['shirt','👕','חולצות'], ['feet','👟','נעליים'], ['fur','🐻','פרווה'], ['tie','🎀','פפיון']];
@@ -1373,10 +1387,10 @@ const W_ITEMS = [
   ['hand','flag','דגל',30],['hand','flower','פרח',35],['hand','balloon','בלון',40],['hand','lollipop','סוכרייה',40],['hand','icecream','גלידה',45],['hand','umbrella','מטרייה',60],['hand','teddy','דובי קטן',70],['hand','wand','שרביט קסם',90],
   ['shirt','red','חולצה אדומה',50],['shirt','heart','חולצת לב',55],['shirt','stripes','חולצת פסים',55],['shirt','soccer','חולצת כדורגל',60],['shirt','overalls','סרבל',70],['shirt','hero','חולצת גיבור',80],
   ['feet','sneakers','נעלי ספורט',40],['feet','bluesneak','נעליים כחולות',40],['feet','ballet','נעלי בלט',45],['feet','boots','מגפיים',50],
-  ['fur','brown','פרווה חומה',0],['fur','honey','פרוות דבש',120],['fur','grey','פרווה אפורה',120],['fur','choco','פרוות שוקולד',120],['fur','polar','דוב קוטב',150],['fur','pink','פרווה ורודה',150],
-  ['tie','red','פפיון אדום',0],['tie','blue','פפיון כחול',20],['tie','green','פפיון ירוק',20],['tie','purple','פפיון סגול',20],['tie','pink','פפיון ורוד',20],['tie','black','פפיון שחור',25],['tie','gold','פפיון זהב',35],
+  ['fur','cream','דודו האמיתי',0],['fur','brown','פרווה חומה',0],['fur','honey','פרוות דבש',120],['fur','grey','פרווה אפורה',120],['fur','choco','פרוות שוקולד',120],['fur','polar','דוב קוטב',150],['fur','pink','פרווה ורודה',150],
+  ['tie','dots','סרט נקודות',0],['tie','red','פפיון אדום',0],['tie','blue','פפיון כחול',20],['tie','green','פפיון ירוק',20],['tie','purple','פפיון סגול',20],['tie','pink','פפיון ורוד',20],['tie','black','פפיון שחור',25],['tie','gold','פפיון זהב',35],
 ].map(([slot, v, name, price])=>({id:slot+':'+v, slot, v, name, price}));
-const FREE_ITEMS = ['fur:brown', 'tie:red'];
+const FREE_ITEMS = ['fur:cream', 'fur:brown', 'tie:dots', 'tie:red'];
 function refreshDudus(){ $$('[data-dudu]').forEach(d=>{ d.innerHTML = duduSVG(); if(d.dataset.dudu==='mini') d.querySelector('.d-arm').style.animation='none'; }); }
 refreshDudus();
 
@@ -1566,7 +1580,7 @@ let shopTab = 'dudu', shopCat = 'hat', shopArm = null;
 $('#btnShop').addEventListener('click', ()=>{ sfx.tap(); markSeen('shop'); markSeen('shop:more'); shopArm = null; show('scr-shop'); renderShop(); say('בוא נקנה משהו לדודו'); });
 $('#btnShopHome').addEventListener('click', ()=>goMap());
 const ownsItem = id => FREE_ITEMS.includes(id) || (P.owned||[]).includes(id);
-function wornValue(slot){ const v = (P.outfit||{})[slot]; return v || (slot==='fur' ? 'brown' : slot==='tie' ? 'red' : null); }
+function wornValue(slot){ const v = (P.outfit||{})[slot]; return v || (slot==='fur' ? 'cream' : slot==='tie' ? 'dots' : null); }
 function renderShop(){
   $('#shopCoins').querySelector('b').textContent = P.coins||0;
   P.owned = P.owned || []; P.outfit = P.outfit || {};
