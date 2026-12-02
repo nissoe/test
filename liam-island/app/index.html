@@ -231,13 +231,18 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .ch-opt.on{box-shadow:0 8px 0 var(--grape-d),0 0 0 5px var(--grape)}
 .ch-grid{display:grid;gap:3px;width:84px}
 .ch-grid i{display:block;aspect-ratio:1;border-radius:3px;background:#c9b8ff}
-.pz-board{position:absolute;border-radius:14px;background:#fff;box-shadow:0 10px 0 var(--paper-d),0 18px 30px rgba(43,35,80,.15),0 0 0 8px #fff;overflow:hidden}
-.pz-ghost{position:absolute;inset:0;background-size:100% 100%;opacity:.22;filter:grayscale(.4)}
-.pz-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(139,92,246,.25) 2px,transparent 2px),linear-gradient(90deg,rgba(139,92,246,.25) 2px,transparent 2px)}
+.pz-board{position:absolute;border-radius:14px;background:#fff;box-shadow:0 10px 0 var(--paper-d),0 18px 30px rgba(43,35,80,.15),0 0 0 8px #fff}
+.pz-outline{position:absolute;inset:0;overflow:visible}
+.pz-outline path{fill:#f4f1fb;stroke:rgba(139,92,246,.45);stroke-width:3;stroke-dasharray:9 7;stroke-linejoin:round}
 .pz-board.done{animation:boing .6s;box-shadow:0 10px 0 var(--paper-d),0 0 0 8px #fff,0 0 40px #ffe066}
-.pz-piece{position:absolute;border-radius:8px;background-repeat:no-repeat;box-shadow:0 0 0 3px #fff,0 6px 12px rgba(43,35,80,.3);cursor:grab;touch-action:none;transition:transform .15s,box-shadow .15s}
-.pz-piece.lift{transform:scale(1.08) rotate(0)!important;box-shadow:0 0 0 3px #fff,0 16px 24px rgba(43,35,80,.35);transition:none}
-.pz-piece.placed{border-radius:0;box-shadow:none;cursor:default;animation:boing .35s}
+.pz-piece{position:absolute;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(43,35,80,.35));transition:transform .15s,filter .15s}
+.pz-piece .pz-img{position:absolute;inset:0;background-repeat:no-repeat;pointer-events:auto;cursor:grab;touch-action:none}
+.pz-piece .pz-edge{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.pz-piece .pz-edge path{fill:none;stroke:rgba(255,255,255,.9);stroke-width:3;stroke-linejoin:round}
+.pz-piece.lift{transform:scale(1.08) rotate(0)!important;filter:drop-shadow(0 16px 12px rgba(43,35,80,.4));transition:none}
+.pz-piece.placed{filter:none;animation:boing .35s}
+.pz-piece.placed .pz-img{cursor:default}
+.pz-piece.placed .pz-edge path{stroke:rgba(255,255,255,.35);stroke-width:1.5}
 .mem-grid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;direction:ltr;perspective:1200px}
 .mem-card{border:none;background:none;padding:0;width:100%;height:100%}
 .mem-in{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
@@ -3136,31 +3141,61 @@ GAMES.puzzle = {
     countChooser(ctx, tok, 'כמה חלקים?', 'בחר כמה חלקים בפאזל', PUZZLE_SIZES, 'puzzle', '🧩', n=>startPuzzle(ctx, tok, n));
   }
 };
+/* jigsaw outline of one piece, in the piece's own box (cell starts at t,t) */
+function jigsawPath(pw, ph, t, S, sides){
+  // sides: [top, right, bottom, left]; +1 knob out, -1 hole in, 0 flat border
+  const f = n => n.toFixed(1);
+  let d = `M${f(t)} ${f(t)}`;
+  const corners = [[t,t],[t+pw,t],[t+pw,t+ph],[t,t+ph]];
+  const dirs = [[1,0],[0,1],[-1,0],[0,-1]], norms = [[0,-1],[1,0],[0,1],[-1,0]];
+  sides.forEach((s, k)=>{
+    const [ax, ay] = corners[k], [dx, dy] = dirs[k], [nx, ny] = norms[k], L = k % 2 ? ph : pw, m = L/2;
+    const P = (u, v) => `${f(ax + u*dx + v*s*nx)} ${f(ay + u*dy + v*s*ny)}`;
+    if(s) d += ` L${P(m - .10*S, 0)} C${P(m - .02*S, 0)} ${P(m - .17*S, .2*S)} ${P(m, .2*S)} C${P(m + .17*S, .2*S)} ${P(m + .02*S, 0)} ${P(m + .10*S, 0)}`;
+    d += ` L${P(L, 0)}`;
+  });
+  return d + ' Z';
+}
 function startPuzzle(ctx, tok, n){
   const [, cols, rows] = PUZZLE_SIZES.find(x=>x[0]===n);
   const W = 600, H = 450, pw = W/cols, ph = H/rows;
+  const S = Math.min(pw, ph), t = Math.ceil(.22*S);
   // a fresh drawn scene every time
   const kind = ctx.data.kind = pick(ILL.KINDS.filter(k=>k!==P.lastPuzzle)); P.lastPuzzle = kind; save();
   const sc = ILL.build(kind, W, H, {dense:1.2});
   const svg = ILL.render(sc).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
   const img = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+  // random knobs and holes on every inner edge
+  const hz = Array.from({length:rows-1}, ()=>Array.from({length:cols}, ()=>Math.random()<.5 ? 1 : -1));
+  const vt = Array.from({length:rows}, ()=>Array.from({length:cols-1}, ()=>Math.random()<.5 ? 1 : -1));
+  const sidesOf = (c, r) => [r ? -hz[r-1][c] : 0, c < cols-1 ? vt[r][c] : 0, r < rows-1 ? hz[r][c] : 0, c ? -vt[r][c-1] : 0];
   const BX = 650, BY = 70;
-  const board = h(`<div class="pz-board" style="left:${BX}px;top:${BY}px;width:${W}px;height:${H}px"><div class="pz-ghost"></div><div class="pz-lines" style="background-size:${pw}px ${ph}px"></div></div>`);
-  board.querySelector('.pz-ghost').style.backgroundImage = img;
+  // the board shows only the empty piece shapes, not the picture
+  const outlines = [];
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) outlines.push(`<path transform="translate(${c*pw - t} ${r*ph - t})" d="${jigsawPath(pw, ph, t, S, sidesOf(c, r))}"/>`);
+  const board = h(`<div class="pz-board" style="left:${BX}px;top:${BY}px;width:${W}px;height:${H}px"><svg class="pz-outline" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${outlines.join('')}</svg></div>`);
   area.appendChild(board);
   let left = n, z = 10;
-  const tol = Math.max(34, Math.min(pw, ph)*.38);
+  const tol = Math.max(34, S*.38);
+  const BW = pw + 2*t, BH = ph + 2*t;
   const spots = shuffle(Array.from({length:n},(_,i)=>i));
+  const perRow = n <= 4 ? 2 : n <= 9 ? 3 : 4, nRows = Math.ceil(n / perRow);
   for(let i=0;i<n;i++){
     const c = i % cols, r = Math.floor(i / cols);
     // scatter the pieces on the left side of the table
-    const k = spots[i], sx = 30 + (k % 4) * ((580 - pw) / 3) + rnd(-10,10), sy = 20 + Math.floor(k / 4) * Math.max(40, (560 - ph) / Math.max(1, Math.ceil(n/4)-1)) + rnd(-8,8);
-    const pc = h(`<div class="pz-piece" style="width:${pw}px;height:${ph}px;left:${Math.max(10, Math.min(600-pw, sx))}px;top:${Math.max(10, Math.min(600-ph, sy))}px;background-size:${W}px ${H}px;background-position:${-c*pw}px ${-r*ph}px;transform:rotate(${rnd(-8,8)}deg)"></div>`);
-    pc.style.backgroundImage = img;
-    const tx = BX + c*pw, ty = BY + r*ph;
+    const k = spots[i];
+    const sx = 10 + (k % perRow) * ((620 - BW) / Math.max(1, perRow-1)) + rnd(-10,10);
+    const sy = 10 + Math.floor(k / perRow) * ((600 - BH) / Math.max(1, nRows-1)) + rnd(-8,8);
+    const path = jigsawPath(pw, ph, t, S, sidesOf(c, r));
+    const pc = h(`<div class="pz-piece" style="width:${BW}px;height:${BH}px;left:${Math.max(0, Math.min(630-BW, sx))}px;top:${Math.max(0, Math.min(610-BH, sy))}px;transform:rotate(${rnd(-8,8)}deg);z-index:${++z}">
+      <div class="pz-img" style="background-size:${W}px ${H}px;background-position:${t - c*pw}px ${t - r*ph}px"></div>
+      <svg class="pz-edge" viewBox="0 0 ${BW} ${BH}" width="${BW}" height="${BH}"><path d="${path}"/></svg></div>`);
+    const im = pc.querySelector('.pz-img');
+    im.style.backgroundImage = img; im.style.clipPath = `path("${path}")`; im.style.webkitClipPath = `path("${path}")`;
+    const tx = BX + c*pw - t, ty = BY + r*ph - t;
     pc.addEventListener('pointerdown', e=>{
       if(!ctx.alive(tok) || pc.classList.contains('placed')) return;
-      e.preventDefault(); try{ pc.setPointerCapture(e.pointerId); }catch(_){}
+      e.preventDefault(); try{ im.setPointerCapture(e.pointerId); }catch(_){}
       const st = localPt(e, area), ox = st.x - pc.offsetLeft, oy = st.y - pc.offsetTop;
       pc.style.zIndex = ++z; pc.classList.add('lift'); sfx.tap();
       const move = ev=>{ const q = localPt(ev, area); pc.style.left = (q.x-ox)+'px'; pc.style.top = (q.y-oy)+'px'; };
