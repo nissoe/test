@@ -300,8 +300,18 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .cele-box .cele-text{margin:18px 0 6px;font-size:44px}
 .shop-coins{position:absolute;left:30px;top:96px}
 .shop-dudu{position:absolute;left:40px;top:200px;width:330px;height:370px}
-.shop-grid{position:absolute;left:390px;right:30px;top:112px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.shop-item{height:138px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;--c:#fff}
+.shop-grid{position:absolute;left:390px;right:30px;top:206px;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:152px;gap:12px}
+.shop-grid.island{top:112px;grid-auto-rows:138px}
+.shop-cats{position:absolute;left:390px;right:30px;top:104px;display:flex;gap:8px;direction:rtl}
+.shop-cats[hidden]{display:none}
+.shop-cat{flex:1;height:86px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;--c:#fff}
+.shop-cat span{font-size:36px;font-family:var(--emoji);line-height:1}
+.shop-cat small{font:800 15px var(--font-display)}
+.shop-cat.on{--c:var(--grape);--cd:var(--grape-d);color:#fff;transform:translateY(4px)}
+.shop-cat .new-badge{top:-14px;left:-6px;font-size:13px;padding:4px 7px}
+.shop-item .si-dudu{width:78px;height:86px;margin-top:10px;display:block}
+.shop-item .si-dudu svg{width:100%;height:100%;overflow:visible}
+.shop-item{height:100%;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;--c:#fff}
 .shop-item .si-e{font-size:48px;font-family:var(--emoji);line-height:1}
 .shop-item .si-n{font:800 18px var(--font-display)}
 .shop-item .si-p{font:800 17px var(--font-display);font-family:var(--font-display),var(--emoji);color:#b07a00}
@@ -309,6 +319,36 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .shop-item.worn{--c:#dcfbea;--cd:var(--mint-d);box-shadow:0 8px 0 var(--mint-d),0 0 0 4px var(--mint)}
 .shop-item.cant{opacity:.55}
 .shop-item.armed{--c:#fff3b0;animation:pulse .8s ease-in-out infinite}
+.rs-awning{position:absolute;left:0;top:0;width:1280px;height:44px;background:repeating-linear-gradient(90deg,#ff6b6b 0 64px,#fff 64px 128px);border-radius:0 0 30px 30px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.rs-counter{position:absolute;left:0;top:318px;width:1280px;height:70px;background:linear-gradient(#c58b4a,#a86d40);border-top:10px solid #e0a970;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.rs-shelf-board{position:absolute;left:30px;width:1220px;top:556px;height:26px;border-radius:10px;background:#a86d40;box-shadow:0 6px 0 #7a4a2a}
+.rs-cust{position:absolute;left:60px;top:84px;width:220px;height:220px;font:190px/220px var(--emoji);text-align:center;animation:rsIn .7s cubic-bezier(.3,1.4,.5,1) backwards}
+.rs-cust.yum{animation:rsYum .45s ease-in-out 4 alternate}
+@keyframes rsIn{from{transform:translateX(-340px) rotate(-20deg)}}
+@keyframes rsYum{to{transform:translateY(-26px) scale(1.08)}}
+.rs-order{position:absolute;left:300px;top:62px;min-width:200px;padding:14px 22px;background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(61,47,91,.15),0 0 0 4px #ffd6e3;display:flex;flex-direction:column;gap:8px;direction:rtl}
+.rs-order::before{content:'';position:absolute;left:-26px;top:70px;border:16px solid transparent;border-right:24px solid #fff}
+.rs-row{display:flex;align-items:center;gap:6px;min-height:58px;padding:0 8px;border-radius:18px;transition:background .3s}
+.rs-row .oi{font:46px/1 var(--emoji);opacity:.3;filter:grayscale(1);transition:all .25s}
+.rs-row .oi.got,.rs-row .oi.solo{opacity:1;filter:none}
+.rs-row .oi.got{transform:scale(1.12)}
+.rs-row .rs-n{font:900 52px/1 var(--font-display);color:var(--grape);min-width:40px;text-align:center}
+.rs-order.flat{flex-direction:row;padding:14px 16px}
+.rs-order.flat .rs-row{min-height:84px;padding:0 12px}
+.rs-row.ok{background:#dcfbea}
+.rs-row.over{background:#ffe1e1}
+.rs-chef{left:1080px;top:70px;width:170px;height:190px}
+.rs-plate{position:absolute;left:440px;top:232px;width:400px;height:140px;border-radius:50%;background:radial-gradient(ellipse at center,#fff 55%,#e9e6f3 56%,#fff 70%);box-shadow:0 10px 0 rgba(61,47,91,.18),inset 0 0 0 4px #d9d4ea}
+.rs-item{position:absolute;width:66px;height:66px;padding:0;border:0;background:none;font:56px/66px var(--emoji);cursor:pointer;transition:left .35s cubic-bezier(.3,1.3,.5,1),top .35s cubic-bezier(.3,1.3,.5,1),transform .3s,opacity .3s;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
+.rs-item.gone{transform:scale(0);opacity:0}
+.rs-item.eaten{transform:scale(.2);opacity:0;transition:left .5s ease-in,top .5s ease-in,transform .5s ease-in,opacity .5s ease-in}
+.rs-item.hint{animation:pulse .7s ease-in-out infinite}
+.rs-bell{position:absolute;left:900px;top:222px;width:130px;height:120px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;--c:#fff3b0;--cd:#e0b000}
+.rs-bell span{font:64px/1 var(--emoji)}
+.rs-bell small{font:900 22px var(--font-display)}
+.rs-bell.ready{animation:pulse 1.4s ease-in-out infinite}
+.rs-food{position:absolute;width:120px;height:120px;padding:0;font:76px/1 var(--emoji);--c:#fff}
+.rs-food.hint{animation:pulse .7s ease-in-out infinite;--c:#fff3b0}
 #scr-shop{--sbg:linear-gradient(#fff1e0 700px,#ffe0f0 1420px)}
 .album-grid.trophies{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;left:60px;width:1160px;top:110px}
 .tr-card{position:relative;background:#fff;border-radius:22px;padding:10px;box-shadow:0 6px 0 color-mix(in srgb,var(--zc) 45%,#fff);text-align:center;border-top:6px solid var(--zc)}
@@ -695,6 +735,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
     <div class="coin-pill shop-coins" id="shopCoins">🪙 <b>0</b></div>
     <button class="toy round" id="btnShopHome" style="position:absolute;left:1180px;top:14px" aria-label="חזרה לאי">🏠</button>
     <div class="album-tabs" id="shopTabs"></div>
+    <div class="shop-cats" id="shopCats"></div>
     <div class="shop-dudu dudu" data-dudu="shop"></div>
     <div class="shop-grid" id="shopGrid"></div>
   </section>
@@ -842,17 +883,6 @@ const STICKER_PAGES = [
   {id:'farm', name:'בחווה', c:'#c58b4a', items:['🦉','🐮','🐷','🐑','🐔','🐤','🦆','🐴','🐶','🐱','🐰','🐹','🦔','🐿️','🦢','🦚']},
 ];
 const ALL_STICKERS = STICKER_PAGES.flatMap(pg=>pg.items);
-const SHOP_DUDU = [
-  {id:'tie:blue', slot:'tie', v:'blue', e:'🎀', name:'פפיון כחול', price:20}, {id:'tie:green', slot:'tie', v:'green', e:'🎀', name:'פפיון ירוק', price:20},
-  {id:'tie:purple', slot:'tie', v:'purple', e:'🎀', name:'פפיון סגול', price:20}, {id:'tie:gold', slot:'tie', v:'gold', e:'🎀', name:'פפיון זהב', price:35},
-  {id:'glasses:round', slot:'glasses', v:'round', e:'👓', name:'משקפיים', price:30}, {id:'hat:party', slot:'hat', v:'party', e:'🥳', name:'כובע מסיבה', price:40},
-  {id:'cape:scarf', slot:'cape', v:'scarf', e:'🧣', name:'צעיף', price:40}, {id:'hat:cap', slot:'hat', v:'cap', e:'🧢', name:'כובע מצחייה', price:50},
-  {id:'glasses:sun', slot:'glasses', v:'sun', e:'🕶️', name:'משקפי שמש', price:50}, {id:'hat:flowers', slot:'hat', v:'flowers', e:'💐', name:'זר פרחים', price:60},
-  {id:'glasses:star', slot:'glasses', v:'star', e:'🌟', name:'משקפי כוכבים', price:60}, {id:'hat:cowboy', slot:'hat', v:'cowboy', e:'🤠', name:'כובע בוקרים', price:70},
-  {id:'hat:pirate', slot:'hat', v:'pirate', e:'🏴‍☠️', name:'כובע פיראטים', price:80}, {id:'hat:wizard', slot:'hat', v:'wizard', e:'🧙', name:'כובע קוסמים', price:90},
-  {id:'cape:red', slot:'cape', v:'red', e:'🦸', name:'גלימת גיבור', price:100}, {id:'cape:blue', slot:'cape', v:'blue', e:'💫', name:'גלימה כחולה', price:100},
-  {id:'hat:crown', slot:'hat', v:'crown', e:'👑', name:'כתר', price:120},
-];
 const SHOP_ISLAND = [
   {id:'isl:cow', e:'🐄', name:'פרה', price:40, x:330, y:560, size:46, cls:''}, {id:'isl:flamingo', e:'🦩', name:'פלמינגו', price:40, x:1112, y:668, size:52, cls:'sway'},
   {id:'isl:trees', e:'🌲', name:'עצי אורן', price:50, x:205, y:525, size:52, cls:'sway'}, {id:'isl:tent', e:'⛺', name:'אוהל', price:60, x:390, y:420, size:56, cls:''},
@@ -908,6 +938,13 @@ try{
   const raw = localStorage.getItem(STORE);
   if(raw){ const d = JSON.parse(raw); Object.assign(S, d.S||{}); Object.assign(P, d.P||{}); P.lv = Object.assign({numbers:1,math:0,reading:0,find:0,maze:0}, P.lv||{}); }
 }catch(e){}
+function migrateP(){
+  const MAP = {'cape:red':'back:red', 'cape:blue':'back:blue', 'cape:scarf':'neck:scarf'};
+  if(Array.isArray(P.owned)) P.owned = [...new Set(P.owned.map(x=>MAP[x] || x))];
+  const o = P.outfit;
+  if(o && o.cape){ if(o.cape==='scarf') o.neck = 'scarf'; else o.back = o.cape; delete o.cape; }
+}
+migrateP();
 function save(){ try{ localStorage.setItem(STORE, JSON.stringify({S,P})); }catch(e){} }
 
 const NUM_LV=[5,10,15,20,30], MATH_LV=[5,10,20], FIND_LV=[3,4,5,6];
@@ -1204,63 +1241,144 @@ function burst(x, y, set=['⭐','✨','🌟','💛'], n=12){
 function retrigger(node, cls){ node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
 
 /* ---------- Dudu (SVG bear) ---------- */
-const OUTFIT = {
+/* ---------- Dudu's wardrobe: every item is drawn in Dudu's own 200x220 space ---------- */
+const OL = '#3d2f5b';
+const FURS = {
+  brown:{main:'#b5794a', dark:'#a86d40', feet:'#9c6438', light:'#f2d3ae', inner:'#f2b9a0'},
+  honey:{main:'#e0a14a', dark:'#cc8a33', feet:'#b97624', light:'#fbe3b5', inner:'#f6c1a0'},
+  polar:{main:'#f3f1ee', dark:'#dedad3', feet:'#cfcac0', light:'#ffffff', inner:'#f7c9d2'},
+  pink:{main:'#f2a5bf', dark:'#e58aab', feet:'#d7759a', light:'#ffe3ec', inner:'#ffc2d4'},
+  grey:{main:'#a3a7b6', dark:'#8f94a6', feet:'#7b8094', light:'#e9eaf1', inner:'#f2c2cf'},
+  choco:{main:'#7a4a2a', dark:'#6a3d21', feet:'#5a3219', light:'#d9b48c', inner:'#e8a690'},
+};
+const mirror = (svg) => `<g transform="translate(200 0) scale(-1 1)">${svg}</g>`;
+const shirt = (fill, extra='') => `<path d="M54 160 Q58 138 100 136 Q142 138 146 160 L148 194 Q100 220 52 194 Z" fill="${fill}" stroke="rgba(0,0,0,.18)" stroke-width="2"/>${extra}`;
+const shoe = (svgLeft) => svgLeft + mirror(svgLeft);
+const WARDROBE = {
   hat: {
-    party:`<path d="M74 40 L100 -26 L126 40 Z" fill="#a06cff" stroke="#3d2f5b" stroke-width="3" stroke-linejoin="round"/><path d="M85 14 H115 M80 28 H120" stroke="#ffe14d" stroke-width="5"/><circle cx="100" cy="-28" r="8" fill="#ff5d8f" stroke="#3d2f5b" stroke-width="2"/>`,
-    cap:`<path d="M48 54 Q50 18 100 16 Q150 18 152 54 Z" fill="#ef4444" stroke="#3d2f5b" stroke-width="3"/><path d="M148 50 Q186 46 190 60 Q168 64 146 58 Z" fill="#c62828" stroke="#3d2f5b" stroke-width="3"/><circle cx="100" cy="18" r="6" fill="#fff"/>`,
-    flowers:[[62,40,'#ff5d8f'],[76,30,'#ffd23f'],[92,25,'#3b9bff'],[108,25,'#ff8c42'],[124,30,'#2fd39a'],[138,40,'#a06cff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#3d2f5b" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="#fff6a8"/>`).join(''),
-    cowboy:`<ellipse cx="100" cy="40" rx="80" ry="14" fill="#a0642a" stroke="#3d2f5b" stroke-width="3"/><path d="M66 40 Q62 0 100 4 Q138 0 134 40 Z" fill="#b5793a" stroke="#3d2f5b" stroke-width="3"/><rect x="66" y="27" width="68" height="8" fill="#5a3416"/>`,
+    party:`<path d="M74 40 L100 -26 L126 40 Z" fill="#a06cff" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M85 14 H115 M80 28 H120" stroke="#ffe14d" stroke-width="5"/><circle cx="100" cy="-28" r="8" fill="#ff5d8f" stroke="${OL}" stroke-width="2"/>`,
+    cap:`<path d="M48 54 Q50 18 100 16 Q150 18 152 54 Z" fill="#ef4444" stroke="${OL}" stroke-width="3"/><path d="M148 50 Q186 46 190 60 Q168 64 146 58 Z" fill="#c62828" stroke="${OL}" stroke-width="3"/><circle cx="100" cy="18" r="6" fill="#fff"/>`,
+    flowers:[[62,40,'#ff5d8f'],[76,30,'#ffd23f'],[92,25,'#3b9bff'],[108,25,'#ff8c42'],[124,30,'#2fd39a'],[138,40,'#a06cff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="${OL}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="#fff6a8"/>`).join(''),
+    cowboy:`<ellipse cx="100" cy="40" rx="80" ry="14" fill="#a0642a" stroke="${OL}" stroke-width="3"/><path d="M66 40 Q62 0 100 4 Q138 0 134 40 Z" fill="#b5793a" stroke="${OL}" stroke-width="3"/><rect x="66" y="27" width="68" height="8" fill="#5a3416"/>`,
     pirate:`<path d="M40 48 Q100 -14 160 48 Q100 30 40 48 Z" fill="#2b2350" stroke="#000" stroke-width="2"/><circle cx="100" cy="24" r="8" fill="#fff"/><path d="M94 32 l12 -12 M94 20 l12 12" stroke="#fff" stroke-width="3"/>`,
-    wizard:`<path d="M62 44 L108 -44 L138 44 Z" fill="#3b4cca" stroke="#3d2f5b" stroke-width="3" stroke-linejoin="round"/><path d="M48 44 Q100 58 152 44 Q100 32 48 44 Z" fill="#2a3399" stroke="#3d2f5b" stroke-width="2"/><path d="M100 0 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#ffd23f"/><path d="M116 20 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1z" fill="#ffd23f"/>`,
+    wizard:`<path d="M62 44 L108 -44 L138 44 Z" fill="#3b4cca" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M48 44 Q100 58 152 44 Q100 32 48 44 Z" fill="#2a3399" stroke="${OL}" stroke-width="2"/><path d="M100 0 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#ffd23f"/><path d="M116 20 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1z" fill="#ffd23f"/>`,
     crown:`<path d="M66 44 L72 12 L88 30 L100 4 L112 30 L128 12 L134 44 Z" fill="#ffd23f" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><rect x="66" y="36" width="68" height="9" rx="3" fill="#ffb703"/><circle cx="100" cy="7" r="5" fill="#ff5d8f"/><circle cx="72" cy="14" r="4" fill="#3b9bff"/><circle cx="128" cy="14" r="4" fill="#2fd39a"/>`,
+    chef:`<path d="M64 46 L64 22 Q50 18 54 4 Q60 -12 78 -6 Q86 -22 102 -16 Q118 -24 126 -8 Q146 -10 146 8 Q148 20 136 22 L136 46 Z" fill="#fff" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M64 36 H136" stroke="#d6d3e6" stroke-width="3"/>`,
+    fire:`<path d="M46 50 Q48 6 100 4 Q152 6 154 50 Z" fill="#e53935" stroke="${OL}" stroke-width="3"/><path d="M36 50 Q100 66 164 50 Q100 40 36 50 Z" fill="#c62828" stroke="${OL}" stroke-width="3"/><path d="M92 14 h16 v20 l-8 6 -8 -6z" fill="#ffd23f" stroke="${OL}" stroke-width="2"/>`,
+    beanie:`<path d="M50 52 Q50 8 100 6 Q150 8 150 52 Z" fill="#3b82f6" stroke="${OL}" stroke-width="3"/><rect x="46" y="40" width="108" height="16" rx="8" fill="#60a5fa" stroke="${OL}" stroke-width="3"/><circle cx="100" cy="2" r="12" fill="#fff" stroke="${OL}" stroke-width="3"/>`,
+    bunny:`<path d="M62 44 Q100 26 138 44" fill="none" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/><ellipse cx="80" cy="0" rx="11" ry="34" fill="#fff" stroke="${OL}" stroke-width="3" transform="rotate(-12 80 0)"/><ellipse cx="80" cy="2" rx="5" ry="24" fill="#ffc2d4" transform="rotate(-12 80 2)"/><ellipse cx="120" cy="0" rx="11" ry="34" fill="#fff" stroke="${OL}" stroke-width="3" transform="rotate(12 120 0)"/><ellipse cx="120" cy="2" rx="5" ry="24" fill="#ffc2d4" transform="rotate(12 120 2)"/>`,
+    unicorn:`<path d="M62 44 Q100 26 138 44" fill="none" stroke="#a06cff" stroke-width="7" stroke-linecap="round"/><path d="M90 32 L100 -22 L110 32 Z" fill="#ffe14d" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M92 20 L108 14 M94 8 L106 2" stroke="#ffb020" stroke-width="3"/>`,
+    tophat:`<rect x="70" y="-14" width="60" height="50" rx="4" fill="#2b2350" stroke="#000" stroke-width="2"/><rect x="70" y="20" width="60" height="9" fill="#ef4444"/><ellipse cx="100" cy="38" rx="48" ry="9" fill="#2b2350" stroke="#000" stroke-width="2"/>`,
+    tiara:`<path d="M64 42 Q100 30 136 42 L130 28 L118 34 L110 14 L100 30 L90 14 L82 34 L70 28 Z" fill="#e5e7f0" stroke="#9aa0b8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="24" r="5" fill="#ff5d8f"/><circle cx="90" cy="18" r="3" fill="#3b9bff"/><circle cx="110" cy="18" r="3" fill="#3b9bff"/>`,
+    viking:`<path d="M50 34 Q26 26 22 -2 Q38 14 54 20 Z" fill="#fff6e0" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M150 34 Q174 26 178 -2 Q162 14 146 20 Z" fill="#fff6e0" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M50 52 Q50 10 100 8 Q150 10 150 52 Z" fill="#9aa3b5" stroke="${OL}" stroke-width="3"/><path d="M52 48 H148" stroke="#6b7385" stroke-width="7"/>`,
+    headphones:`<path d="M44 70 Q44 4 100 4 Q156 4 156 70" fill="none" stroke="${OL}" stroke-width="8" stroke-linecap="round"/><rect x="30" y="58" width="22" height="34" rx="10" fill="#ff5d8f" stroke="${OL}" stroke-width="3"/><rect x="148" y="58" width="22" height="34" rx="10" fill="#ff5d8f" stroke="${OL}" stroke-width="3"/>`,
   },
   glasses: {
-    round:`<circle cx="78" cy="82" r="15" fill="rgba(190,230,255,.35)" stroke="#3d2f5b" stroke-width="4"/><circle cx="122" cy="82" r="15" fill="rgba(190,230,255,.35)" stroke="#3d2f5b" stroke-width="4"/><path d="M93 81 Q100 75 107 81" fill="none" stroke="#3d2f5b" stroke-width="4"/>`,
+    round:`<circle cx="78" cy="82" r="15" fill="rgba(190,230,255,.35)" stroke="${OL}" stroke-width="4"/><circle cx="122" cy="82" r="15" fill="rgba(190,230,255,.35)" stroke="${OL}" stroke-width="4"/><path d="M93 81 Q100 75 107 81" fill="none" stroke="${OL}" stroke-width="4"/>`,
     sun:`<rect x="57" y="70" width="40" height="25" rx="11" fill="#2b2350"/><rect x="103" y="70" width="40" height="25" rx="11" fill="#2b2350"/><path d="M96 80 H104" stroke="#2b2350" stroke-width="5"/><path d="M64 77 l9 -3 M110 77 l9 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
-    star:[78,122].map(x=>`<path d="M${x} 64 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#ff5d8f" stroke="#3d2f5b" stroke-width="2.5" stroke-linejoin="round"/>`).join('') + `<path d="M92 82 H108" stroke="#3d2f5b" stroke-width="4"/>`,
+    star:[78,122].map(x=>`<path d="M${x} 64 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#ff5d8f" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`).join('') + `<path d="M92 82 H108" stroke="${OL}" stroke-width="4"/>`,
+    heart:[78,122].map(x=>`<path d="M${x} 96 C${x-22} 82 ${x-18} 64 ${x-6} 68 C${x-2} 69 ${x} 73 ${x} 75 C${x} 73 ${x+2} 69 ${x+6} 68 C${x+18} 64 ${x+22} 82 ${x} 96Z" fill="rgba(255,93,143,.85)" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`).join('') + `<path d="M94 78 H106" stroke="${OL}" stroke-width="4"/>`,
+    goggles:`<path d="M36 84 H61 M139 84 H164" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/><ellipse cx="78" cy="82" rx="17" ry="14" fill="rgba(120,200,255,.55)" stroke="#2563eb" stroke-width="5"/><ellipse cx="122" cy="82" rx="17" ry="14" fill="rgba(120,200,255,.55)" stroke="#2563eb" stroke-width="5"/><path d="M95 82 H105" stroke="#2563eb" stroke-width="5"/>`,
   },
-  cape: {
-    scarf:{front:`<path d="M68 130 Q100 146 132 130 L134 144 Q100 160 66 144 Z" fill="#2fd39a" stroke="#1e9456" stroke-width="2.5"/><path d="M116 142 L126 180 L108 178 Z" fill="#2fd39a" stroke="#1e9456" stroke-width="2.5"/>`},
-    red:{back:`<path d="M62 134 Q26 196 40 214 L160 214 Q174 196 138 134 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>`},
-    blue:{back:`<path d="M62 134 Q26 196 40 214 L160 214 Q174 196 138 134 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/><path d="M100 160 l5 10 11 1 -8 7 3 11 -11 -6 -11 6 3 -11 -8 -7 11 -1z" fill="#ffd23f" transform="translate(0 20)"/>`},
+  face: {
+    mustache:`<path d="M78 112 Q88 103 100 109 Q112 103 122 112 Q112 118 100 114 Q88 118 78 112 Z" fill="#3b2314"/>`,
+    clown:`<circle cx="100" cy="100" r="11" fill="#ef4444" stroke="${OL}" stroke-width="2"/><circle cx="96" cy="96" r="3" fill="#fff" opacity=".7"/>`,
+    freckles:[[62,104],[68,111],[58,111],[138,104],[132,111],[142,111]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#8a4a2a" opacity=".75"/>`).join(''),
+    whiskers:`<path d="M62 108 L36 103 M62 114 L36 117 M138 108 L164 103 M138 114 L164 117" stroke="${OL}" stroke-width="3" stroke-linecap="round"/>`,
+    star:`<path d="M136 96 l3.5 7 7.5 1 -5.5 5.5 1.5 7.5 -7 -3.8 -7 3.8 1.5 -7.5 -5.5 -5.5 7.5 -1z" fill="#ffd23f" stroke="#c98a00" stroke-width="1.5"/>`,
   },
-  tie: {blue:'#3b82f6', green:'#2fbf71', purple:'#a855f7', gold:'#ffc93c'},
+  neck: {
+    scarf:`<path d="M68 130 Q100 146 132 130 L134 144 Q100 160 66 144 Z" fill="#2fd39a" stroke="#1e9456" stroke-width="2.5"/><path d="M116 142 L126 180 L108 178 Z" fill="#2fd39a" stroke="#1e9456" stroke-width="2.5"/>`,
+    necklace:Array.from({length:9},(_,i)=>{ const t = i/8, x = 70 + 60*t, y = 136 + 16*Math.sin(Math.PI*t); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#fff" stroke="#c9c4dc" stroke-width="1.5"/>`; }).join(''),
+    medal:`<path d="M84 134 L96 160 M116 134 L104 160" stroke="#3b82f6" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="170" r="13" fill="#ffd23f" stroke="#c98a00" stroke-width="3"/><path d="M100 162 l2.5 5 5.5 .5 -4 4 1 5.5 -5 -2.7 -5 2.7 1 -5.5 -4 -4 5.5 -.5z" fill="#fff6a8"/>`,
+    bandana:`<path d="M68 134 Q100 144 132 134 L100 172 Z" fill="#ef4444" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="92" cy="146" r="2.5" fill="#fff"/><circle cx="106" cy="148" r="2.5" fill="#fff"/><circle cx="100" cy="158" r="2.5" fill="#fff"/>`,
+    bell:`<path d="M68 136 Q100 150 132 136" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="153" r="9" fill="#ffd23f" stroke="#c98a00" stroke-width="2.5"/><path d="M94 154 h12" stroke="#c98a00" stroke-width="2"/>`,
+  },
+  back: {
+    red:`<path d="M62 134 Q26 196 40 214 L160 214 Q174 196 138 134 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>`,
+    blue:`<path d="M62 134 Q26 196 40 214 L160 214 Q174 196 138 134 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>`,
+    purple:`<path d="M62 134 Q26 196 40 214 L160 214 Q174 196 138 134 Z" fill="#8b5cf6" stroke="#6d28d9" stroke-width="3"/><path d="M42 196 l3 6 6.5 .5 -5 4 1.5 6.5 -6 -3.3 -6 3.3 1.5 -6.5 -5 -4 6.5 -.5z" fill="#ffe14d"/><path d="M158 190 l3 6 6.5 .5 -5 4 1.5 6.5 -6 -3.3 -6 3.3 1.5 -6.5 -5 -4 6.5 -.5z" fill="#ffe14d"/>`,
+    angel:`<path d="M58 150 Q14 118 6 158 Q16 188 58 178 Z" fill="#fff" stroke="#c9c4dc" stroke-width="3"/><path d="M50 156 Q30 150 20 160 M50 168 Q32 166 22 174" fill="none" stroke="#d9d4ea" stroke-width="2.5"/>` + mirror(`<path d="M58 150 Q14 118 6 158 Q16 188 58 178 Z" fill="#fff" stroke="#c9c4dc" stroke-width="3"/><path d="M50 156 Q30 150 20 160 M50 168 Q32 166 22 174" fill="none" stroke="#d9d4ea" stroke-width="2.5"/>`),
+    butterfly:`<ellipse cx="30" cy="140" rx="30" ry="24" fill="#ff8fab" stroke="${OL}" stroke-width="3"/><ellipse cx="38" cy="182" rx="20" ry="16" fill="#a06cff" stroke="${OL}" stroke-width="3"/><circle cx="26" cy="138" r="7" fill="#fff" opacity=".7"/>` + mirror(`<ellipse cx="30" cy="140" rx="30" ry="24" fill="#ff8fab" stroke="${OL}" stroke-width="3"/><ellipse cx="38" cy="182" rx="20" ry="16" fill="#a06cff" stroke="${OL}" stroke-width="3"/><circle cx="26" cy="138" r="7" fill="#fff" opacity=".7"/>`),
+    dragon:`<path d="M60 150 L10 110 L20 140 L2 140 L18 160 L4 174 L58 178 Z" fill="#2fbf71" stroke="#1e9456" stroke-width="3" stroke-linejoin="round"/>` + mirror(`<path d="M60 150 L10 110 L20 140 L2 140 L18 160 L4 174 L58 178 Z" fill="#2fbf71" stroke="#1e9456" stroke-width="3" stroke-linejoin="round"/>`),
+  },
+  hand: {
+    balloon:`<path d="M176 114 Q168 80 188 48" fill="none" stroke="#7c86a2" stroke-width="2"/><ellipse cx="190" cy="26" rx="18" ry="22" fill="#ff5d8f" stroke="${OL}" stroke-width="2.5"/><path d="M186 48 h8 l-4 -5z" fill="#ff5d8f"/><ellipse cx="183" cy="18" rx="4" ry="7" fill="#fff" opacity=".5"/>`,
+    icecream:`<path d="M166 104 L186 104 L176 128 Z" fill="#e8b46a" stroke="${OL}" stroke-width="2"/><circle cx="176" cy="96" r="12" fill="#ff8fab" stroke="${OL}" stroke-width="2"/><circle cx="176" cy="82" r="10" fill="#fff6e0" stroke="${OL}" stroke-width="2"/><circle cx="176" cy="71" r="4" fill="#ef4444"/>`,
+    wand:`<path d="M170 122 L194 70" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M196 52 l5 10 11 1 -8 8 2 11 -10 -5 -10 5 2 -11 -8 -8 11 -1z" fill="#ffd23f" stroke="#c98a00" stroke-width="2"/>`,
+    flower:`<path d="M174 120 Q180 96 184 76" stroke="#3f9b3b" stroke-width="4" fill="none"/>` + [0,1,2,3,4].map(i=>{ const a = i*Math.PI*2/5 - Math.PI/2; return `<circle cx="${(186+Math.cos(a)*8).toFixed(1)}" cy="${(68+Math.sin(a)*8).toFixed(1)}" r="6.5" fill="#ff5d8f" stroke="${OL}" stroke-width="1.5"/>`; }).join('') + `<circle cx="186" cy="68" r="5" fill="#ffd23f"/>`,
+    lollipop:`<path d="M176 120 L184 76" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="186" cy="60" r="17" fill="#ff5d8f" stroke="${OL}" stroke-width="2.5"/><path d="M186 60 m-10 0 a10 10 0 1 0 10 -10 a6 6 0 1 0 6 6" fill="none" stroke="#fff" stroke-width="3"/>`,
+    teddy:`<circle cx="172" cy="84" r="6" fill="#c58b4a" stroke="${OL}" stroke-width="1.5"/><circle cx="196" cy="84" r="6" fill="#c58b4a" stroke="${OL}" stroke-width="1.5"/><circle cx="184" cy="96" r="15" fill="#c58b4a" stroke="${OL}" stroke-width="2"/><ellipse cx="184" cy="101" rx="7" ry="5" fill="#f2d3ae"/><circle cx="179" cy="93" r="2" fill="${OL}"/><circle cx="189" cy="93" r="2" fill="${OL}"/><circle cx="184" cy="99" r="2" fill="${OL}"/>`,
+    umbrella:`<path d="M176 120 L182 24" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><path d="M140 30 Q182 -16 224 30 Q210 22 196 30 Q182 22 168 30 Q154 22 140 30 Z" fill="#3b9bff" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`,
+    flag:`<path d="M176 122 L176 48" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><path d="M176 50 L214 62 L176 76 Z" fill="#ff5d8f" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`,
+  },
+  shirt: {
+    red:shirt('#ef4444', `<path d="M100 160 l5 10 11 1 -8 7 3 11 -11 -6 -11 6 3 -11 -8 -7 11 -1z" fill="#fff"/>`),
+    stripes:shirt('#3b82f6', `<path d="M58 160 H142 M54 176 H146 M56 192 H144" stroke="#fff" stroke-width="6"/>`),
+    soccer:shirt('#2fbf71', `<text x="100" y="188" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Rubik, sans-serif">10</text>`),
+    hero:shirt('#ffd23f', `<path d="M104 152 L88 178 H100 L94 198 L114 168 H102 Z" fill="#ef4444" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`),
+    heart:shirt('#ff8fab', `<path d="M100 190 C82 178 82 162 92 160 C97 159 100 164 100 166 C100 164 103 159 108 160 C118 162 118 178 100 190Z" fill="#ef4444"/>`),
+    overalls:`<path d="M60 172 H140 L148 194 Q100 220 52 194 Z" fill="#3b6fd6" stroke="rgba(0,0,0,.18)" stroke-width="2"/><path d="M72 174 L80 140 M128 174 L120 140" stroke="#3b6fd6" stroke-width="8" stroke-linecap="round"/><circle cx="76" cy="170" r="4" fill="#ffd23f"/><circle cx="124" cy="170" r="4" fill="#ffd23f"/><rect x="88" y="182" width="24" height="14" rx="3" fill="#2f5bb8"/>`,
+  },
+  feet: {
+    sneakers:shoe(`<ellipse cx="72" cy="209" rx="21" ry="12" fill="#ef4444" stroke="${OL}" stroke-width="2.5"/><path d="M54 214 H90" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+    boots:shoe(`<path d="M52 218 L55 188 H89 L92 218 Z" fill="#ffd23f" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M55 196 H89" stroke="#c98a00" stroke-width="3"/>`),
+    ballet:shoe(`<ellipse cx="72" cy="209" rx="20" ry="11" fill="#ffb3c8" stroke="${OL}" stroke-width="2.5"/><path d="M64 204 q8 -8 16 0" fill="none" stroke="#ff5d8f" stroke-width="3"/>`),
+    bluesneak:shoe(`<ellipse cx="72" cy="209" rx="21" ry="12" fill="#3b82f6" stroke="${OL}" stroke-width="2.5"/><path d="M54 214 H90" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="204" r="3" fill="#ffe14d"/>`),
+  },
 };
+const TIE_COLORS = {red:'#ff6b6b', blue:'#3b82f6', green:'#2fbf71', purple:'#a855f7', gold:'#ffc93c', pink:'#ff8fab', black:'#2b2350'};
+const SHIRT_KEEPS_BELLY = {overalls:1};
 function duduSVG(o){
   o = o || P.outfit || {};
-  const cape = OUTFIT.cape[o.cape] || {}, hat = OUTFIT.hat[o.hat] || '', gl = OUTFIT.glasses[o.glasses] || '', tie = OUTFIT.tie[o.tie] || '#ff6b6b';
-  return duduBase(cape.back || '', hat + gl, cape.front || '', tie);
-}
-function duduBase(capeBack, headExtra, front, tie){
+  const f = FURS[o.fur] || FURS.brown;
+  const g = slot => (WARDROBE[slot] && WARDROBE[slot][o[slot]]) || '';
+  const sh = g('shirt'), neck = g('neck');
+  const tie = TIE_COLORS[o.tie] || TIE_COLORS.red;
   return `<svg viewBox="0 0 200 220" aria-hidden="true" style="overflow:visible"><g class="d-body">
-  <ellipse cx="100" cy="214" rx="56" ry="7" fill="rgba(43,35,80,.18)"/>${capeBack}
-  <ellipse cx="100" cy="176" rx="52" ry="42" fill="#b5794a"/>
-  <ellipse cx="100" cy="184" rx="31" ry="26" fill="#f2d3ae"/>
-  <ellipse cx="72" cy="208" rx="18" ry="11" fill="#9c6438"/><ellipse cx="128" cy="208" rx="18" ry="11" fill="#9c6438"/>
-  <ellipse cx="52" cy="170" rx="14" ry="25" fill="#a86d40" transform="rotate(20 52 170)"/>
-  <g class="d-arm"><ellipse cx="160" cy="138" rx="14" ry="26" fill="#a86d40" transform="rotate(-35 160 138)"/></g>
+  <ellipse cx="100" cy="214" rx="56" ry="7" fill="rgba(43,35,80,.18)"/>${g('back')}
+  <ellipse cx="100" cy="176" rx="52" ry="42" fill="${f.main}"/>
+  ${(!sh || SHIRT_KEEPS_BELLY[o.shirt]) ? `<ellipse cx="100" cy="184" rx="31" ry="26" fill="${f.light}"/>` : ''}${sh}
+  <ellipse cx="72" cy="208" rx="18" ry="11" fill="${f.feet}"/><ellipse cx="128" cy="208" rx="18" ry="11" fill="${f.feet}"/>${g('feet')}
+  <ellipse cx="52" cy="170" rx="14" ry="25" fill="${f.dark}" transform="rotate(20 52 170)"/>
+  <g class="d-arm"><ellipse cx="160" cy="138" rx="14" ry="26" fill="${f.dark}" transform="rotate(-35 160 138)"/>${g('hand')}</g>
   <g class="d-head">
-    <circle cx="54" cy="46" r="27" fill="#a86d40"/><circle cx="54" cy="46" r="14" fill="#f2b9a0"/>
-    <circle cx="146" cy="46" r="27" fill="#a86d40"/><circle cx="146" cy="46" r="14" fill="#f2b9a0"/>
-    <circle cx="100" cy="90" r="62" fill="#b5794a"/>
-    <ellipse cx="100" cy="112" rx="30" ry="22" fill="#f2d3ae"/>
+    <circle cx="54" cy="46" r="27" fill="${f.dark}"/><circle cx="54" cy="46" r="14" fill="${f.inner}"/>
+    <circle cx="146" cy="46" r="27" fill="${f.dark}"/><circle cx="146" cy="46" r="14" fill="${f.inner}"/>
+    <circle cx="100" cy="90" r="62" fill="${f.main}"/>
+    <ellipse cx="100" cy="112" rx="30" ry="22" fill="${f.light}"/>
     <ellipse cx="66" cy="106" rx="10" ry="7" fill="#ff8fa3" opacity=".55"/><ellipse cx="134" cy="106" rx="10" ry="7" fill="#ff8fa3" opacity=".55"/>
     <g class="d-eyes"><circle cx="78" cy="82" r="7.5" fill="#2b1a10"/><circle cx="122" cy="82" r="7.5" fill="#2b1a10"/><circle cx="80.5" cy="79.5" r="2.6" fill="#fff"/><circle cx="124.5" cy="79.5" r="2.6" fill="#fff"/></g>
     <ellipse cx="100" cy="101" rx="10" ry="7" fill="#3b2314"/>
     <path class="d-mouth" d="M90 115 Q100 125 110 115" fill="none" stroke="#3b2314" stroke-width="3.5" stroke-linecap="round"/>
-    ${headExtra}
-  </g>${front}
-  <path d="M82 140 L100 150 L118 140 L118 160 L100 150 L82 160Z" fill="${tie}" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="100" cy="150" r="5" fill="#ffc93c"/>
+    ${g('face')}${g('glasses')}${g('hat')}
+  </g>
+  ${neck ? neck : `<path d="M82 140 L100 150 L118 140 L118 160 L100 150 L82 160Z" fill="${tie}" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="150" r="5" fill="#ffc93c"/>`}
   </g></svg>`;
 }
+const WARDROBE_CATS = [['hat','🎩','כובעים'], ['glasses','👓','משקפיים'], ['face','😊','פנים'], ['neck','🧣','צוואר'], ['back','🦸','גב'], ['hand','✋','ביד'], ['shirt','👕','חולצות'], ['feet','👟','נעליים'], ['fur','🐻','פרווה'], ['tie','🎀','פפיון']];
+const W_ITEMS = [
+  ['hat','party','כובע מסיבה',40],['hat','beanie','כובע צמר',45],['hat','cap','כובע מצחייה',50],['hat','chef','כובע שף',60],['hat','flowers','זר פרחים',60],['hat','headphones','אוזניות',65],
+  ['hat','cowboy','כובע בוקרים',70],['hat','bunny','אוזני ארנב',70],['hat','pirate','כובע פיראטים',80],['hat','tophat','מגבעת',80],['hat','wizard','כובע קוסמים',90],['hat','fire','קסדת כבאי',90],
+  ['hat','unicorn','קרן חד קרן',100],['hat','viking','קסדת ויקינג',100],['hat','tiara','נזר',110],['hat','crown','כתר',120],
+  ['glasses','round','משקפיים',30],['glasses','goggles','משקפי שחייה',45],['glasses','sun','משקפי שמש',50],['glasses','heart','משקפי לבבות',55],['glasses','star','משקפי כוכבים',60],
+  ['face','freckles','נמשים',25],['face','whiskers','שפם של חתול',30],['face','mustache','שפם',35],['face','star','מדבקת כוכב',35],['face','clown','אף ליצן',40],
+  ['neck','bandana','בנדנה',35],['neck','scarf','צעיף',40],['neck','bell','פעמון',45],['neck','necklace','שרשרת פנינים',60],['neck','medal','מדליה',80],
+  ['back','red','גלימה אדומה',100],['back','blue','גלימה כחולה',100],['back','purple','גלימת כוכבים',110],['back','angel','כנפי מלאך',130],['back','butterfly','כנפי פרפר',140],['back','dragon','כנפי דרקון',150],
+  ['hand','flag','דגל',30],['hand','flower','פרח',35],['hand','balloon','בלון',40],['hand','lollipop','סוכרייה',40],['hand','icecream','גלידה',45],['hand','umbrella','מטרייה',60],['hand','teddy','דובי קטן',70],['hand','wand','שרביט קסם',90],
+  ['shirt','red','חולצה אדומה',50],['shirt','heart','חולצת לב',55],['shirt','stripes','חולצת פסים',55],['shirt','soccer','חולצת כדורגל',60],['shirt','overalls','סרבל',70],['shirt','hero','חולצת גיבור',80],
+  ['feet','sneakers','נעלי ספורט',40],['feet','bluesneak','נעליים כחולות',40],['feet','ballet','נעלי בלט',45],['feet','boots','מגפיים',50],
+  ['fur','brown','פרווה חומה',0],['fur','honey','פרוות דבש',120],['fur','grey','פרווה אפורה',120],['fur','choco','פרוות שוקולד',120],['fur','polar','דוב קוטב',150],['fur','pink','פרווה ורודה',150],
+  ['tie','red','פפיון אדום',0],['tie','blue','פפיון כחול',20],['tie','green','פפיון ירוק',20],['tie','purple','פפיון סגול',20],['tie','pink','פפיון ורוד',20],['tie','black','פפיון שחור',25],['tie','gold','פפיון זהב',35],
+].map(([slot, v, name, price])=>({id:slot+':'+v, slot, v, name, price}));
+const FREE_ITEMS = ['fur:brown', 'tie:red'];
 function refreshDudus(){ $$('[data-dudu]').forEach(d=>{ d.innerHTML = duduSVG(); if(d.dataset.dudu==='mini') d.querySelector('.d-arm').style.animation='none'; }); }
 refreshDudus();
 
 /* =========================================================
    "NEW" BADGES: shown on anything added recently, until its first tap
    ========================================================= */
-const NEW_FEATURES = ['game:puzzle', 'game:memory', 'album:book', 'shop', 'album:trophies', 'album:pages', 'game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
+const NEW_FEATURES = ['game:restaurant', 'shop:more', 'shopcat:face', 'shopcat:neck', 'shopcat:hand', 'shopcat:shirt', 'shopcat:feet', 'shopcat:fur', 'game:puzzle', 'game:memory', 'album:book', 'shop', 'album:trophies', 'album:pages', 'game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
 function trackMix(a, b){ if(!a || !b || a===b) return; P.mix = P.mix || {}; const k = a + '|' + b; P.mix[k] = (P.mix[k]||0) + 1; save(); }
 /* practice weight: new and often-missed items come up more, mastered ones less */
 function itemWeight(key){
@@ -1386,7 +1504,7 @@ const ZONES = {
   colors:{name:'גבעת הצבעים', icon:'🎨', chip:'●', c:'#f59e0b', cd:'#c27803', x:990,y:322, bg:'linear-gradient(160deg,#7cc8ff,#ffe38a)', games:['balloons','sort']},
   books:{name:'ספריית החוברות', icon:'🔍', chip:'?!', c:'#8b5cf6', cd:'#6a3fd6', x:500,y:512, bg:'linear-gradient(160deg,#b9a2ff,#ffb8dc)', games:['dots','maze','color','diff','find']},
   reading:{name:'עץ הקריאה', icon:'📖', chip:'אבא', c:'#3b82f6', cd:'#1d5fd6', x:800,y:512, bg:'linear-gradient(160deg,#7fb2ff,#fff09a)', games:['syllables','readpage','reading']},
-  fun:{name:'פינת המשחקים', icon:'🧸', chip:'🧩', c:'#14b8a6', cd:'#0e8f80', x:1108,y:505, bg:'linear-gradient(160deg,#7ee0d2,#ffe8a3)', games:['puzzle','memory']},
+  fun:{name:'פינת המשחקים', icon:'🧸', chip:'🧩', c:'#14b8a6', cd:'#0e8f80', x:1108,y:505, bg:'linear-gradient(160deg,#7ee0d2,#ffe8a3)', games:['puzzle','memory','restaurant']},
 };
 function buildStations(){
   const wrap = $('#stations'); wrap.innerHTML='';
@@ -1425,7 +1543,7 @@ function goMap(first=false){
   buildStations(); gearBadge();
   $$('.station').forEach((b,i)=>{ b.style.animationDelay = (i*90)+'ms'; retrigger(b,'enter'); });
   if(timeUp()){ showSleep(); return; }
-  updateCoins(false); $('#btnShop').querySelector('.new-badge')?.remove(); if(isNew('shop')) $('#btnShop').insertAdjacentHTML('beforeend', newBadge());
+  updateCoins(false); $('#btnShop').querySelector('.new-badge')?.remove(); if(isNew('shop') || isNew('shop:more')) $('#btnShop').insertAdjacentHTML('beforeend', newBadge());
   $('#btnAlbum').querySelector('.new-badge')?.remove(); if(isNew('album:pages') || isNew('album:trophies') || isNew('album:book')) $('#btnAlbum').insertAdjacentHTML('beforeend', newBadge());
   const newest = renderDecor(true);
   if(!first && P.giftDay !== today() && Object.keys(P.stats||{}).length){ setTimeout(dailyGift, newest ? 2600 : 700); }
@@ -1439,42 +1557,54 @@ function goMap(first=false){
   }
 }
 /* ---------- Dudu's shop ---------- */
-let shopTab = 'dudu', shopArm = null;
-$('#btnShop').addEventListener('click', ()=>{ sfx.tap(); markSeen('shop'); shopArm = null; show('scr-shop'); renderShop(); say('בוא נקנה משהו לדודו'); });
+let shopTab = 'dudu', shopCat = 'hat', shopArm = null;
+$('#btnShop').addEventListener('click', ()=>{ sfx.tap(); markSeen('shop'); markSeen('shop:more'); shopArm = null; show('scr-shop'); renderShop(); say('בוא נקנה משהו לדודו'); });
 $('#btnShopHome').addEventListener('click', ()=>goMap());
+const ownsItem = id => FREE_ITEMS.includes(id) || (P.owned||[]).includes(id);
+function wornValue(slot){ const v = (P.outfit||{})[slot]; return v || (slot==='fur' ? 'brown' : slot==='tie' ? 'red' : null); }
 function renderShop(){
   $('#shopCoins').querySelector('b').textContent = P.coins||0;
+  P.owned = P.owned || []; P.outfit = P.outfit || {};
   const tabs = $('#shopTabs'); tabs.innerHTML = '';
   [['dudu','🧸 בגדים לדודו'], ['island','🏝️ דברים לאי']].forEach(([id,l])=>{ const b = h(`<button class="toy album-tab ${shopTab===id?'on':''}">${l}</button>`); b.addEventListener('click', ()=>{ sfx.tap(); shopTab = id; shopArm = null; renderShop(); }); tabs.appendChild(b); });
-  P.owned = P.owned || []; P.outfit = P.outfit || {};
-  const grid = $('#shopGrid'); grid.innerHTML = '';
-  const list = shopTab==='dudu' ? SHOP_DUDU : SHOP_ISLAND;
+  const cats = $('#shopCats'); cats.innerHTML = ''; cats.hidden = shopTab !== 'dudu';
+  if(shopTab === 'dudu') WARDROBE_CATS.forEach(([id, ic, name])=>{
+    const b = h(`<button class="toy shop-cat ${shopCat===id?'on':''}" aria-label="${name}"><span>${ic}</span><small>${name}</small>${isNew('shopcat:'+id) ? newBadge() : ''}</button>`);
+    b.addEventListener('click', ()=>{ sfx.tap(); markSeen('shopcat:'+id); if(shopCat===id){ renderShop(); return; } shopCat = id; shopArm = null; renderShop(); sayAside([[name,'he']], true); });
+    cats.appendChild(b);
+  });
+  const grid = $('#shopGrid'); grid.innerHTML = ''; grid.classList.toggle('island', shopTab !== 'dudu');
+  // the big Dudu shows the outfit, or tries on the item that is about to be bought
+  const armedItem = W_ITEMS.find(x=>x.id===shopArm);
+  const preview = Object.assign({}, P.outfit, armedItem ? {[armedItem.slot]: armedItem.v} : {});
+  const big = $('.shop-dudu'); big.innerHTML = duduSVG(preview); big.hidden = shopTab !== 'dudu';
+  const list = shopTab==='dudu' ? W_ITEMS.filter(x=>x.slot===shopCat) : SHOP_ISLAND;
   list.forEach(it=>{
-    const owned = P.owned.includes(it.id) || (it.id.startsWith('tie:red'));
-    const worn = it.slot && P.outfit[it.slot] === it.v;
+    const owned = shopTab==='dudu' ? ownsItem(it.id) : P.owned.includes(it.id);
+    const worn = it.slot && wornValue(it.slot) === it.v;
     const can = (P.coins||0) >= it.price;
-    const state = owned ? (it.slot ? (worn ? '✓ לבוש' : 'ללבוש') : '✓ באי') : (shopArm===it.id ? 'שוב כדי לקנות' : `🪙 ${it.price}`);
-    const c = h(`<button class="toy shop-item ${owned?'owned':''} ${worn?'worn':''} ${!owned && !can?'cant':''} ${shopArm===it.id?'armed':''}"><span class="si-e">${it.e}</span><span class="si-n">${it.name}</span><span class="si-p">${state}</span></button>`);
-    if(it.slot==='tie' && !owned) c.querySelector('.si-e').style.filter = `drop-shadow(0 0 0 ${OUTFIT.tie[it.v]})`;
+    const state = owned ? (it.slot ? (worn ? '✓ לבוש' : 'ללבוש') : '✓ באי') : (shopArm===it.id && can ? 'שוב לקנייה' : `🪙 ${it.price}`);
+    const pic = it.slot ? `<span class="si-dudu">${duduSVG(Object.assign({}, P.outfit, {[it.slot]: it.v}))}</span>` : `<span class="si-e">${it.e}</span>`;
+    const c = h(`<button class="toy shop-item ${owned?'owned':''} ${worn?'worn':''} ${!owned && !can?'cant':''} ${shopArm===it.id?'armed':''}">${pic}<span class="si-n">${it.name}</span><span class="si-p">${state}</span></button>`);
     c.addEventListener('click', ()=>{
       if(owned){
-        if(!it.slot) { retrigger(c,'boing'); return; }
-        P.outfit[it.slot] = worn ? null : it.v; save(); refreshDudus(); sfx.pop(); renderShop();
+        if(!it.slot){ retrigger(c,'boing'); return; }
+        // tap again to take it off (fur and bow tie go back to the default)
+        P.outfit[it.slot] = worn ? null : it.v; save(); refreshDudus(); sfx.pop(); shopArm = null; renderShop();
         if(!worn) sayAside([['איזה יופי!','he']], true);
         return;
       }
-      if(!can){ retrigger(c,'shake'); sfx.oops(); sayAside([['אין מספיק מטבעות עדיין','he']], true); return; }
-      if(shopArm !== it.id){ shopArm = it.id; sfx.tap(); renderShop(); sayAside([['לחץ שוב כדי לקנות','he']], true); return; }
+      if(!can){ sfx.oops(); shopArm = it.slot ? it.id : null; renderShop(); const nc = grid.children[list.indexOf(it)]; nc && retrigger(nc,'shake'); sayAside([[it.name,'he'],['אין מספיק מטבעות עדיין','he']], true); return; }
+      if(shopArm !== it.id){ shopArm = it.id; sfx.tap(); renderShop(); sayAside([[it.name,'he'],['לחץ שוב כדי לקנות','he']], true); return; }
       P.coins -= it.price; P.owned.push(it.id); shopArm = null;
       if(it.slot) P.outfit[it.slot] = it.v;
       save(); refreshDudus(); sfx.win();
-      const p = centerOf(c); burst(p.x, p.y, ['✨','⭐','🎉', it.e], 18);
+      const p = centerOf(c); burst(p.x, p.y, ['✨','⭐','🎉'], 18);
       renderShop(); renderDecor(false); updateCoins(true);
       say(it.slot ? 'איזה יופי!' : 'איזה יופי! זה כבר באי');
     });
     grid.appendChild(c);
   });
-  $('.shop-dudu').hidden = shopTab !== 'dudu';
 }
 
 function dailyGift(){
@@ -3087,6 +3217,137 @@ function startMemory(ctx, tok, n){
   ctx.prompt([['מצא זוגות של חיות','he']]);
 }
 
+/* ---------- 18. DUDU'S RESTAURANT: listen to the order, count it onto the plate, ring the bell ---------- */
+const FOODS = [
+  {e:'🍎', s:'תפוח', pl:'תפוחים', m:1}, {e:'🍌', s:'בננה', pl:'בננות', m:0}, {e:'🍓', s:'תות', pl:'תותים', m:1},
+  {e:'🥕', s:'גזר', pl:'גזרים', m:1}, {e:'🍪', s:'עוגייה', pl:'עוגיות', m:0}, {e:'🍕', s:'פיצה', pl:'פיצות', m:0},
+  {e:'🍊', s:'תפוז', pl:'תפוזים', m:1}, {e:'🥚', s:'ביצה', pl:'ביצים', m:0}, {e:'🧁', s:'עוגה', pl:'עוגות', m:0},
+  {e:'🍐', s:'אגס', pl:'אגסים', m:1},
+];
+const RS_CUSTOMERS = ['🐶','🐱','🐰','🐼','🦊','🐸','🐵','🐷','🦁','🐨','🐯','🐮','🐧','🐔'];
+const RS_NUM = {m:{2:'שני',3:'שלושה',4:'ארבעה',5:'חמישה'}, f:{2:'שתי',3:'שלוש',4:'ארבע',5:'חמש'}};
+function countPhrase(f, n){ return n === 1 ? `${f.s} ${f.m ? 'אחד' : 'אחת'}` : `${RS_NUM[f.m ? 'm' : 'f'][n]} ${f.pl}`; }
+const RS_PLATE_MAX = 10;
+const RS_LINES = ['ברוכים הבאים למסעדה של דודו!', 'שלום! אני רוצה', 'וגם', 'בבקשה', 'שים בצלחת ולחץ על הפעמון', 'יאמי! תודה רבה!', 'חסר לי עוד', 'יש לי יותר מדי', 'לא הזמנתי', 'הצלחת מלאה', 'הצלחת ריקה. שים אוכל בצלחת'];
+function rsLevel(stage){
+  return {
+    types: stage < 4 ? 1 : stage < 10 ? 2 : 3,
+    max: stage < 3 ? 3 : stage < 7 ? 4 : 5,
+    shelf: stage < 4 ? 4 : stage < 10 ? 6 : 9,
+    icons: stage <= 5,   // the order shows one picture per item; later only number + picture
+  };
+}
+function rsOrder(lv, last){
+  for(let tries = 0; tries < 20; tries++){
+    const shelf = shuffle(FOODS).slice(0, lv.shelf);
+    const want = shuffle(shelf).slice(0, lv.types).map(f=>({f, n:rnd(1, lv.max)}));
+    // keep the plate from overflowing
+    while(want.reduce((a,w)=>a+w.n, 0) > 9){ const big = want.reduce((a,w)=>w.n > a.n ? w : a); big.n--; }
+    const key = want.map(w=>w.f.e + w.n).sort().join();
+    if(key !== last) return {shelf, want, key};
+  }
+}
+GAMES.restaurant = {
+  name:'המסעדה של דודו', icon:'🍽️', rounds:4,
+  init(ctx){ ctx.data.cust = shuffle(RS_CUSTOMERS); },
+  question(ctx, tok){
+    const lv = rsLevel(gameStage('restaurant'));
+    const {shelf, want, key} = rsOrder(lv, ctx.data.lastKey); ctx.data.lastKey = key;
+    const animal = ctx.data.cust[ctx.q % ctx.data.cust.length];
+    area.appendChild(h(`<div class="rs-awning"></div>`));
+    area.appendChild(h(`<div class="rs-counter"></div>`));
+    area.appendChild(h(`<div class="rs-shelf-board"></div>`));
+    const chef = h(`<div class="dudu rs-chef">${duduSVG(Object.assign({}, P.outfit, {hat:'chef'}))}</div>`); area.appendChild(chef);
+    const cust = h(`<div class="rs-cust">${animal}</div>`); area.appendChild(cust);
+    const bubble = h(`<div class="rs-order ${lv.icons ? '' : 'flat'}" aria-label="ההזמנה"></div>`);
+    want.forEach(w=>{
+      const row = h(`<div class="rs-row" data-e="${w.f.e}"></div>`);
+      if(lv.icons) row.innerHTML = Array.from({length:w.n}, ()=>`<span class="oi">${w.f.e}</span>`).join('');
+      else row.innerHTML = `<b class="rs-n">${w.n}</b><span class="oi solo">${w.f.e}</span>`;
+      bubble.appendChild(row);
+    });
+    area.appendChild(bubble);
+    const plateEl = h(`<div class="rs-plate"></div>`); area.appendChild(plateEl);
+    const bell = h(`<button class="toy rs-bell" aria-label="להגיש"><span>🛎️</span><small>להגיש</small></button>`); area.appendChild(bell);
+    const plate = []; let busy = false, z = 5;
+    const PX = 450, PY = 238;
+    const slotPos = i => ({x: PX + 22 + (i % 5) * 74, y: PY + 8 + Math.floor(i / 5) * 62});
+    const layout = () => plate.forEach((it, i)=>{ const p = slotPos(i); it.el.style.left = p.x + 'px'; it.el.style.top = p.y + 'px'; });
+    const counts = () => { const c = {}; plate.forEach(it=>{ c[it.f.e] = (c[it.f.e]||0) + 1; }); return c; };
+    function refreshOrder(){
+      const c = counts();
+      $$('.rs-row', bubble).forEach(row=>{
+        const have = c[row.dataset.e] || 0, need = want.find(w=>w.f.e===row.dataset.e).n;
+        if(lv.icons) [...row.querySelectorAll('.oi')].forEach((s, i)=>s.classList.toggle('got', i < have));
+        row.classList.toggle('ok', have === need); row.classList.toggle('over', have > need);
+      });
+      bell.classList.toggle('ready', plate.length > 0);
+    }
+    // the shelf
+    const gap = 14, bw = 120, sx = (1280 - (shelf.length * bw + (shelf.length - 1) * gap)) / 2;
+    shelf.forEach((f, i)=>{
+      const x = sx + i * (bw + gap), y = 432;
+      const b = h(`<button class="toy rs-food" style="left:${x}px;top:${y}px" aria-label="${f.s}">${f.e}</button>`);
+      b.dataset.e = f.e;
+      b.addEventListener('click', ()=>{
+        if(!ctx.alive(tok) || busy) return;
+        if(plate.length >= RS_PLATE_MAX){ retrigger(plateEl, 'shake'); sfx.oops(); sayAside([['הצלחת מלאה','he']], true); return; }
+        const el = h(`<button class="rs-item" style="left:${x + 18}px;top:${y + 10}px;z-index:${++z}" aria-label="להוריד ${f.s}">${f.e}</button>`);
+        const it = {f, el}; plate.push(it); area.appendChild(el);
+        requestAnimationFrame(()=>requestAnimationFrame(layout));
+        el.addEventListener('click', ()=>{
+          if(!ctx.alive(tok) || busy) return;
+          const k = plate.indexOf(it); if(k < 0) return;
+          plate.splice(k, 1); sfx.tap(); el.classList.add('gone'); setTimeout(()=>el.remove(), 250);
+          layout(); refreshOrder();
+        });
+        retrigger(b, 'boing'); sfx.pop(); refreshOrder();
+        const have = plate.filter(p=>p.f === f).length;
+        sayAside([[String(have), 'he']]);
+      });
+      area.appendChild(b);
+    });
+    bell.addEventListener('click', ()=>{
+      if(!ctx.alive(tok) || busy) return;
+      retrigger(bell, 'boing'); tone(1320, .25, 'sine', .15, .02); tone(1760, .3, 'sine', .1, .08);
+      if(!plate.length){ sayAside([['הצלחת ריקה. שים אוכל בצלחת','he']], true); return; }
+      const c = counts();
+      const missing = want.find(w=>(c[w.f.e]||0) < w.n);
+      const extra = want.find(w=>(c[w.f.e]||0) > w.n);
+      const stray = plate.find(it=>!want.some(w=>w.f===it.f));
+      if(!missing && !extra && !stray){
+        busy = true;
+        if(ctx.qMist === 0) want.forEach(w=>trackItem('num:' + w.n, true));
+        ctx.right(null, false);
+        cust.classList.add('yum');
+        plate.forEach((it, i)=>setTimeout(()=>{ it.el.style.left = '150px'; it.el.style.top = '150px'; it.el.classList.add('eaten'); }, i * 90));
+        setTimeout(()=>{ const p = centerOf(cust); burst(p.x, p.y, ['❤️','⭐','😋','✨'], 16); }, plate.length * 90 + 300);
+        sayList([['יאמי! תודה רבה!','he']]);
+        ctx.solved(plate.length * 90 + 1000);
+        return;
+      }
+      ctx.wrong(cust, false); retrigger(bubble, 'shake');
+      let words;
+      if(missing) words = [['חסר לי עוד','he'], [countPhrase(missing.f, missing.n - (c[missing.f.e]||0)),'he']];
+      else if(extra) words = [['יש לי יותר מדי','he'], [extra.f.pl,'he']];
+      else words = [['לא הזמנתי','he'], [stray.f.pl,'he']];
+      sayList(words);
+      if(ctx.qMist >= 2){
+        const bad = missing ? missing.f.e : extra ? extra.f.e : stray.f.e;
+        $$('.rs-food', area).forEach(x=>x.classList.toggle('hint', !!missing && x.dataset.e === bad));
+        plate.forEach(it=>it.el.classList.toggle('hint', !missing && it.f.e === bad));
+      }
+    });
+    refreshOrder();
+    const order = [['שלום! אני רוצה','he']];
+    want.forEach((w, i)=>{ if(i) order.push(['וגם','he']); order.push([countPhrase(w.f, w.n),'he']); });
+    order.push(['בבקשה','he']);
+    const intro = ctx.q === 0 ? [['ברוכים הבאים למסעדה של דודו!','he']] : [];
+    const how = (ctx.q === 0 && gameStage('restaurant') <= 3) ? [['שים בצלחת ולחץ על הפעמון','he']] : [];
+    ctx.prompt([...intro, ...order, ...how]);
+  }
+};
+
 /* ---------- 10. READING ---------- */
 GAMES.reading = {
   name:'קוראים מילים', icon:'📖', rounds:5, skill:'reading',
@@ -3162,7 +3423,7 @@ GAMES.reading = {
 /* =========================================================
    VOICE CATALOG: every sentence part Dudu says, grouped for recording
    ========================================================= */
-function NEW_LINES(){ return ['עכשיו תכתוב לבד על האות החלשה', 'עכשיו תכתוב לבד, בלי עזרה', 'כשתסיים, לחץ על הכפתור הירוק', 'בוא ננסה שוב, תכתוב גדול', 'וואו! כתבת מושלם!', 'יפה מאוד! כתבת טוב!', 'ניסיון יפה! נמשיך להתאמן', 'ננסה את הקו הזה שוב', 'זה נראה כמו קשקוש, בוא נכתוב את האות', 'הממ... זה לא נראה כמו האות. בוא ננסה שוב', 'חבר את הנקודות לפי הסדר', 'מתחילים מאחת', 'הנקודה הבאה היא', ...DOT_SHAPES.map(x=>x.name), 'עזור לארנב להגיע לגזר', 'הארנב הגיע לגזר! כל הכבוד!', 'אי אפשר לעבור דרך השיח', 'בחר צבע וצבע את הציור', 'איזה ציור יפה!', 'בוא נחבר הברות', 'לחץ על ההברות לפי הסדר', 'מה יוצא ביחד?', 'נסה לקרוא את המילים', 'לחץ על מילה כדי לשמוע', 'איפה כתוב', 'נכון! כאן כתוב', 'כאן כתוב', 'בחר כמה חלקים בפאזל', 'גרור כל חלק למקום שלו', 'הפאזל מוכן! כל הכבוד!', 'בחר כמה קלפים', 'מצא זוגות של חיות', 'מצאת את כל הזוגות!', ...MEM_ANIMALS.map(x=>x[1])]; }
+function NEW_LINES(){ return ['עכשיו תכתוב לבד על האות החלשה', 'עכשיו תכתוב לבד, בלי עזרה', 'כשתסיים, לחץ על הכפתור הירוק', 'בוא ננסה שוב, תכתוב גדול', 'וואו! כתבת מושלם!', 'יפה מאוד! כתבת טוב!', 'ניסיון יפה! נמשיך להתאמן', 'ננסה את הקו הזה שוב', 'זה נראה כמו קשקוש, בוא נכתוב את האות', 'הממ... זה לא נראה כמו האות. בוא ננסה שוב', 'חבר את הנקודות לפי הסדר', 'מתחילים מאחת', 'הנקודה הבאה היא', ...DOT_SHAPES.map(x=>x.name), 'עזור לארנב להגיע לגזר', 'הארנב הגיע לגזר! כל הכבוד!', 'אי אפשר לעבור דרך השיח', 'בחר צבע וצבע את הציור', 'איזה ציור יפה!', 'בוא נחבר הברות', 'לחץ על ההברות לפי הסדר', 'מה יוצא ביחד?', 'נסה לקרוא את המילים', 'לחץ על מילה כדי לשמוע', 'איפה כתוב', 'נכון! כאן כתוב', 'כאן כתוב', 'בחר כמה חלקים בפאזל', 'גרור כל חלק למקום שלו', 'הפאזל מוכן! כל הכבוד!', 'בחר כמה קלפים', 'מצא זוגות של חיות', 'מצאת את כל הזוגות!', ...MEM_ANIMALS.map(x=>x[1]), ...RS_LINES, ...FOODS.flatMap(f=>[1,2,3,4,5].map(n=>countPhrase(f, n))), ...FOODS.map(f=>f.pl), ...WARDROBE_CATS.map(c=>c[2]), ...W_ITEMS.filter(x=>x.price).map(x=>x.name)]; }
 function voiceCatalog(){
   const N = S.childName, Mc = S.mascot;
   const he = arr => arr.map(t=>({t, lang:'he'}));
@@ -3314,7 +3575,7 @@ function restoreBackup(){
       const d = JSON.parse(await f.text());
       if(!d || !['liam-island-voice','liam-island-full'].includes(d.app) || !Array.isArray(d.items)) throw new Error('bad');
       if(d.app==='liam-island-full'){
-        Object.assign(S, d.S||{}); P = Object.assign(P, d.P||{}); save(); setTitles();
+        Object.assign(S, d.S||{}); P = Object.assign(P, d.P||{}); migrateP(); save(); setTitles();
         try{ localStorage.setItem(NB_KEY, JSON.stringify(d.notebook||[])); localStorage.setItem('liam-art-v1', JSON.stringify(d.art||[])); }catch(e){}
         renderDecor(false);
       }
