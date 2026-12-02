@@ -62,9 +62,8 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .dudu svg{width:100%;height:100%;overflow:visible}
 .dudu .d-body{animation:bob 2.6s ease-in-out infinite;transform-origin:100px 210px}
 .dudu .d-eyes{animation:blink 4.5s infinite;transform-origin:100px 82px}
-.dudu .d-arm{transform-origin:150px 158px;animation:wave 1.6s ease-in-out infinite}
+.dudu .d-arm{transform-origin:142px 152px;animation:wave 1.6s ease-in-out infinite}
 .dudu.talk .d-head{animation:nod .35s ease-in-out infinite alternate;transform-origin:100px 140px}
-.dudu .d-talk{opacity:0}
 .dudu.talk .d-mouth{opacity:0}
 .dudu.talk .d-talk{opacity:1;transform-origin:100px 114px;animation:jaw .95s linear infinite}
 @keyframes jaw{0%{transform:scaleY(.2)}10%{transform:scaleY(1)}20%{transform:scaleY(.35)}31%{transform:scaleY(1.15)}42%{transform:scaleY(.25)}50%{transform:scaleY(.8)}60%{transform:scaleY(.15)}70%{transform:scaleY(1.05)}80%{transform:scaleY(.45)}90%{transform:scaleY(.9)}100%{transform:scaleY(.2)}}
@@ -1333,7 +1332,7 @@ const WARDROBE = {
     wand:`<path d="M170 122 L194 70" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M196 52 l5 10 11 1 -8 8 2 11 -10 -5 -10 5 2 -11 -8 -8 11 -1z" fill="#ffd23f" stroke="#c98a00" stroke-width="2"/>`,
     flower:`<path d="M174 120 Q180 96 184 76" stroke="#3f9b3b" stroke-width="4" fill="none"/>` + [0,1,2,3,4].map(i=>{ const a = i*Math.PI*2/5 - Math.PI/2; return `<circle cx="${(186+Math.cos(a)*8).toFixed(1)}" cy="${(68+Math.sin(a)*8).toFixed(1)}" r="6.5" fill="#ff5d8f" stroke="${OL}" stroke-width="1.5"/>`; }).join('') + `<circle cx="186" cy="68" r="5" fill="#ffd23f"/>`,
     lollipop:`<path d="M176 120 L184 76" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="186" cy="60" r="17" fill="#ff5d8f" stroke="${OL}" stroke-width="2.5"/><path d="M186 60 m-10 0 a10 10 0 1 0 10 -10 a6 6 0 1 0 6 6" fill="none" stroke="#fff" stroke-width="3"/>`,
-    teddy:`<circle cx="172" cy="84" r="6" fill="#c58b4a" stroke="${OL}" stroke-width="1.5"/><circle cx="196" cy="84" r="6" fill="#c58b4a" stroke="${OL}" stroke-width="1.5"/><circle cx="184" cy="96" r="15" fill="#c58b4a" stroke="${OL}" stroke-width="2"/><ellipse cx="184" cy="101" rx="7" ry="5" fill="#f2d3ae"/><circle cx="179" cy="93" r="2" fill="${OL}"/><circle cx="189" cy="93" r="2" fill="${OL}"/><circle cx="184" cy="99" r="2" fill="${OL}"/>`,
+    teddy:`<g transform="translate(-8 6)"><circle cx="172" cy="84" r="6" fill="#c58b4a" stroke="${OL}" stroke-width="1.5"/><circle cx="196" cy="84" r="6" fill="#c58b4a" stroke="${OL}" stroke-width="1.5"/><circle cx="184" cy="96" r="15" fill="#c58b4a" stroke="${OL}" stroke-width="2"/><ellipse cx="184" cy="101" rx="7" ry="5" fill="#f2d3ae"/><circle cx="179" cy="93" r="2" fill="${OL}"/><circle cx="189" cy="93" r="2" fill="${OL}"/><circle cx="184" cy="99" r="2" fill="${OL}"/></g>`,
     umbrella:`<path d="M176 120 L182 24" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><path d="M140 30 Q182 -16 224 30 Q210 22 196 30 Q182 22 168 30 Q154 22 140 30 Z" fill="#3b9bff" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`,
     flag:`<path d="M176 122 L176 48" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><path d="M176 50 L214 62 L176 76 Z" fill="#ff5d8f" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`,
   },
@@ -1377,7 +1376,7 @@ function duduSVG(o){
   ${(!sh || SHIRT_KEEPS_BELLY[o.shirt]) ? `<ellipse cx="100" cy="184" rx="31" ry="26" fill="${f.light}"/>` : ''}${sh ? sh : CURLS(f.line || f.dark, CURL_BODY)}
   <ellipse cx="72" cy="208" rx="18" ry="11" fill="${f.feet}"${L}/><ellipse cx="128" cy="208" rx="18" ry="11" fill="${f.feet}"${L}/>${g('feet')}
   <ellipse cx="52" cy="170" rx="14" ry="25" fill="${f.dark}" transform="rotate(20 52 170)"${L}/>
-  <g class="d-arm"><ellipse cx="160" cy="138" rx="14" ry="26" fill="${f.dark}" transform="rotate(-35 160 138)"${L}/>${g('hand')}</g>
+  <g class="d-arm"><ellipse cx="156" cy="131" rx="14" ry="27" fill="${f.dark}" transform="rotate(36 156 131)"${L}/>${g('hand')}</g>
   <g class="d-head">
     <circle cx="54" cy="46" r="27" fill="${f.dark}"${L}/><circle cx="54" cy="46" r="14" fill="${f.inner}"/>
     <circle cx="146" cy="46" r="27" fill="${f.dark}"${L}/><circle cx="146" cy="46" r="14" fill="${f.inner}"/>
@@ -1389,7 +1388,7 @@ function duduSVG(o){
     <rect x="87" y="93" width="26" height="16" rx="6" fill="#1c1818"/><path d="M90 96 H110 M90 100 H110 M90 104 H110" stroke="#2f2a2a" stroke-width="1.2"/><ellipse cx="94" cy="97" rx="3.5" ry="2" fill="#fff" opacity=".25"/>
     <path d="M100 109 V115" stroke="#1c1818" stroke-width="2" stroke-linecap="round"/>
     <path class="d-mouth" d="M91 115 Q100 122 109 115" fill="none" stroke="#1c1818" stroke-width="2.4" stroke-linecap="round"/>
-    <g class="d-talk"><path d="M89 114 Q100 112 111 114 Q109 128 100 128 Q91 128 89 114Z" fill="#3a1717" stroke="#1c1818" stroke-width="1.5"/><ellipse cx="100" cy="123.5" rx="5.5" ry="3" fill="#ff7f91"/></g>
+    <g class="d-talk" opacity="0"><path d="M89 114 Q100 112 111 114 Q109 128 100 128 Q91 128 89 114Z" fill="#3a1717" stroke="#1c1818" stroke-width="1.5"/><ellipse cx="100" cy="123.5" rx="5.5" ry="3" fill="#ff7f91"/></g>
     ${g('face')}${g('glasses')}${g('hat')}
   </g>
   ${neck ? neck : tie}
