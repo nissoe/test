@@ -202,6 +202,11 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .zone-cards.many .game-card{width:200px;height:228px}
 .zone-cards.many .game-card .big{font-size:90px}
 .zone-cards.many .game-card .name{font-size:22px}
+.w-switch{position:absolute;left:14px;top:452px;display:flex;gap:8px;direction:rtl}
+.w-pick{width:96px;height:100px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;--c:#fff}
+.w-pick span{font-size:40px;font-family:var(--emoji);line-height:1}
+.w-pick small{font:800 16px var(--font-display)}
+.w-pick.on{--c:var(--grape);--cd:var(--grape-d);color:#fff;transform:translateY(4px)}
 .stage-chip{position:absolute;top:14px;right:18px;font:800 18px var(--font-display);color:var(--grape);background:#f1ecff;border-radius:12px;padding:5px 12px;pointer-events:none}
 .t-ghost{fill:none;stroke:#e9e3ff;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
 .t-free{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
@@ -293,7 +298,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .tr-next{font:700 13px var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--ink-soft)}
 .decor.spin-slow{animation:spinWheel 14s linear infinite}
 @keyframes spinWheel{to{rotate:360deg}}
-.coin-pill{left:990px;top:30px;height:60px;min-width:150px;padding:0 18px;border-radius:30px;background:#fff;box-shadow:0 6px 0 #e9d48a,0 10px 20px rgba(43,35,80,.15);display:flex;align-items:center;justify-content:center;gap:6px;font:900 30px var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--ink);direction:ltr;pointer-events:none}
+.coin-pill{left:196px;top:26px;height:60px;min-width:150px;padding:0 18px;border-radius:30px;background:#fff;box-shadow:0 6px 0 #e9d48a,0 10px 20px rgba(43,35,80,.15);display:flex;align-items:center;justify-content:center;gap:6px;font:900 30px var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--ink);direction:ltr;pointer-events:none}
 .coin-pill b{font:900 30px var(--font-display)}
 .cele-box{display:flex;flex-direction:column;align-items:center}
 .cele-stars{display:flex;gap:16px;font-size:64px;font-family:var(--emoji);margin-bottom:10px;direction:ltr}
@@ -1832,7 +1837,7 @@ function writeStage(item){
 function writeResult(item, stage, stars){
   if(S.writeMode!=='auto') return;
   P.write = P.write || {}; const k = item.kind+':'+item.ch; const w = P.write[k] = P.write[k] || {stage:0, wins:0, lows:0};
-  if(stars >= 2){ w.wins++; w.lows = 0; if(w.wins >= 2 && w.stage < 2){ w.stage++; w.wins = 0; } }
+  if(stars >= 2){ w.wins++; w.lows = 0; if(w.wins >= (w.stage===0 ? 1 : 2) && w.stage < 2){ w.stage++; w.wins = 0; } }
   else { w.lows++; w.wins = 0; if(w.lows >= 2 && w.stage > 0){ w.stage--; w.lows = 0; } }
   save();
 }
@@ -1886,7 +1891,7 @@ GAMES.trace = {
   },
   question(ctx, tok){
     const item = ctx.data.queue[ctx.q];
-    const stage = writeStage(item);
+    const stage = (P.writePick != null) ? P.writePick : writeStage(item);
     if(stage > 0) return freeWrite(ctx, tok, item, stage);
     const tol = {easy:12, medium:9, precise:6.5}[S.traceTol] || 9;
     const BOX = 560, VB0 = -5, VBS = 110;
@@ -1987,7 +1992,7 @@ GAMES.trace = {
       }
       requestAnimationFrame(demoLoop);
     })();
-    writeCard(item, 0);
+    writeCard(item, 0); writeSwitch(ctx, 0);
     paper.appendChild(h(`<div class="stage-chip">✏️ ${WRITE_STAGES[0]}</div>`));
     const again = h(`<button class="toy side-btn" style="top:200px" aria-label="להתחיל מחדש">🔁</button>`);
     again.addEventListener('click', ()=>{ if(!ctx.alive(tok)) return; sfx.tap(); area.innerHTML=''; ctx.token++; ctx.g.question(ctx, ctx.token); });
@@ -1999,6 +2004,21 @@ GAMES.trace = {
   }
 };
 
+const WRITE_PICKS = [['🛤️','עם קו','כתיבה עם קו'], ['👻','עם צל','כתיבה חופשית'], ['✍️','לבד','כתיבה לבד']];
+function writeSwitch(ctx, cur){
+  const box = h(`<div class="w-switch" role="group" aria-label="איך לכתוב"></div>`);
+  WRITE_PICKS.forEach(([ic, label, said], m)=>{
+    const b = h(`<button class="toy w-pick ${m===cur?'on':''}" aria-pressed="${m===cur}"><span>${ic}</span><small>${label}</small></button>`);
+    b.addEventListener('click', ()=>{
+      if(m === cur) return;
+      P.writePick = m; save(); sfx.tap();
+      area.innerHTML = ''; ctx.token++; ctx.g.question(ctx, ctx.token);
+      sayAside([[said,'he']], true);
+    });
+    box.appendChild(b);
+  });
+  area.appendChild(box);
+}
 function writeCard(item, stage){
   let inner;
   const model = stage===2 ? `<div class="model" dir="${item.kind==='en'?'ltr':'rtl'}">${item.ch}</div>` : '';
@@ -2083,7 +2103,7 @@ function freeWrite(ctx, tok, item, stage){
     await sayList([[words,'he']]);
     if(ctx.alive(tok)) ctx.solved(600);
   }
-  writeCard(item, stage);
+  writeCard(item, stage); writeSwitch(ctx, stage);
   const again = h(`<button class="toy side-btn" style="top:150px" aria-label="למחוק ולכתוב שוב">🔁</button>`);
   again.addEventListener('click', ()=>{ if(done) return; sfx.tap(); strokes = []; gInk.innerHTML = ''; praised.fill(false); doneBtn.classList.remove('ready'); clearTimeout(autoT); });
   const doneBtn = h(`<button class="toy side-btn done-btn" style="top:300px" aria-label="סיימתי">✓</button>`);
@@ -3020,7 +3040,7 @@ function voiceCatalog(){
     {id:'numbers', name:'מספרים', items: Array.from({length:41},(_,i)=>({t:String(i), lang:'he'}))},
     {id:'newgames', name:'משחקים חדשים', items: he(NEW_LINES())},
     {id:'syllables', name:'הברות ומילים', items: (()=>{ const out = []; SYL_WORDS.forEach(([sy])=>{ sy.forEach(x=>out.push({t:x, lang:'hes', label:x})); out.push({t:sy.join(''), lang:'he', label:sy.join('')}); }); SHORT_WORDS.forEach(([w])=>out.push({t:w, lang:'he', label:w})); return out; })()},
-    {id:'album', name:'מדבקות', items: [{t:'מדבקה נוצצת!', lang:'he'}, {t:'יש לך מדבקות חדשות להדביק!', lang:'he'}, {t:'הדבק את המדבקה במקום שלה', lang:'he'}, {t:'בוא נדביק אותה באלבום', lang:'he'}, {t:'מצאת את המקום!', lang:'he'}, {t:'איפה המקום שלה?', lang:'he'}, {t:'המדבקה הזאת שייכת לעמוד אחר', lang:'he'}, {t:'עלית שלב!', lang:'he'}, {t:'זכית במדליה!', lang:'he'}, {t:'בוא נקנה משהו לדודו', lang:'he'}, {t:'לחץ שוב כדי לקנות', lang:'he'}, {t:'אין מספיק מטבעות עדיין', lang:'he'}, {t:'איזה יופי!', lang:'he'}, {t:'איזה יופי! זה כבר באי', lang:'he'}, {t:'קיבלת מטבעות!', lang:'he'}, {t:'השלמת עמוד באלבום!', lang:'he'}, {t:'תיבת הפתעה! לחץ לפתוח', lang:'he'}, {t:'קיבלת מדבקה חדשה!', lang:'he'}, {t:`כל הכבוד ${N}!`, lang:'he'}, {t:'יש לך', lang:'he'}, {t:'מדבקות! כל הכבוד', lang:'he'}, {t:'עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!', lang:'he'}, {t:`כל הכבוד ${N}! קיבלת מדבקה חדשה!`, lang:'he'}, {t:'ובפעם הבאה, זה יהיה קצת יותר מאתגר!', lang:'he'}]},
+    {id:'album', name:'מדבקות', items: [{t:'כתיבה עם קו', lang:'he'}, {t:'כתיבה חופשית', lang:'he'}, {t:'כתיבה לבד', lang:'he'}, {t:'מדבקה נוצצת!', lang:'he'}, {t:'יש לך מדבקות חדשות להדביק!', lang:'he'}, {t:'הדבק את המדבקה במקום שלה', lang:'he'}, {t:'בוא נדביק אותה באלבום', lang:'he'}, {t:'מצאת את המקום!', lang:'he'}, {t:'איפה המקום שלה?', lang:'he'}, {t:'המדבקה הזאת שייכת לעמוד אחר', lang:'he'}, {t:'עלית שלב!', lang:'he'}, {t:'זכית במדליה!', lang:'he'}, {t:'בוא נקנה משהו לדודו', lang:'he'}, {t:'לחץ שוב כדי לקנות', lang:'he'}, {t:'אין מספיק מטבעות עדיין', lang:'he'}, {t:'איזה יופי!', lang:'he'}, {t:'איזה יופי! זה כבר באי', lang:'he'}, {t:'קיבלת מטבעות!', lang:'he'}, {t:'השלמת עמוד באלבום!', lang:'he'}, {t:'תיבת הפתעה! לחץ לפתוח', lang:'he'}, {t:'קיבלת מדבקה חדשה!', lang:'he'}, {t:`כל הכבוד ${N}!`, lang:'he'}, {t:'יש לך', lang:'he'}, {t:'מדבקות! כל הכבוד', lang:'he'}, {t:'עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!', lang:'he'}, {t:`כל הכבוד ${N}! קיבלת מדבקה חדשה!`, lang:'he'}, {t:'ובפעם הבאה, זה יהיה קצת יותר מאתגר!', lang:'he'}]},
     {id:'colors', name:'צבעים', items: COLORS.flatMap(c=>[{t:c.he, lang:'he'}, {t:`פוצץ את הבלונים ה${c.pl}!`, lang:'he'}])},
     {id:'words', name:'מילים לקריאה', items: HE_WORDS.map(w=>({t:w[2]||w[0], lang:'he', label:`${w[1]}  ${w[0]}`}))},
     {id:'english', name:'English', items: [...EN.flatMap(l=>[{t:l.ch, lang:'en'}, {t:`${l.ch} is for ${l.word}`, lang:'en'}]), ...COLORS.map(c=>({t:c.en, lang:'en'})), ...EN_WORDS.map(w=>({t:w[0].toLowerCase(), lang:'en', label:`${w[1]}  ${w[0]}`}))]},
@@ -3247,7 +3267,7 @@ const LEARN = [
   {k:'mathMax', label:'חשבון: התוצאה הכי גדולה', opts:[[5,'5'],[10,'10'],[20,'20']]},
   {k:'mathSub', label:'פעולות חשבון', opts:[[false,'רק חיבור'],[true,'חיבור וחיסור']]},
   {k:'traceSets', label:'מה כותבים במשחק הכתיבה', multi:true, opts:[['he','אותיות בעברית'],['en','English ABC'],['num','מספרים 0–9']]},
-  {k:'writeMode', label:'כתיבה: שלב', opts:[['auto','אוטומטי'],['guided','מונחה'],['ghost','עם צל'],['memory','לבד']], sub:'מונחה: הקו נתפס רק בכיוון הנכון. עם צל: כותבים חופשי על אות חלשה. לבד: דף ריק. באוטומטי כל אות עולה שלב כשהוא מצליח.'},
+  {k:'writeMode', onChange:()=>{ P.writePick = null; save(); }, label:'כתיבה: שלב', opts:[['auto','אוטומטי'],['guided','מונחה'],['ghost','עם צל'],['memory','לבד']], sub:'ליאם יכול גם לבחור בעצמו בכפתורים שבמשחק. מונחה: הקו נתפס רק בכיוון הנכון. עם צל: כותבים חופשי על אות חלשה. לבד: דף ריק. באוטומטי כל אות עולה שלב כשהוא מצליח.'},
   {k:'traceTol', label:'כמה מדויק צריך לכתוב', opts:[['easy','סלחני'],['medium','בינוני'],['precise','מדויק']], sub:'במצב מדויק האצבע צריכה להישאר קרוב לקו המנוקד'},
   {k:'huntLang', label:'מוצאים אותיות: שפה', opts:[['he','עברית'],['en','English'],['both','שתיהן']]},
   {k:'readLang', label:'קריאה: שפה', opts:[['he','עברית'],['en','English'],['both','שתיהן']]},
