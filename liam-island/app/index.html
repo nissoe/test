@@ -414,6 +414,21 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
 .gift-text{font:900 54px var(--font-display);font-family:var(--font-display),var(--emoji);color:#fff;-webkit-text-stroke:6px var(--grape);paint-order:stroke fill;margin-top:20px}
 .shiny-em{filter:drop-shadow(0 0 12px #ffe066)}
 .album-tabs{position:absolute;left:30px;top:20px;display:flex;gap:10px;direction:rtl}
+#scr-album .album-tabs{left:24px;gap:8px}
+#scr-album .album-tab{padding:11px 14px;font-size:19px}
+#scr-album .album-tab .new-badge{top:-18px;left:50%;transform:translateX(-50%) rotate(-6deg);font-size:13px;padding:4px 8px}
+#scr-album .album-head{left:560px;right:110px;font-size:50px}
+.album-grid.all{display:block;left:40px;width:1200px;top:92px;height:620px}
+.col-sum{text-align:center;font:900 32px var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--grape);margin:0 0 8px}
+.col-sum b{color:var(--coral);font-size:40px}
+.col-sum span{color:#c98a00;margin-right:14px}
+.col-row{display:flex;align-items:center;gap:10px;height:62px;margin-bottom:5px;direction:rtl;background:color-mix(in srgb,var(--pc) 14%,#fff);border-radius:20px;padding:0 10px;box-shadow:0 4px 0 color-mix(in srgb,var(--pc) 30%,#fff)}
+.col-name{width:120px;flex:none;font:900 19px/1.05 var(--font-display);font-family:var(--font-display),var(--emoji);color:var(--pc);text-align:center}
+.col-name small{display:block;font-size:15px;opacity:.8}
+.col-items{display:flex;gap:4px;align-items:center;flex:1;justify-content:space-between}
+.col-st{width:60px;height:60px;display:grid;place-items:center;font-size:46px;font-family:var(--emoji);filter:drop-shadow(0 3px 3px rgba(0,0,0,.2));cursor:pointer}
+.col-st.miss{filter:grayscale(1) brightness(0) opacity(.08);cursor:default}
+.col-st.shiny{filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 2px #fff3b0);animation:shine2 1.8s ease-in-out infinite}
 .album-tab{padding:12px 18px;font:800 21px var(--font-display);font-family:var(--font-display),var(--emoji);--c:#fff}
 .album-tab.on{--c:var(--grape);--cd:var(--grape-d);color:#fff}
 .album-grid.stickers{display:block;left:120px;width:1040px;top:110px}
@@ -1416,7 +1431,7 @@ refreshDudus();
 /* =========================================================
    "NEW" BADGES: shown on anything added recently, until its first tap
    ========================================================= */
-const NEW_FEATURES = ['game:restaurant', 'shop:more', 'shopcat:face', 'shopcat:neck', 'shopcat:hand', 'shopcat:shirt', 'shopcat:feet', 'shopcat:fur', 'game:puzzle', 'game:memory', 'album:book', 'shop', 'album:trophies', 'album:pages', 'game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
+const NEW_FEATURES = ['album:all', 'game:restaurant', 'shop:more', 'shopcat:face', 'shopcat:neck', 'shopcat:hand', 'shopcat:shirt', 'shopcat:feet', 'shopcat:fur', 'game:puzzle', 'game:memory', 'album:book', 'shop', 'album:trophies', 'album:pages', 'game:trace', 'tab:notebook', 'game:dots', 'game:maze', 'game:color', 'album:art', 'game:syllables', 'game:readpage', 'tab:report'];
 function trackMix(a, b){ if(!a || !b || a===b) return; P.mix = P.mix || {}; const k = a + '|' + b; P.mix[k] = (P.mix[k]||0) + 1; save(); }
 /* practice weight: new and often-missed items come up more, mastered ones less */
 function itemWeight(key){
@@ -1582,7 +1597,7 @@ function goMap(first=false){
   $$('.station').forEach((b,i)=>{ b.style.animationDelay = (i*90)+'ms'; retrigger(b,'enter'); });
   if(timeUp()){ showSleep(); return; }
   updateCoins(false); $('#btnShop').querySelector('.new-badge')?.remove(); if(isNew('shop') || isNew('shop:more')) $('#btnShop').insertAdjacentHTML('beforeend', newBadge());
-  $('#btnAlbum').querySelector('.new-badge')?.remove(); if(isNew('album:pages') || isNew('album:trophies') || isNew('album:book')) $('#btnAlbum').insertAdjacentHTML('beforeend', newBadge());
+  $('#btnAlbum').querySelector('.new-badge')?.remove(); if(isNew('album:pages') || isNew('album:trophies') || isNew('album:book') || isNew('album:all')) $('#btnAlbum').insertAdjacentHTML('beforeend', newBadge());
   const newest = renderDecor(true);
   if(!first && P.giftDay !== today() && Object.keys(P.stats||{}).length){ setTimeout(dailyGift, newest ? 2600 : 700); }
   if(newest){
@@ -1703,7 +1718,7 @@ function renderTrophies(g){
     g.appendChild(h(`<div class="tr-card" style="--zc:${z ? z.c : '#8b5cf6'}"><div class="tr-medal ${t<0?'none':''}">${t >= 0 ? MEDALS[t].e : '🏅'}</div><div class="tr-icon">${gm.icon}</div><div class="tr-name">${gm.name}</div><div class="tr-stage">שלב ${st} · ${'⭐'.repeat(best)}</div><div class="tr-bar"><i style="width:${pct}%"></i></div><div class="tr-next">${next ? `עוד ${next.at - done} ל${next.e}` : 'הכי גבוה! 💎'}</div></div>`));
   });
 }
-const ALBUM_TABS = [['stickers','📒 מדבקות'], ['trophies','🏆 גביעים'], ['art','🖼️ ציורים']];
+const ALBUM_TABS = [['stickers','📒 מדבקות'], ['all','✨ האוסף שלי'], ['trophies','🏆 גביעים'], ['art','🖼️ ציורים']];
 function renderAlbum(){
   const g = $('#albumGrid'); g.innerHTML = '';
   const tabs = $('#albumTabs'); tabs.innerHTML = '';
@@ -1716,6 +1731,7 @@ function renderAlbum(){
   $('#albumHead').textContent = albumView==='art' ? 'הציורים שלי' : albumView==='trophies' ? 'חדר הגביעים' : 'המדבקות שלי';
   g.className = 'album-grid ' + albumView;
   if(albumView==='trophies'){ renderTrophies(g); return; }
+  if(albumView==='all'){ renderCollection(g); return; }
   if(albumView==='art'){
     const a = artLoad();
     if(!a.length) g.appendChild(h(`<div class="art-empty">עוד אין ציורים. בספריית החוברות יש דף צביעה 🎨</div>`));
@@ -1750,6 +1766,24 @@ function spotOf(st, shiny){
   return P.spots[k];
 }
 function placedList(){ return [...(P.placed||[]).map(st=>({st, shiny:false})), ...(P.placedShiny||[]).map(st=>({st, shiny:true}))]; }
+/* "my collection": every sticker Liam has won, one shelf per theme, without the book */
+function renderCollection(g){
+  const own = new Set(P.stickers), sh = new Set(P.shiny||[]);
+  const n = P.stickers.length, ns = sh.size;
+  g.appendChild(h(`<div class="col-sum">🎉 אספת <b>${n}</b> מדבקות!${ns ? ` <span>✨ ${ns} נוצצות</span>` : ''}</div>`));
+  STICKER_PAGES.forEach(pg=>{
+    const got = pg.items.filter(x=>own.has(x)).length;
+    const row = h(`<div class="col-row" style="--pc:${pg.c}"><div class="col-name">${pg.name}<small>${got}/16${got===16 ? ' 🏅' : ''}</small></div><div class="col-items"></div></div>`);
+    pg.items.forEach(x=>{
+      const has = own.has(x), shiny = sh.has(x);
+      const el = h(`<div class="col-st ${has ? '' : 'miss'} ${shiny ? 'shiny' : ''}">${x}</div>`);
+      if(has) el.addEventListener('click', ()=>{ retrigger(el, 'boing'); sfx.pop(); const c = centerOf(el); burst(c.x, c.y, shiny ? ['✨','🌟'] : ['✨','⭐'], shiny ? 10 : 6); });
+      row.querySelector('.col-items').appendChild(el);
+    });
+    g.appendChild(row);
+  });
+  sayList(n ? [['יש לך','he'],[String(n),'he'],['מדבקות! כל הכבוד','he']] : [['עוד אין מדבקות. בוא נשחק ונרוויח מדבקה!','he']]);
+}
 function bookPage(pg, side, num){
   const page = h(`<div class="bk-page ${side}" data-side="${side}" style="--pc:${pg.c};background:${PAGE_BG[pg.id]}"><div class="bk-deco">${PAGE_DECO[pg.id]}</div>${side==='r' ? `<div class="bk-title">${pg.name}</div>` : ''}<div class="bk-num">${num}</div></div>`);
   placedList().forEach(it=>{
@@ -1780,12 +1814,12 @@ function renderBook(g, turn){
   const list = trayList();
   const tray = h(`<div class="bk-tray"><div class="tray-label">📨 ${list.length ? `מדבקות להדבקה: ${list.length}` : 'כל המדבקות בפנים!'}</div><div class="tray-items"></div></div>`);
   view.appendChild(tray);
-  list.slice(0, 9).forEach(it=>{
+  list.slice(0, 8).forEach(it=>{
     const t = h(`<div class="tray-st ${it.shiny?'shiny':''}">${it.st}</div>`);
     t.addEventListener('pointerdown', e=>dragSticker(e, it, t));
     tray.querySelector('.tray-items').appendChild(t);
   });
-  if(list.length > 9) tray.querySelector('.tray-items').appendChild(h(`<div class="tray-more">+${list.length-9}</div>`));
+  if(list.length > 8) tray.querySelector('.tray-items').appendChild(h(`<div class="tray-more">+${list.length-8}</div>`));
   if(turn) animateTurn(book, turn);
 }
 function flipTo(i, dir){ if(i === albumPage) return; sfx.tap(); tone(300,.18,'sine',.08,0,700); albumPage = i; const g = $('#albumGrid'); const old = g.querySelector('.book'); const oldPage = old && old.querySelector(dir > 0 ? '.bk-page.l' : '.bk-page.r'); g.innerHTML = ''; renderBook(g, dir); if(oldPage) turnOver(oldPage, dir); }
