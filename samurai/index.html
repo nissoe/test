@@ -1697,7 +1697,7 @@ function mainMenu(){
     <button class="mbtn" id="mSet"><span class="ic">⚙️</span><span>הגדרות וסקינים<small>${skinOf().name}</small></span></button>
     <button class="mbtn" id="mStats"><span class="ic">📊</span><span>סטטיסטיקה<small>${st.wins} ניצחונות · רצף ${st.streak}</small></span></button>
   </div>
-  <button class="link" id="mHelp">❔ איך משחקים</button> <a class="link" href="privacy.html" style="text-decoration:none">🔒 פרטיות</a> <button class="link" id="mShare">📤 שתף</button>`,()=>{
+  <button class="link" id="mHelp">❔ איך משחקים</button> <a class="link" href="privacy.html" style="text-decoration:none">🔒 פרטיות</a> <button class="link" id="mShare">📤 שתף</button> <span class="link" style="opacity:.55;pointer-events:none">גרסה 1.4</span>`,()=>{
     $('mShare').onclick=()=>shareGame(); $('mOnline').onclick=()=>onlineMenu();
     $('mQuick').onclick=()=>quickMenu(); $('mCamp').onclick=()=>campMenu(); $('mChar').onclick=()=>charMenu(); $('mHot').onclick=hotMenu; 
     $('mSet').onclick=()=>settingsMenu(); $('mStats').onclick=()=>statsMenu(); $('mHelp').onclick=()=>showMenu(helpHTML()+`<button class="btn ghost back" id="bk">חזרה</button>`,()=>{ $('bk').onclick=mainMenu; });
@@ -2006,7 +2006,12 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 if(!canFS) $('rotBtn').style.display='none';
 
 /* ---------- boot ---------- */
-if('serviceWorker' in navigator && location.protocol!=='file:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+if('serviceWorker' in navigator && location.protocol!=='file:'){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    const chk=()=>reg.update().catch(()=>{}); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') chk(); }); setInterval(chk,30*60*1000);
+  }).catch(()=>{});
+  let reloaded=false; const hadCtl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!hadCtl||reloaded) return; reloaded=true; const safe=()=>!!document.querySelector('#menu.show')||!document.getElementById('splash').classList.contains('hide')||!!document.querySelector('#loading:not(.hide)');
+    const go=()=>{ if(safe()) location.reload(); else setTimeout(go,1500); }; go(); }); }
 await loadImages();
 try{ await Promise.race([Promise.all([document.fonts.load('60px "Gveret Levin"','אבן נייר מספריים דגל מלכודת'),document.fonts.load('60px "Suez One"','אבן')]),sleep(3500)]); }catch(e){}
 texCache.clear();
