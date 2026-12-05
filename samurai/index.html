@@ -16,7 +16,9 @@
 <meta name="description" content="קרב הסמוראים — אבן, נייר ומספריים על לוח בתלת-ממד. 50 שלבים, 10 צבאות לפתיחה, לוחות מיוחדים, שני שחקנים ובליץ.">
 <style>
 :root{--me:#1f7bff;--ai:#ff2e3c;--gold:#ffc83a;--ink:#fbf4e8;
-  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+/* landscape: keep everything clear of the notch, the camera and the rounded corners, like video apps do */
+@media (orientation:landscape) and (max-height:600px){:root{--st:max(env(safe-area-inset-top,0px),10px);--sb:max(env(safe-area-inset-bottom,0px),14px);--sl:max(env(safe-area-inset-left,0px),32px);--sr:max(env(safe-area-inset-right,0px),32px)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1428;overscroll-behavior:none}
 body{font-family:'Fredoka','Rubik',system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
@@ -49,7 +51,7 @@ h1 small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing
 .banner .bx{display:inline-block;padding:10px 22px 12px;border-radius:20px}
 .banner h2{margin:0;font-size:38px;font-weight:900;color:var(--gold);text-shadow:0 4px 0 #5a3a0a,0 0 24px rgba(242,193,78,.5)}
 .banner p{margin:6px 0 0;font-size:19px;font-weight:700;text-shadow:0 2px 8px #000}
-.pick{position:fixed;left:0;right:0;bottom:calc(var(--sb) + 22px);display:none;justify-content:center;gap:14px;z-index:9}
+.pick{position:fixed;left:var(--sl);right:var(--sr);bottom:calc(var(--sb) + 22px);display:none;justify-content:center;gap:14px;z-index:9}
 .pick.show{display:flex;animation:up .35s cubic-bezier(.3,1.5,.5,1)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 .pick button{width:88px;height:88px;border-radius:24px;border:4px solid var(--me);background:#fff;display:grid;place-items:center;box-shadow:0 6px 0 #1a3a8a,0 10px 24px rgba(0,0,0,.4)}
@@ -59,7 +61,7 @@ h1 small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing
 .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .toast.gold{color:var(--gold);text-shadow:0 4px 0 #5a3a0a,0 0 26px rgba(242,193,78,.55)}
 /* cards */
-.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;padding:16px;justify-content:center;background:rgba(8,5,14,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;padding:calc(var(--st) + 8px) calc(var(--sr) + 8px) calc(var(--sb) + 8px) calc(var(--sl) + 8px);justify-content:center;background:rgba(8,5,14,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ov.show{display:flex}
 .card{width:100%;max-width:520px;background:linear-gradient(170deg,#2c2442,#18122a);border:1px solid rgba(255,255,255,.15);border-radius:26px;padding:20px;max-height:88vh;overflow:auto;animation:sheet .4s cubic-bezier(.2,1.4,.4,1);box-shadow:0 30px 70px rgba(0,0,0,.6)}
 @keyframes sheet{from{transform:scale(.8);opacity:0}}
@@ -84,19 +86,19 @@ h1 small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing
 #fsBtn{display:none}
 .fs-ok #fsBtn{display:grid}
 @media (orientation:landscape) and (max-height:540px){
-  .top{grid-template-columns:auto 1fr auto;grid-template-areas:"t p b" "m m m";padding:calc(var(--st) + 6px) calc(env(safe-area-inset-right,0px) + 12px) 10px calc(env(safe-area-inset-left,0px) + 12px)}
+  .top{grid-template-columns:auto 1fr auto;grid-template-areas:"t p b" "m m m";padding:calc(var(--st) + 6px) calc(var(--sr) + 12px) 10px calc(var(--sl) + 12px)}
   h1{font-size:17px} h1 small{font-size:10px;margin-top:2px}
   .top .pills{margin-top:0;justify-content:center;gap:10px}
   .pill{padding:5px 11px;font-size:12px}
   .ibtn{width:36px;height:36px;font-size:16px;border-radius:11px}
   .msg{margin-top:4px;font-size:13px;min-height:18px}
-  .bottom{justify-content:flex-start;padding:10px calc(env(safe-area-inset-right,0px) + 12px) calc(var(--sb) + 8px) calc(env(safe-area-inset-left,0px) + 12px);background:none}
+  .bottom{justify-content:flex-start;padding:10px calc(var(--sr) + 12px) calc(var(--sb) + 8px) calc(var(--sl) + 12px);background:none}
   .btn{font-size:14px;padding:9px 14px;min-height:40px;border-radius:12px}
   .banner h2{font-size:30px} .banner p{font-size:16px}
   .pick button{width:70px;height:70px;border-radius:20px}
   .pick{bottom:calc(var(--sb) + 12px)}
   .toast{font-size:34px}
-  .card{max-height:92vh;padding:14px 18px} .ov{padding:8px}
+  .card{max-height:92vh;padding:14px 18px}
   .card p,.card li{font-size:13.5px;line-height:1.45}
   .legend span{width:40px;height:40px}
 }
@@ -140,7 +142,7 @@ h1 small{font-family:'Fredoka';font-weight:600;color:#ffe9b8;-webkit-text-fill-c
 #rotate{z-index:40}
 #rotate h2{font-size:30px}
 /* splash */
-#splash{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
+#splash{position:fixed;inset:0;z-index:45;padding:var(--st) var(--sr) var(--sb) var(--sl);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
   background:radial-gradient(ellipse at center,rgba(30,10,60,.15),rgba(15,5,35,.75));transition:opacity .5s;padding:20px}
 #splash.hide{opacity:0;pointer-events:none}
 body.pre .ui{opacity:0;pointer-events:none} .ui{transition:opacity .5s}
@@ -153,7 +155,7 @@ body.pre .ui{opacity:0;pointer-events:none} .ui{transition:opacity .5s}
 @media (orientation:landscape) and (max-height:540px){ #splash h1{font-size:64px} #splash .go{padding:12px 30px;font-size:21px;margin-top:10px} .banner h2{font-size:34px} .toast{font-size:40px} }
 
 /* ===== menus ===== */
-#menu{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;padding:calc(var(--st) + 10px) calc(env(safe-area-inset-right,0px) + 14px) calc(var(--sb) + 10px) calc(env(safe-area-inset-left,0px) + 14px);background:radial-gradient(ellipse at center,rgba(25,10,60,.35),rgba(10,4,30,.85))}
+#menu{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;padding:calc(var(--st) + 10px) calc(var(--sr) + 14px) calc(var(--sb) + 10px) calc(var(--sl) + 14px);background:radial-gradient(ellipse at center,rgba(25,10,60,.35),rgba(10,4,30,.85))}
 #menu.show{display:flex}
 .mwrap{width:min(780px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:10px;animation:sheet .35s cubic-bezier(.2,1.4,.4,1);padding:4px 2px 10px;scrollbar-width:none}
 .mwrap::-webkit-scrollbar{display:none}
@@ -258,6 +260,7 @@ body.portrait-ok #rotate{display:none!important}
 .unl span{font-size:44px} .unl small{display:block;font-weight:600} .unl b{font:400 24px 'Suez One'}
 @media (orientation:landscape) and (max-height:540px){ .worlds{grid-template-columns:1fr 1fr} .world{padding:7px 10px} .world .we{font-size:26px} .chars{grid-template-columns:repeat(5,1fr)} .char .ce{font-size:30px} .char{padding:7px 4px} }
 
+.mlinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 18px;margin-top:6px}.mlinks .link{text-decoration:none}.mlinks .ver{opacity:.55;pointer-events:none;font-size:.85em}
 </style>
 <script type="importmap">
 {"imports":{"three":"./three.module.min.js"}}
@@ -950,7 +953,9 @@ function safeRect(){
   const m=$('msg').getBoundingClientRect(); top=m.bottom+4;
   const bs=[...$('controls').children]; if(bs.length){ bot=Math.min(...bs.map(b=>b.getBoundingClientRect().top))-6; }
   if(innerWidth>innerHeight && innerHeight<=540) bot=h-6; // landscape phone: controls sit in a corner
-  return {top:Math.min(top,h*.45), bot:Math.max(bot,h*.55)};
+  const cs=getComputedStyle(document.documentElement), px=v=>{ const d=document.createElement('div'); d.style.cssText='position:fixed;visibility:hidden;width:'+v; document.body.appendChild(d); const r=d.getBoundingClientRect().width; d.remove(); return r; };
+  const side=Math.max(px('var(--sl)'),px('var(--sr)'));
+  return {top:Math.min(top,h*.45), bot:Math.max(bot,h*.55), side};
 }
 const fitPts=[]; for(const x of [-3.95,3.95]) for(const y of [-.45,1.25]) for(const z of [-3.45,3.45]) fitPts.push(new THREE.Vector3(x,y,z));
 function boundsAt(pos,tgt){
@@ -963,7 +968,7 @@ function fitCamera(){
   const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h;
   const portrait=w<h; camera.fov= portrait?54:36; camera.updateProjectionMatrix();
   const dir=new THREE.Vector3(0, portrait?.86:1.02, (typeof viewer!=='undefined'&&viewer==='ai')?-1:1).normalize();
-  const sr=safeRect(); const yt=1-2*sr.top/h, yb=1-2*sr.bot/h, xm=.97;
+  const sr=safeRect(); const yt=1-2*sr.top/h, yb=1-2*sr.bot/h, xm=Math.min(.97,1-2*sr.side/w);
   camera.clearViewOffset();
   const tgt=new THREE.Vector3(0,.3,0); let lo=3,hi=80;
   for(let k=0;k<26;k++){ const mid=(lo+hi)/2; const bb=boundsAt(tgt.clone().addScaledVector(dir,mid),tgt);
@@ -1697,7 +1702,7 @@ function mainMenu(){
     <button class="mbtn" id="mSet"><span class="ic">⚙️</span><span>הגדרות וסקינים<small>${skinOf().name}</small></span></button>
     <button class="mbtn" id="mStats"><span class="ic">📊</span><span>סטטיסטיקה<small>${st.wins} ניצחונות · רצף ${st.streak}</small></span></button>
   </div>
-  <button class="link" id="mHelp">❔ איך משחקים</button> <a class="link" href="privacy.html" style="text-decoration:none">🔒 פרטיות</a> <button class="link" id="mShare">📤 שתף</button> <span class="link" style="opacity:.55;pointer-events:none">גרסה 1.4</span>`,()=>{
+  <div class="mlinks"><button class="link" id="mHelp">❔ איך משחקים</button><a class="link" href="privacy.html">🔒 פרטיות</a><button class="link" id="mShare">📤 שתף</button><span class="link ver">גרסה 1.5</span></div>`,()=>{
     $('mShare').onclick=()=>shareGame(); $('mOnline').onclick=()=>onlineMenu();
     $('mQuick').onclick=()=>quickMenu(); $('mCamp').onclick=()=>campMenu(); $('mChar').onclick=()=>charMenu(); $('mHot').onclick=hotMenu; 
     $('mSet').onclick=()=>settingsMenu(); $('mStats').onclick=()=>statsMenu(); $('mHelp').onclick=()=>showMenu(helpHTML()+`<button class="btn ghost back" id="bk">חזרה</button>`,()=>{ $('bk').onclick=mainMenu; });
