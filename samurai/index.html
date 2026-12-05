@@ -1411,7 +1411,7 @@ async function maybePortal(p){
 }
 async function revealRound(att,def,d,k){
   if(mode!=='online') return;
-  const key=`${d}.${k}`;
+  const key=`${d}_${k}`;
   for(const p of [att,def]) if(ctrl(p.owner)==='local') net.reveal(key,p.type);
   for(const p of [att,def]) if(ctrl(p.owner)==='remote'){ bannerShow('⏳','ממתין ליריב…'); p.type=await net.awaitReveal(key); }
 }
@@ -1419,9 +1419,9 @@ async function rechoose(att,def,d,k){
   if(mode==='hotseat'){ for(const p of [att,def]) p.type=await secretPick(p.owner); return; }
   for(const p of [att,def]) if(ctrl(p.owner)==='ai') p.type=rnd(['R','P','S']);
   const mine=[att,def].find(p=>ctrl(p.owner)==='local');
-  if(mine){ mine.type=await pickWeapon(); if(mode==='online') net.reveal(`${d}.${k}`,mine.type); }
+  if(mine){ mine.type=await pickWeapon(); if(mode==='online') net.reveal(`${d}_${k}`,mine.type); }
   const rem=[att,def].find(p=>ctrl(p.owner)==='remote');
-  if(rem){ bannerShow('⏳','ממתין שהיריב יבחר…'); rem.type=await net.awaitReveal(`${d}.${k}`); }
+  if(rem){ bannerShow('⏳','ממתין שהיריב יבחר…'); rem.type=await net.awaitReveal(`${d}_${k}`); }
 }
 async function doMove(p,r,c){
   const tok=gameToken;
@@ -1692,12 +1692,13 @@ function mainMenu(){
     <button class="mbtn gold" id="mQuick"><span class="ic">⚔️</span><span>משחק מהיר<small>נגד המחשב · 3 רמות קושי</small></span></button>
     <button class="mbtn" id="mCamp"><span class="ic">🏯</span><span>מסע השוגון<small>50 שלבים · ${totalStars()}/150 ⭐</small></span></button>
     <button class="mbtn" id="mChar"><span class="ic">🎭</span><span>דמויות<small>${FACTION_ORDER.filter(factionUnlocked).length}/10 צבאות · ${FACTIONS[save.faction]?FACTIONS[save.faction].emoji:''}</small></span></button>
+    <button class="mbtn" id="mOnline"><span class="ic">🌐</span><span>אונליין<small>מול חבר מטלפון אחר</small></span></button>
     <button class="mbtn" id="mHot"><span class="ic">👥</span><span>שני שחקנים<small>על אותו מכשיר</small></span></button>
     <button class="mbtn" id="mSet"><span class="ic">⚙️</span><span>הגדרות וסקינים<small>${skinOf().name}</small></span></button>
     <button class="mbtn" id="mStats"><span class="ic">📊</span><span>סטטיסטיקה<small>${st.wins} ניצחונות · רצף ${st.streak}</small></span></button>
   </div>
   <button class="link" id="mHelp">❔ איך משחקים</button> <a class="link" href="privacy.html" style="text-decoration:none">🔒 פרטיות</a> <button class="link" id="mShare">📤 שתף</button>`,()=>{
-    $('mShare').onclick=()=>shareGame();
+    $('mShare').onclick=()=>shareGame(); $('mOnline').onclick=()=>onlineMenu();
     $('mQuick').onclick=()=>quickMenu(); $('mCamp').onclick=()=>campMenu(); $('mChar').onclick=()=>charMenu(); $('mHot').onclick=hotMenu; 
     $('mSet').onclick=()=>settingsMenu(); $('mStats').onclick=()=>statsMenu(); $('mHelp').onclick=()=>showMenu(helpHTML()+`<button class="btn ghost back" id="bk">חזרה</button>`,()=>{ $('bk').onclick=mainMenu; });
   });
@@ -1793,14 +1794,64 @@ function statsMenu(){
 }
 
 /* ================= ONLINE ================= */
+/* ---------- online over Firebase (shared server with Territoria) ---------- */
+const FB_CFG={apiKey:"AIzaSyBizXqeKBCML7KMlsdl1BIPrak0RGQRi4c",authDomain:"territorianisso.firebaseapp.com",databaseURL:"https://territorianisso-default-rtdb.europe-west1.firebasedatabase.app",projectId:"territorianisso",appId:"1:677306737146:web:775485b60b9dfe64968443"};
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej(new Error('script')); document.head.appendChild(s); }); }
+const FB={ ready:null, uid:null, db:null,
+  load(){
+    if(this.ready) return this.ready;
+    this.ready=(async()=>{
+      if(window.__FBMOCK){ this.db=window.__FBMOCK; this.uid=this.db.uid; return true; }
+      const base='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+      for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js']) await loadScript(base+f);
+      if(!firebase.apps.length) firebase.initializeApp(FB_CFG);
+      const cred=await firebase.auth().signInAnonymously(); this.uid=cred.user.uid; this.db=firebase.database(); return true;
+    })().catch(e=>{ this.ready=null; throw e; });
+    return this.ready;
+  },
+  ref(p){ return this.db.ref(p); }
+};
+const myNick=()=>(save.nick||'').trim().slice(0,20)||'שחקן';
+/* A room with the same shape the game used inside Claude: presence(patch), peers(), onPeers(cb), leave() */
+function fbRoom(code,role){
+  const base=`rooms/${code}`, me=FB.uid, myPath=role==='host'?`${base}/hp`:`${base}/inputs/${me}`;
+  let snap={}, cbs=[], mine={}, offs=[];
+  const r={
+    presence(patch){ for(const k in patch) mine[k]=patch[k]; return FB.ref(myPath).update(patch); },
+    peers(){
+      const out=[]; const pl=snap.players||{};
+      if(snap.hp) out.push({peer:snap.host, by:snap.host, isMe:snap.host===me, kind:'viewer', presence:snap.hp, name:(pl[snap.host]||{}).name});
+      for(const [u,p] of Object.entries(snap.inputs||{})) if(p&&p.role) out.push({peer:u, by:u, isMe:u===me, kind:'viewer', presence:p, name:(pl[u]||{}).name});
+      return out;
+    },
+    onPeers(cb){ cbs.push(cb); return ()=>{ cbs=cbs.filter(x=>x!==cb); }; },
+    names(ids){ const pl=snap.players||{}, o={}; ids.forEach(i=>o[i]=(pl[i]||{}).name||''); return o; },
+    leave(){ offs.forEach(f=>{try{f()}catch(e){}}); offs=[];
+      if(role==='host') FB.ref(base).remove().catch(()=>{}); else { FB.ref(myPath).remove().catch(()=>{}); FB.ref(`${base}/players/${me}`).remove().catch(()=>{}); } }
+  };
+  const watch=(path,h)=>{ const ref=FB.ref(path); const f=s=>h(s.val()); ref.on('value',f); offs.push(()=>ref.off('value',f)); };
+  watch(base,v=>{ snap=v||{}; if(role==='guest'&&!snap.host&&r.started){ /* host closed the room */ } cbs.forEach(cb=>{try{cb()}catch(e){console.error(e)}}); });
+  // come back after a network drop: re-publish our presence; vanish if the app closes
+  watch('.info/connected',on=>{ if(on){ FB.ref(myPath).onDisconnect().remove(); if(Object.keys(mine).length) FB.ref(myPath).update(mine).catch(()=>{}); } });
+  return r;
+}
+const fbLobby={
+  async join(name){
+    const code=name.replace(/^g-/,''); const role=net.role;
+    await FB.ref(`rooms/${code}/players/${FB.uid}`).set({name:myNick(),t:Date.now()});
+    return fbRoom(code,role);
+  },
+  presence(){ return Promise.resolve(); }, peers(){ return []; }, onPeers(){ return ()=>{}; }
+};
 const net={ inited:false, lobby:null, user:null, room:null, role:null, code:null, gameNo:0, first:'me', state:{}, opp:null, oppName:null, waiters:[], offLobby:null, offRoom:null, lostT:null, myName:null,
   async init(){
     if(this.inited) return this.lobby; this.inited=true;
     const use=n=>{ try{ return (window.claude&&window.claude.use)?Promise.race([window.claude.use(n),sleep(11000).then(()=>null)]):Promise.resolve(null); }catch(e){ return Promise.resolve(null); } };
-    [this.lobby,this.user]=await Promise.all([use('room'),use('user')]);
+    if(window.claude&&window.claude.use){ [this.lobby,this.user]=await Promise.all([use('room'),use('user')]); if(this.lobby) return this.lobby; }
+    try{ await FB.load(); this.fb=true; this.lobby=fbLobby; }catch(e){ console.warn(e); this.inited=false; this.lobby=null; }
     return this.lobby;
   },
-  async names(ids){ const out={}; try{ if(this.user&&this.user.profiles&&ids.length){ const ps=await this.user.profiles(ids); for(const id of ids) out[id]=(ps&&ps[id]&&ps[id].name)||''; } }catch(e){} return out; },
+  async names(ids){ if(this.fb&&this.room) return this.room.names(ids); const out={}; try{ if(this.user&&this.user.profiles&&ids.length){ const ps=await this.user.profiles(ids); for(const id of ids) out[id]=(ps&&ps[id]&&ps[id].name)||''; } }catch(e){} return out; },
   set(patch){ Object.assign(this.state,patch); if(this.room) this.room.presence(patch).catch(()=>{}); },
   async open(code,role){
     this.role=role; this.code=code; this.gameNo=0; this.opp=null; this.oppName=null; this.waiters=[];
@@ -1869,6 +1920,7 @@ async function onlineMenu(err){
       <button class="btn ghost back" id="bk">חזרה</button>`,()=>{ $('bk').onclick=mainMenu; });
     return;
   }
+  if(net.fb) return fbOnlineMenu(err);
   const render=async()=>{
     if(!$('menu').classList.contains('show')||!$('oList')) return;
     const ps=lobby.peers().filter(p=>!p.isMe&&p.presence&&p.presence.open);
@@ -1890,15 +1942,47 @@ async function onlineMenu(err){
       if(net.offLobby) net.offLobby(); net.offLobby=lobby.onPeers(render); render();
     });
 }
+function inviteLink(code){ return location.origin+location.pathname.replace(/\/$/,'/index.html')+'#s'+code; }
+async function sendInvite(code){
+  const url=inviteLink(code), text=`בוא לשחק נגדי בקרב הסמוראים ⚔️\nקוד החדר: ${code}`;
+  try{ if(navigator.share){ await navigator.share({title:'קרב הסמוראים',text,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(text+'\n'+url); toast('ההזמנה הועתקה 📋',1600,true); }catch{ toast(url,4000); }
+}
+function fbOnlineMenu(err,pre){
+  showMenu(`<h2 class="msub">🌐 אונליין</h2>${err?`<p class="mp err">${err}</p>`:''}
+    <div class="sect"><h3>השם שלך</h3><input class="codein" id="oNick" maxlength="20" placeholder="שחקן" style="width:200px;letter-spacing:0" value="${(save.nick||'').replace(/[<>&"]/g,'')}"></div>
+    <div class="mrow"><button class="btn big" id="oNew">צור חדר והזמן חבר</button>
+      <span class="joinbox"><input class="codein" id="oCode" inputmode="numeric" maxlength="4" placeholder="קוד" value="${pre||''}"><button class="btn ghost" id="oJoin">הצטרף</button></span></div>
+    <div class="sect"><h3>סוג משחק</h3><div class="chips" id="cBlitz">${chip('0','קלאסי',!save.blitz)}${chip('1','⏱ בליץ',save.blitz)}</div></div>
+    <p class="mp dim">יוצרים חדר, שולחים לחבר את ההזמנה בוואטסאפ, והוא נכנס מהטלפון שלו. המשחק מתחיל ברגע שהוא מצטרף.</p>
+    <button class="btn ghost back" id="bk">חזרה</button>`,(m)=>{
+      const nick=()=>{ save.nick=($('oNick').value||'').trim().slice(0,20); persist(); };
+      bindChips(m,'#cBlitz',v=>{ save.blitz=v==='1'; persist(); m.querySelectorAll('#cBlitz .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===v)); });
+      $('oNew').onclick=()=>{ nick(); createOnline(); };
+      $('oJoin').onclick=()=>{ nick(); const c=($('oCode').value||'').replace(/[^0-9]/g,''); if(c.length!==4){ toast('הקלד קוד בן 4 ספרות',1000); return; } joinCode(c); };
+      $('bk').onclick=mainMenu;
+    });
+}
+async function fbClaimRoom(){
+  for(let i=0;i<12;i++){
+    const code=String(1000+Math.floor(Math.random()*9000));
+    const res=await FB.ref(`rooms/${code}/host`).transaction(cur=>cur===null?FB.uid:undefined);
+    if(res.committed){ await FB.ref(`rooms/${code}/created`).set(Date.now()); await FB.ref(`rooms/${code}/game`).set('samurai'); return code; }
+  }
+  throw new Error('no code');
+}
 async function createOnline(){
-  const code=String(Math.floor(1000+Math.random()*9000));
+  let code=String(Math.floor(1000+Math.random()*9000));
+  if(net.fb){ showMenu(`<h2 class="msub">🌐 פותח חדר…</h2><div class="spin"></div>`); try{ code=await fbClaimRoom(); }catch(e){ onlineMenu('אין חיבור לשרת. בדוק את האינטרנט ונסה שוב.'); return; } }
   try{ await net.open(code,'host'); }catch(e){ onlineMenu('לא הצלחתי לפתוח חדר — נסה שוב'); return; }
   net.lobby.presence({open:code,blitz:!!save.blitz}).catch(()=>{});
   showMenu(`<h2 class="msub">🌐 ממתין ליריב…</h2><p class="mp">שלח לחבר את הקוד:</p><div class="code">${code}</div><div class="spin"></div>
-    <p class="mp dim">${save.blitz?'⏱ בליץ · ':''}המשחק יתחיל אוטומטית כשהחבר יצטרף</p><button class="btn ghost back" id="bk">ביטול</button>`,()=>{ $('bk').onclick=()=>{ net.leave(); onlineMenu(); }; });
+    ${net.fb?'<div class="mrow" style="justify-content:center"><button class="btn big" id="oInv">📤 שלח הזמנה לחבר</button></div>':''}
+    <p class="mp dim">${save.blitz?'⏱ בליץ · ':''}המשחק יתחיל אוטומטית כשהחבר יצטרף</p><button class="btn ghost back" id="bk">ביטול</button>`,()=>{ $('bk').onclick=()=>{ net.leave(); onlineMenu(); }; if($('oInv')) $('oInv').onclick=()=>sendInvite(code); });
 }
 async function joinCode(code){
   showMenu(`<h2 class="msub">🌐 מצטרף למשחק ${code}…</h2><div class="spin"></div><button class="btn ghost back" id="bk">ביטול</button>`,()=>{ $('bk').onclick=()=>{ net.leave(); onlineMenu(); }; });
+  if(net.fb){ try{ const v=(await FB.ref(`rooms/${code}`).once('value')).val(); if(!v||!v.host||v.game!=='samurai'){ onlineMenu(`לא נמצא משחק עם הקוד ${code}`); return; } }catch(e){ onlineMenu('אין חיבור לשרת. בדוק את האינטרנט ונסה שוב.'); return; } }
   try{ await net.open(code,'guest'); }catch(e){ onlineMenu('לא הצלחתי להצטרף — בדוק את הקוד'); return; }
   setTimeout(()=>{ if(net.room&&!net.opp&&!net.started){ net.leave(); onlineMenu(`לא נמצא משחק עם הקוד ${code}`); } },9000);
 }
@@ -1939,6 +2023,8 @@ $('goBtn').onclick=async()=>{
   $('splash').classList.add('hide');
   goLandscape();
   mainMenu();
+  const inv=(location.hash.match(/^#s(\d{4})$/)||[])[1];
+  if(inv){ history.replaceState(null,'',location.pathname); const lobby=await net.init(); if(lobby&&net.fb){ fbOnlineMenu(null,inv); joinCode(inv); } }
 };
 window.__game=window.__test&&{preview:(f,e)=>{ gameFactions.me=f; if(e) gameFactions.ai=e; refreshSkins(); }, cam, board3:(id)=>buildObstacles(id), theme:(t)=>applyTheme(t), refreshAll:()=>{ pieces.forEach(p=>{ const pos=p.o.root.position.clone(), rot=p.o.root.rotation.y; scene.remove(p.o.root); p.o=buildSamurai(p.owner); p.o.root.position.copy(pos); p.o.root.rotation.y=rot; p.o.root.traverse(o=>o.userData.pid=p.id); scene.add(p.o.root); }); }, dbg:()=>({tw:tweens.length,ts:timeScale,time,cam:busyCam}), screen:(r,c,y)=>{ const v=cellPos(r,c); v.y=y; const s=toScreen(v); return [s.x,s.y]; }, sel:()=>!!selected, get board(){return board}, get phase(){return phase}, get turn(){return turn}, get busy(){return busy}, get viewer(){return viewer}, get mode(){return mode}, onCell, pieces:()=>pieces, play, playLevel, net, save};
 </script>
