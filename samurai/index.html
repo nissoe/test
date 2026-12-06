@@ -18,7 +18,15 @@
 :root{--me:#1f7bff;--ai:#ff2e3c;--gold:#ffc83a;--ink:#fbf4e8;
   --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 /* landscape: keep everything clear of the notch, the camera and the rounded corners, like video apps do */
-@media (orientation:landscape) and (max-height:600px){:root{--st:max(env(safe-area-inset-top,0px),10px);--sb:max(env(safe-area-inset-bottom,0px),14px);--sl:max(env(safe-area-inset-left,0px),32px);--sr:max(env(safe-area-inset-right,0px),32px)}}
+@media (orientation:landscape) and (max-height:600px){
+  /* the whole game sits in a rounded frame inside the phone's safe area, like a video player */
+  :root{--st:0px;--sb:0px;--sl:0px;--sr:0px;
+    --ft:max(env(safe-area-inset-top,0px),8px);--fb:max(env(safe-area-inset-bottom,0px),10px);
+    --fl:max(env(safe-area-inset-left,0px),4vw);--fr:max(env(safe-area-inset-right,0px),4vw)}
+  html{background:#000}
+  body{position:fixed!important;top:var(--ft);bottom:var(--fb);left:var(--fl);right:var(--fr);width:auto!important;height:auto!important;
+    transform:translateZ(0);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1428;overscroll-behavior:none}
 body{font-family:'Fredoka','Rubik',system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
@@ -948,11 +956,13 @@ function tween(dur,fn,e=ease.io){ return new Promise(res=>tweens.push({t:0,dur,f
 let shake=0, clock=new THREE.Clock(), time=0;
 const cam={pos:new THREE.Vector3(),tgt:new THREE.Vector3(),defPos:new THREE.Vector3(),defTgt:new THREE.Vector3(),orbit:false};
 
+const AW=()=>document.body.clientWidth||window.innerWidth, AH=()=>document.body.clientHeight||window.innerHeight;
+const bodyOff=()=>{ const r=document.body.getBoundingClientRect(); return {x:r.left,y:r.top}; };
 function safeRect(){
-  const h=innerHeight; let top=0,bot=h;
-  const m=$('msg').getBoundingClientRect(); top=m.bottom+4;
-  const bs=[...$('controls').children]; if(bs.length){ bot=Math.min(...bs.map(b=>b.getBoundingClientRect().top))-6; }
-  if(innerWidth>innerHeight && innerHeight<=540) bot=h-6; // landscape phone: controls sit in a corner
+  const h=AH(); let top=0,bot=h;
+  const bo=bodyOff(); const m=$('msg').getBoundingClientRect(); top=m.bottom-bo.y+4;
+  const bs=[...$('controls').children]; if(bs.length){ bot=Math.min(...bs.map(b=>b.getBoundingClientRect().top))-bo.y-6; }
+  if(AW()>AH() && AH()<=540) bot=h-6; // landscape phone: controls sit in a corner
   const cs=getComputedStyle(document.documentElement), px=v=>{ const d=document.createElement('div'); d.style.cssText='position:fixed;visibility:hidden;width:'+v; document.body.appendChild(d); const r=d.getBoundingClientRect().width; d.remove(); return r; };
   const side=Math.max(px('var(--sl)'),px('var(--sr)'));
   return {top:Math.min(top,h*.45), bot:Math.max(bot,h*.55), side};
@@ -965,7 +975,7 @@ function boundsAt(pos,tgt){
   return {x0,x1,y0,y1};
 }
 function fitCamera(){
-  const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h;
+  const w=AW(),h=AH(); renderer.setSize(w,h,false); camera.aspect=w/h;
   const portrait=w<h; camera.fov= portrait?54:36; camera.updateProjectionMatrix();
   const dir=new THREE.Vector3(0, portrait?.86:1.02, (typeof viewer!=='undefined'&&viewer==='ai')?-1:1).normalize();
   const sr=safeRect(); const yt=1-2*sr.top/h, yb=1-2*sr.bot/h, xm=Math.min(.97,1-2*sr.side/w);
@@ -1341,11 +1351,12 @@ let downAt=null;
 canvas.addEventListener('pointerdown',e=>{ downAt={x:e.clientX,y:e.clientY}; ac(); });
 canvas.addEventListener('pointerup',e=>{ if(!downAt) return; const d=Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y); downAt=null; if(d>28) return; pick(e.clientX,e.clientY); });
 const groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0), _gv=new THREE.Vector3();
-function toScreen(v){ const p=v.clone().project(camera); return {x:(p.x+1)/2*innerWidth, y:(1-p.y)/2*innerHeight}; }
+function toScreen(v){ const p=v.clone().project(camera); return {x:(p.x+1)/2*AW(), y:(1-p.y)/2*AH()}; }
 function cellPx(){ const a=toScreen(cellPos(2,3)), b=toScreen(cellPos(2,4)); return Math.max(30,Math.hypot(a.x-b.x,a.y-b.y)); }
 function groundCell(){ if(!ray.ray.intersectPlane(groundPlane,_gv)) return null; const r=Math.round(_gv.z+2.5), c=Math.round(_gv.x+3); return (r>=0&&r<ROWS&&c>=0&&c<COLS)?[r,c]:null; }
 function pick(x,y){
-  ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1); ray.setFromCamera(ndc,camera);
+  { const bo=bodyOff(); x-=bo.x; y-=bo.y; }
+  ndc.set(x/AW()*2-1,-(y/AH())*2+1); ray.setFromCamera(ndc,camera);
   let cands=[];
   if(phase==='play'){
     if(turn!==viewer||ctrl(turn)!=='local') return;
@@ -1482,12 +1493,12 @@ async function duel(att,def,d){
   const A=att.o.root.position.clone(), B=def.o.root.position.clone(), mid=A.clone().lerp(B,.5);
   const side=viewer==='me'?1:-1;
   const dv=new THREE.Vector3().subVectors(B,A).normalize(); let perp=new THREE.Vector3(-dv.z,0,dv.x); if(perp.z*side<0||(Math.abs(perp.z)<.01&&perp.x*side<0)) perp.negate();
-  const portrait=innerWidth<innerHeight;
+  const portrait=AW()<AH();
   const cpos=mid.clone().addScaledVector(perp,3.5).add(new THREE.Vector3(0,portrait?2.1:2.3,0)).addScaledVector(new THREE.Vector3(0,0,side),.4);
   ghosted=[]; const seg=new THREE.Line3(new THREE.Vector3(cpos.x,0,cpos.z),new THREE.Vector3(mid.x,0,mid.z)), cp=new THREE.Vector3();
   pieces.forEach(q=>{ if(!q.alive||q===att||q===def) return; const pp=q.o.root.position.clone().setY(0); seg.closestPointToPoint(pp,true,cp); if(cp.distanceTo(pp)<1.35 || pp.distanceTo(new THREE.Vector3(cpos.x,0,cpos.z))<2.6){ ghosted.push(q); q.o.icon.visible=false; q.o.root.traverse(o=>{ if(o.isMesh) o.castShadow=false; }); q.o.mats.forEach(m=>{m.transparent=true; m.opacity=.1; m.depthWrite=false; m.needsUpdate=true;}); } });
   pieces.forEach(q=>{ if(q!==att&&q!==def) q.o.icon.visible=false; });
-  document.body.classList.add('duel'); camera.setViewOffset(innerWidth,innerHeight,0,-innerHeight*.17,innerWidth,innerHeight);
+  document.body.classList.add('duel'); camera.setViewOffset(AW(),AH(),0,-AH()*.17,AW(),AH());
   bannerShow(`${nameOf(att.owner)} ${att.owner===viewer&&mode!=='hotseat'?'תוקף!':'תוקף!'}`);
   sfx.duelIntro(); setMusicLevel(.12);
   const ang=Math.atan2(B.x-A.x,B.z-A.z);
@@ -1702,7 +1713,7 @@ function mainMenu(){
     <button class="mbtn" id="mSet"><span class="ic">⚙️</span><span>הגדרות וסקינים<small>${skinOf().name}</small></span></button>
     <button class="mbtn" id="mStats"><span class="ic">📊</span><span>סטטיסטיקה<small>${st.wins} ניצחונות · רצף ${st.streak}</small></span></button>
   </div>
-  <div class="mlinks"><button class="link" id="mHelp">❔ איך משחקים</button><a class="link" href="privacy.html">🔒 פרטיות</a><button class="link" id="mShare">📤 שתף</button><span class="link ver">גרסה 1.5</span></div>`,()=>{
+  <div class="mlinks"><button class="link" id="mHelp">❔ איך משחקים</button><a class="link" href="privacy.html">🔒 פרטיות</a><button class="link" id="mShare">📤 שתף</button><span class="link ver">גרסה 1.6</span></div>`,()=>{
     $('mShare').onclick=()=>shareGame(); $('mOnline').onclick=()=>onlineMenu();
     $('mQuick').onclick=()=>quickMenu(); $('mCamp').onclick=()=>campMenu(); $('mChar').onclick=()=>charMenu(); $('mHot').onclick=hotMenu; 
     $('mSet').onclick=()=>settingsMenu(); $('mStats').onclick=()=>statsMenu(); $('mHelp').onclick=()=>showMenu(helpHTML()+`<button class="btn ghost back" id="bk">חזרה</button>`,()=>{ $('bk').onclick=mainMenu; });
@@ -2005,7 +2016,7 @@ async function goLandscape(){
 $('rotBtn').onclick=goLandscape; $('fsBtn').onclick=goLandscape;
 try{ if(localStorage.getItem('rps3d-portrait')==='1') document.body.classList.add('portrait-ok'); }catch(e){}
 $('rotSkip').onclick=()=>{ document.body.classList.add('portrait-ok'); try{ localStorage.setItem('rps3d-portrait','1'); }catch(e){} setTimeout(fitCamera,60); };
-addEventListener('resize',()=>{ if(innerWidth>innerHeight){ document.body.classList.remove('portrait-ok'); try{ localStorage.removeItem('rps3d-portrait'); }catch(e){} } });
+addEventListener('resize',()=>{ if(AW()>AH()){ document.body.classList.remove('portrait-ok'); try{ localStorage.removeItem('rps3d-portrait'); }catch(e){} } });
 if(!canFS){ const n=document.querySelector('#splash .note'); if(n) n.textContent='לחוויה הכי טובה — סובב את הטלפון לרוחב'; }
 document.addEventListener('gesturestart',e=>e.preventDefault());
 if(!canFS) $('rotBtn').style.display='none';
